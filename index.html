@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chiang Mai Jigsaw Tour Planner — จัดทริปเชียงใหม่สไตล์จิ๊กซอร์</title>
+  <meta name="description" content="วางแผนทริปเที่ยวเชียงใหม่ส่วนตัวสไตล์จิ๊กซอร์กับ Bookwithbook คำนวณเวลาเดินทาง ราคาต่อท่าน และส่งแผนจองตรงผ่าน WhatsApp, LINE OA หรือ WeChat ได้ทันที" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bookwithbook.com/" />
+  <meta property="og:title" content="Chiang Mai Jigsaw Tour Planner — จัดทริปเชียงใหม่สไตล์จิ๊กซอร์" />
+  <meta property="og:description" content="วางแผนทริปเที่ยวเชียงใหม่ส่วนตัวสไตล์จิ๊กซอร์กับ Bookwithbook คำนวณเวลาเดินทาง ราคาต่อท่าน และส่งแผนจองตรงผ่าน WhatsApp, LINE OA หรือ WeChat ได้ทันที" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23064e3b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-size='36'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+      background-color: #f6f4ef;
+      color: #1c2522;
+    }
+    .puzzle-card {
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .puzzle-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 41, 34, 0.1);
+    }
+    .jigsaw-notch-top::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 28px;
+      width: 16px;
+      height: 16px;
+      background: #ffffff;
+      border-top: 2px solid #e2dfd7;
+      border-left: 2px solid #e2dfd7;
+      border-radius: 50% 50% 0 0;
+      transform: rotate(45deg);
+      z-index: 1;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-emerald-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg">คัดลอกแผนการเดินทางเรียบร้อยแล้ว!</span>
+  </div>
+
+  <!-- Top Hero Banner -->
+  <header class="relative overflow-hidden bg-emerald-950 text-white">
+    <img
+      src="assets/hero-chiangmai.jpg"
+      alt="Chiang Mai Sunrise Mountains"
+      class="absolute inset-0 h-full w-full object-cover opacity-45"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/95 via-emerald-950/75 to-emerald-900/45"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-2 rounded-full bg-amber-400/20 px-3 py-1 text-xs font-semibold text-amber-300 ring-1 ring-amber-400/40">
+          <span>🧩</span>
+          <span data-i18n="badge_top">CHIANG MAI PRIVATE JIGSAW TOUR</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-surprise" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-emerald-950 shadow-md transition hover:bg-amber-400 active:scale-95">
+            <span>🎲</span>
+            <span data-i18n="btn_surprise">สุ่มจัดทริปน่าตื่นเต้น</span>
+          </button>
+          <button id="btn-lang" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/25">
+            <span>🌐</span>
+            <span id="lang-label">EN / ไทย</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 max-w-3xl">
+        <h1 class="text-2xl font-extrabold tracking-tight sm:text-4xl" data-i18n="hero_title">
+          ต่อจิ๊กซอร์ทริปเชียงใหม่ในแบบของคุณ
+        </h1>
+        <p class="mt-2 text-sm text-emerald-100/90 sm:text-base" data-i18n="hero_sub">
+          เลือกสถานที่ที่อยากไปมาต่อกันเหมือนตัวต่อจิ๊กซอร์ ระบบคำนวณเวลาเดินทางระหว่างจุด เรื่องเล่าไฮไลต์ และงบประมาณต่อคนให้ทันที!
+        </p>
+      </div>
+
+      <!-- Quick Presets -->
+      <div class="mt-5 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-200/80" data-i18n="presets_label">ทริปยอดนิยม:</span>
+        <button type="button" data-preset="waterfall" class="preset-btn rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-amber-400 hover:text-emerald-950">
+          💦 <span data-i18n="preset_waterfall">น้ำตกบัวตอง & แดนเทวดา</span>
+        </button>
+        <button type="button" data-preset="doisuthep" class="preset-btn rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-amber-400 hover:text-emerald-950">
+          ⛰️ <span data-i18n="preset_doisuthep">ดอยสุเทพ & วัฒนธรรมล้านนา</span>
+        </button>
+        <button type="button" data-preset="inthanon" class="preset-btn rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-amber-400 hover:text-emerald-950">
+          🏔️ <span data-i18n="preset_inthanon">ดอยอินทนนท์ Full Day</span>
+        </button>
+        <button type="button" data-preset="maekampong" class="preset-btn rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-amber-400 hover:text-emerald-950">
+          ☕ <span data-i18n="preset_maekampong">แม่กำปอง Slow Life</span>
+        </button>
+        <button type="button" data-preset="monjam" class="preset-btn rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-amber-400 hover:text-emerald-950">
+          🎡 <span data-i18n="preset_monjam">ม่อนแจ่ม & สวนพฤกษฯ</span>
+        </button>
+        <button type="button" data-preset="chiangrai" class="preset-btn rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-amber-400 hover:text-emerald-950">
+          🤍 <span data-i18n="preset_chiangrai">เชียงราย 3 วัดดัง</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Trip Configuration Bar -->
+  <section class="border-b border-stone-200 bg-white shadow-sm">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Mode Selector -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold uppercase tracking-wide text-stone-500" data-i18n="label_mode">รูปแบบ:</span>
+        <div class="inline-flex rounded-xl bg-stone-100 p-1">
+          <button type="button" data-mode="half" class="mode-btn rounded-lg px-3 py-1.5 text-xs font-bold transition">
+            <span data-i18n="mode_half">ครึ่งวัน (4-5 ชม.)</span>
+          </button>
+          <button type="button" data-mode="full" class="mode-btn rounded-lg px-3 py-1.5 text-xs font-bold transition">
+            <span data-i18n="mode_full">เต็มวัน (8-10 ชม.)</span>
+          </button>
+          <button type="button" data-mode="multi" class="mode-btn rounded-lg px-3 py-1.5 text-xs font-bold transition">
+            <span data-i18n="mode_multi">หลายวัน (Multi-Day)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Start Time, Pickup, Pax & Visitor Type -->
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <label class="flex items-center gap-1.5 font-medium text-stone-700">
+          <span>🕒</span>
+          <span data-i18n="label_start">เริ่มรับ:</span>
+          <select id="select-start-time" class="rounded-lg border border-stone-300 bg-stone-50 px-2.5 py-1.5 font-semibold text-stone-800 focus:border-emerald-600 focus:outline-none">
+            <option value="420">07:00</option>
+            <option value="480" selected>08:00</option>
+            <option value="510">08:30</option>
+            <option value="540">09:00</option>
+            <option value="780">13:00</option>
+          </select>
+        </label>
+
+        <label class="flex items-center gap-1.5 font-medium text-stone-700">
+          <span>📍</span>
+          <span data-i18n="label_pickup">จุดรับ:</span>
+          <select id="select-pickup" class="rounded-lg border border-stone-300 bg-stone-50 px-2.5 py-1.5 font-semibold text-stone-800 focus:border-emerald-600 focus:outline-none">
+            <option value="oldcity" data-i18n="pickup_oldcity">ตัวเมือง / คูเมือง</option>
+            <option value="nimman" data-i18n="pickup_nimman">นิมมานเหมินท์</option>
+            <option value="airport" data-i18n="pickup_airport">สนามบินเชียงใหม่ (CNX)</option>
+          </select>
+        </label>
+
+        <div class="flex items-center gap-2 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1">
+          <span>👥</span>
+          <span class="font-medium text-stone-700" data-i18n="label_pax">ผู้เดินทาง:</span>
+          <button id="pax-minus" type="button" class="flex h-6 w-6 items-center justify-center rounded-md bg-white font-bold text-stone-700 shadow-sm hover:bg-stone-200">-</button>
+          <span id="pax-count" class="min-w-[1.5rem] text-center font-extrabold text-emerald-800">2</span>
+          <button id="pax-plus" type="button" class="flex h-6 w-6 items-center justify-center rounded-md bg-white font-bold text-stone-700 shadow-sm hover:bg-stone-200">+</button>
+          <span id="vehicle-badge" class="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">Private Car</span>
+        </div>
+
+        <button id="btn-visitor-type" type="button" class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 font-semibold text-stone-700 transition hover:bg-stone-100">
+          🎟️ <span id="visitor-type-label">บัตรเข้าชม: ชาวต่างชาติ</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+
+      <!-- LEFT COLUMN: Jigsaw Piece Library (5 cols on lg) -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold text-emerald-950 flex items-center gap-2">
+              <span>🧩</span>
+              <span data-i18n="lib_title">คลังจิ๊กซอร์สถานที่ท่องเที่ยว</span>
+            </h2>
+            <span id="lib-count" class="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-bold text-stone-600">24 จุด</span>
+          </div>
+
+          <!-- Search -->
+          <div class="mt-3 relative">
+            <input
+              id="search-input"
+              type="text"
+              placeholder="ค้นหาสถานที่ เช่น น้ำตกบัวตอง, ดอยสุเทพ, ช้าง..."
+              class="w-full rounded-xl border border-stone-300 bg-stone-50 py-2 pl-9 pr-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+            />
+            <span class="absolute left-3 top-2.5 text-stone-400">🔍</span>
+          </div>
+
+          <!-- Zone Filter Chips -->
+          <div id="zone-filters" class="mt-3 flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Library Cards -->
+          <div id="library-list" class="mt-3 max-h-[620px] space-y-2.5 overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Daily Jigsaw Board + Exciting Summary (7 cols on lg) -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- Multi-Day Tabs (shown when multi-day or always compact) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-3 shadow-sm">
+          <div id="day-tabs" class="flex flex-wrap items-center gap-2">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-add-day" type="button" class="hidden rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100">
+              + <span data-i18n="btn_add_day">เพิ่มวัน</span>
+            </button>
+            <button id="btn-clear-day" type="button" class="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 ring-1 ring-rose-200 hover:bg-rose-100">
+              🗑️ <span data-i18n="btn_clear_day">ล้างวันนี้</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Smart Route & Pace Alert Banner -->
+        <div id="route-alert" class="hidden rounded-2xl border px-4 py-3 text-sm font-medium"></div>
+
+        <!-- Exciting Pricing & Experience Dashboard -->
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-900 via-emerald-950 to-slate-900 p-5 text-white shadow-lg">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+                <span>⚡</span>
+                <span data-i18n="calc_badge">สรุปความคุ้มค่า & ราคาทริป</span>
+              </div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <span id="price-per-person" class="text-3xl font-extrabold text-amber-400 sm:text-4xl">฿1,100</span>
+                <span class="text-sm text-emerald-200" data-i18n="per_person_unit">/ ท่าน (โดยประมาณ)</span>
+              </div>
+              <p id="price-breakdown-text" class="mt-1 text-xs text-emerald-100/80">
+                ค่ารถส่วนตัวเหมาคัน ฿2,200 + ค่าเข้าชม ฿0 (สำหรับ 2 ท่าน)
+              </p>
+            </div>
+
+            <div class="flex flex-col items-end gap-2">
+              <div class="flex flex-wrap items-center justify-end gap-2">
+                <button id="btn-copy-plan" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2.5 text-xs font-extrabold text-emerald-950 shadow-md transition hover:bg-amber-300 active:scale-95">
+                  <span>📋</span>
+                  <span data-i18n="btn_copy">คัดลอกแผน</span>
+                </button>
+                <button id="btn-send-whatsapp" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2.5 text-xs font-extrabold text-white shadow-md transition hover:bg-emerald-400 active:scale-95">
+                  <span>💬</span>
+                  <span data-i18n="btn_whatsapp">WhatsApp</span>
+                </button>
+                <button id="btn-send-line" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-[#06C755] px-3.5 py-2.5 text-xs font-extrabold text-white shadow-md transition hover:brightness-110 active:scale-95">
+                  <span>💚</span>
+                  <span data-i18n="btn_line">LINE OA</span>
+                </button>
+                <button id="btn-send-wechat" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3.5 py-2.5 text-xs font-extrabold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/25 active:scale-95">
+                  <span>✳️</span>
+                  <span data-i18n="btn_wechat">WeChat</span>
+                </button>
+              </div>
+              <span id="total-trip-price" class="text-xs font-semibold text-emerald-200">
+                รวมทั้งหมด: ฿2,200
+              </span>
+            </div>
+          </div>
+
+          <!-- Experience Metrics Grid -->
+          <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <div class="rounded-xl bg-white/10 p-2.5 backdrop-blur-sm">
+              <div class="text-[11px] text-emerald-200/80" data-i18n="stat_total_time">เวลารวมทั้งวัน</div>
+              <div id="stat-hours" class="mt-0.5 text-base font-extrabold text-white">0 ชม.</div>
+            </div>
+            <div class="rounded-xl bg-white/10 p-2.5 backdrop-blur-sm">
+              <div class="text-[11px] text-emerald-200/80" data-i18n="stat_drive_time">เวลาอยู่บนรถ</div>
+              <div id="stat-drive" class="mt-0.5 text-base font-extrabold text-amber-300">0 นาที</div>
+            </div>
+            <div class="rounded-xl bg-white/10 p-2.5 backdrop-blur-sm">
+              <div class="text-[11px] text-emerald-200/80" data-i18n="stat_stops">จำนวนจุดเช็คอิน</div>
+              <div id="stat-stops" class="mt-0.5 text-base font-extrabold text-white">0 จุด</div>
+            </div>
+            <div class="rounded-xl bg-white/10 p-2.5 backdrop-blur-sm">
+              <div class="text-[11px] text-emerald-200/80" data-i18n="stat_vibe">ระดับความสนุก</div>
+              <div id="stat-vibe" class="mt-0.5 text-base font-extrabold text-emerald-300">พร้อมลุย!</div>
+            </div>
+          </div>
+
+          <!-- Direct Booking Perks -->
+          <div id="perks-banner" class="mt-3.5 flex flex-wrap items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-xs text-emerald-100">
+            <span>🎁</span>
+            <span id="perks-text" data-i18n="perks_default">สิทธิพิเศษจองตรง: ปรับเวลาเที่ยวได้ยืดหยุ่น + ฟรีน้ำดื่มเย็นตลอดทริป + ไม่มีค่าใช้จ่ายแอบแฝง</span>
+          </div>
+        </div>
+
+        <!-- Daily Jigsaw Timeline -->
+        <div class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-emerald-950 flex items-center gap-2">
+                <span>🗺️</span>
+                <span id="timeline-title">แผนการเดินทางรายวัน (Day 1)</span>
+              </h3>
+              <p id="timeline-subtitle" class="text-xs text-stone-500 mt-0.5">
+                ลากหรือกดลูกศรเพื่อสลับลำดับจิ๊กซอร์ และปรับเวลาเที่ยวแต่ละจุดได้ตามใจชอบ
+              </p>
+            </div>
+            <span id="pace-badge" class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+              ✨ กำลังดี
+            </span>
+          </div>
+
+          <!-- Timeline Container -->
+          <div id="timeline-container" class="mt-4 space-y-0">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Daily Story Summary Box -->
+        <div id="story-box" class="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 shadow-sm">
+          <h4 class="text-sm font-extrabold text-amber-900 flex items-center gap-1.5">
+            <span>📖</span>
+            <span data-i18n="story_title">เรื่องเล่าประจำวันสำหรับทริปนี้</span>
+          </h4>
+          <p id="story-text" class="mt-1.5 text-sm leading-relaxed text-stone-700"></p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. GROUNDED DATA: ZONES, ATTRACTIONS & TRAVEL MATRIX
+    // =========================================================================
+    const ZONES = {
+      suthep: {
+        th: 'ดอยสุเทพ & ภูเขา', en: 'Doi Suthep & Mountain',
+        color: 'bg-amber-100 text-amber-900 border-amber-300',
+        dot: 'bg-amber-500'
+      },
+      maerim: {
+        th: 'แม่ริม & ม่อนแจ่ม', en: 'Mae Rim & Mon Jam',
+        color: 'bg-lime-100 text-lime-900 border-lime-300',
+        dot: 'bg-lime-500'
+      },
+      maetaeng: {
+        th: 'แม่แตง & เชียงดาว', en: 'Mae Taeng & Chiang Dao',
+        color: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        dot: 'bg-emerald-500'
+      },
+      maekampong: {
+        th: 'แม่กำปอง & สันกำแพง', en: 'Mae Kampong & San Kamphaeng',
+        color: 'bg-teal-100 text-teal-900 border-teal-300',
+        dot: 'bg-teal-500'
+      },
+      inthanon: {
+        th: 'ดอยอินทนนท์ & แม่วาง', en: 'Doi Inthanon & Mae Wang',
+        color: 'bg-sky-100 text-sky-900 border-sky-300',
+        dot: 'bg-sky-500'
+      },
+      hangdong: {
+        th: 'หางดง & ล้านนา', en: 'Hang Dong & Lanna',
+        color: 'bg-purple-100 text-purple-900 border-purple-300',
+        dot: 'bg-purple-500'
+      },
+      city: {
+        th: 'คูเมือง & กลางคืน', en: 'Old City & Night',
+        color: 'bg-rose-100 text-rose-900 border-rose-300',
+        dot: 'bg-rose-500'
+      },
+      chiangrai: {
+        th: 'เชียงราย (เต็มวัน)', en: 'Chiang Rai (Full Day)',
+        color: 'bg-indigo-100 text-indigo-900 border-indigo-300',
+        dot: 'bg-indigo-500'
+      }
+    };
+
+    const CITY_TO_ZONE = {
+      suthep: { min: 25, km: 14 },
+      maerim: { min: 40, km: 30 },
+      maetaeng: { min: 65, km: 52 },
+      maekampong: { min: 65, km: 48 },
+      inthanon: { min: 110, km: 92 },
+      hangdong: { min: 25, km: 15 },
+      city: { min: 12, km: 4 },
+      chiangrai: { min: 185, km: 180 }
+    };
+
+    const ZONE_MATRIX = {
+      'suthep-suthep': { min: 15, km: 6 },
+      'maerim-maerim': { min: 15, km: 9 },
+      'maetaeng-maetaeng': { min: 22, km: 16 },
+      'maekampong-maekampong': { min: 18, km: 8 },
+      'inthanon-inthanon': { min: 18, km: 10 },
+      'hangdong-hangdong': { min: 15, km: 7 },
+      'city-city': { min: 10, km: 3 },
+      'chiangrai-chiangrai': { min: 22, km: 14 },
+
+      'maerim-maetaeng': { min: 28, km: 22 },
+      'maerim-city': { min: 35, km: 26 },
+      'maerim-suthep': { min: 42, km: 30 },
+      'suthep-city': { min: 25, km: 12 },
+      'suthep-hangdong': { min: 30, km: 18 },
+      'suthep-maetaeng': { min: 65, km: 52 },
+      'maetaeng-city': { min: 58, km: 48 },
+      'maekampong-city': { min: 60, km: 45 },
+      'hangdong-city': { min: 22, km: 13 },
+      'hangdong-inthanon': { min: 90, km: 78 },
+      'inthanon-city': { min: 105, km: 88 }
+    };
+
+    const ATTRACTIONS = [
+      // === 1. DOI SUTHEP ===
+      {
+        id: 'doisuthep_temple', zone: 'suthep', icon: '🛕',
+        name_th: 'วัดพระธาตุดอยสุเทพราชวรวิหาร', name_en: 'Wat Phra That Doi Suthep',
+        durationMin: 90, feeForeigner: 30, feeThai: 0, cityDriveMin: 30, cityKm: 15,
+        desc_th: 'แลนด์มาร์กคู่เมืองเชียงใหม่ ชมเจดีย์สีทองอร่ามและวิวเมืองเชียงใหม่มุมสูงแบบพาโนรามา',
+        desc_en: 'Chiang Mai’s iconic golden mountaintop temple with sweeping panoramic views over the city.'
+      },
+      {
+        id: 'wat_pha_lat', zone: 'suthep', icon: '🌿',
+        name_th: 'วัดผาลาด (สกทาคามี)', name_en: 'Wat Pha Lat (Hidden Jungle Temple)',
+        durationMin: 60, feeForeigner: 0, feeThai: 0, cityDriveMin: 20, cityKm: 10,
+        desc_th: 'วัดลับกลางป่าใหญ่ริมน้ำตก บรรยากาศสงบร่มเย็น หินแกะสลักโบราณสวยงามราวกับหลุดไปอีกโลก',
+        desc_en: 'Serene moss-covered temple tucked beside a forest stream along the historic Monk’s Trail.'
+      },
+      {
+        id: 'bhubing_hmong', zone: 'suthep', icon: '🌺',
+        name_th: 'พระตำหนักภูพิงค์ฯ & หมู่บ้านม้งดอยปุย', name_en: 'Bhubing Palace & Hmong Village',
+        durationMin: 90, feeForeigner: 50, feeThai: 20, cityDriveMin: 40, cityKm: 21,
+        desc_th: 'เดินชมสวนกุหลาบเมืองหนาวและสัมผัสวิถีชีวิตชาวเขาเผ่าม้ง พร้อมจิบกาแฟอาราบิก้าบนยอดดอย',
+        desc_en: 'Cool-climate royal flower gardens paired with a colorful Hmong hill-tribe village market.'
+      },
+      {
+        id: 'khun_chang_khian', zone: 'suthep', icon: '🌸',
+        name_th: 'ขุนช่างเคี่ยน (ชมซากุระเมืองไทย)', name_en: 'Khun Chang Khian Highland Station',
+        durationMin: 60, feeForeigner: 0, feeThai: 0, cityDriveMin: 50, cityKm: 27,
+        desc_th: 'หมู่บ้านกลางหุบเขาและสถานีวิจัยกาแฟ จุดชมดอกนางพญาเสือโคร่งสีชมพูบานสะพรั่งช่วงฤดูหนาว',
+        desc_en: 'Highland coffee research village famous for pink wild Himalayan cherry blossoms in winter.'
+      },
+      {
+        id: 'doi_pui_viewpoint', zone: 'suthep', icon: '⛺',
+        name_th: 'จุดชมวิวดอยปุย', name_en: 'Doi Pui Peak Viewpoint',
+        durationMin: 45, feeForeigner: 20, feeThai: 20, cityDriveMin: 45, cityKm: 24,
+        desc_th: 'สูดอากาศบริสุทธิ์บนสันเขาดอยสุเทพ-ปุย ชมวิวทิวเขาสลับซับซ้อนยามเช้าและยามเย็น',
+        desc_en: 'Crisp mountain ridge viewpoint overlooking misty valleys in Doi Suthep-Pui National Park.'
+      },
+      {
+        id: 'ang_kaew_cmu', zone: 'suthep', icon: '🌅',
+        name_th: 'อ่างแก้ว มหาวิทยาลัยเชียงใหม่', name_en: 'Ang Kaew Reservoir (CMU)',
+        durationMin: 45, feeForeigner: 0, feeThai: 0, cityDriveMin: 15, cityKm: 5,
+        desc_th: 'อ่างเก็บน้ำสุดโรแมนติกเชิงดอยสุเทพ จุดเดินเล่นถ่ายรูปสะท้อนเงาภูเขาและท้องฟ้ายามเย็น',
+        desc_en: 'Scenic lakeside promenade at the foot of Doi Suthep, perfect for golden-hour reflections.'
+      },
+
+      // === 2. MAE RIM & MON JAM ===
+      {
+        id: 'mon_jam', zone: 'maerim', icon: '⛰️',
+        name_th: 'ม่อนแจ่ม (ดอยม่อนแจ่ม)', name_en: 'Mon Jam Mountain Viewpoint',
+        durationMin: 90, feeForeigner: 40, feeThai: 40, cityDriveMin: 45, cityKm: 38,
+        desc_th: 'ชมวิวภูเขา 360 องศา สัมผัสอากาศหนาว สวนดอกไม้เมืองหนาว และไร่สตรอว์เบอร์รีบนสันเขา',
+        desc_en: '360-degree mountain ridge views, cool breeze, terraced flower farms, and fresh strawberries.'
+      },
+      {
+        id: 'qsb_garden', zone: 'maerim', icon: '🌉',
+        name_th: 'สวนพฤกษศาสตร์ฯ (ทางเดินเหนือเรือนยอดไม้)', name_en: 'Queen Sirikit Botanic Garden (Canopy Walk)',
+        durationMin: 90, feeForeigner: 100, feeThai: 50, cityDriveMin: 40, cityKm: 35,
+        desc_th: 'เดินชมวิวบน Canopy Walkway ทางเดินลอยฟ้าเหนือยอดไม้ที่ยาวที่สุดในไทย พร้อมเรือนกระจกพืชทะเลทราย',
+        desc_en: 'Walk Thailand’s longest treetop canopy walkway and explore glasshouses of tropical & desert flora.'
+      },
+      {
+        id: 'mae_sa_waterfall', zone: 'maerim', icon: '💧',
+        name_th: 'น้ำตกแม่สา 10 ชั้น', name_en: 'Mae Sa Waterfall (10 Tiers)',
+        durationMin: 75, feeForeigner: 100, feeThai: 20, cityDriveMin: 40, cityKm: 28,
+        desc_th: 'น้ำตกชื่อดังท่ามกลางป่าเขียวขจี มีถึง 10 ชั้นให้เดินเล่นพักผ่อนฟังเสียงน้ำไหลตลอดสาย',
+        desc_en: 'Lush 10-tier forest waterfall in Mae Sa Valley with shady riverside walking trails.'
+      },
+      {
+        id: 'pongyang_coaster', zone: 'maerim', icon: '🎢',
+        name_th: 'โป่งแยง จังเกิ้ล โคสเตอร์ & ซิปไลน์', name_en: 'Pongyang Jungle Coaster & Zipline',
+        durationMin: 90, feeForeigner: 350, feeThai: 350, cityDriveMin: 45, cityKm: 36,
+        desc_th: 'มันส์สุดขีดกับรถไฟเหาะกลางป่าและซิปไลน์ชมวิวหุบเขาแม่ริม พร้อมคาเฟ่ริมน้ำตก',
+        desc_en: 'Adrenaline-pumping jungle coaster, zipline adventures, and cliffside cafe thrills.'
+      },
+      {
+        id: 'tiger_kingdom', zone: 'maerim', icon: '🐯',
+        name_th: 'คุ้มเสือแม่ริม (Tiger Kingdom)', name_en: 'Tiger Kingdom Mae Rim',
+        durationMin: 90, feeForeigner: 900, feeThai: 500, cityDriveMin: 30, cityKm: 19,
+        desc_th: 'สัมผัสความตื่นเต้นใกล้ชิดเสือโคร่งหลายช่วงวัยในพื้นที่ดูแลเฉพาะ พร้อมจุดถ่ายภาพสุดเร้าใจ',
+        desc_en: 'Up-close wildlife encounter with tigers of various ages under professional trainer supervision.'
+      },
+      {
+        id: 'flower_farm_maerim', zone: 'maerim', icon: '💐',
+        name_th: 'สวนดอกไม้แม่ริม (I Love Flower / Ying Yong)', name_en: 'Mae Rim Flower Fields',
+        durationMin: 60, feeForeigner: 70, feeThai: 70, cityDriveMin: 35, cityKm: 27,
+        desc_th: 'ทุ่งดอกมากาเร็ตและดอกไม้หลากสีสุดละลานตา มุมถ่ายรูปปังทุกฤดูหนาวและปลายฝน',
+        desc_en: 'Vibrant seasonal flower fields with panoramic mountain backdrops for dreamy photos.'
+      },
+      {
+        id: 'huay_tueng_thao', zone: 'maerim', icon: '🦍',
+        name_th: 'ห้วยตึงเฒ่า (หุ่นฟางคิงคองยักษ์)', name_en: 'Huay Tueng Thao Lake & Giant Straw Art',
+        durationMin: 75, feeForeigner: 50, feeThai: 20, cityDriveMin: 25, cityKm: 13,
+        desc_th: 'อ่างเก็บน้ำวิวภูเขาและทุ่งนา พร้อมประติมากรรมหุ่นฟางคิงคองยักษ์ และซุ้มอาหารริมน้ำ',
+        desc_en: 'Relaxing lakeside bamboo huts, giant straw King Kong sculptures, and mountain reflections.'
+      },
+
+      // === 3. MAE TAENG & CHIANG DAO ===
+      {
+        id: 'bua_tong', zone: 'maetaeng', icon: '💦',
+        name_th: 'น้ำตกบัวตอง (น้ำตกเหนียว)', name_en: 'Bua Tong Sticky Waterfall',
+        durationMin: 120, feeForeigner: 0, feeThai: 0, cityDriveMin: 75, cityKm: 58,
+        desc_th: 'มหัศจรรย์ธรรมชาติ! น้ำตกหินปูนที่เดินไต่ขึ้นหน้าผาได้ด้วยเท้าเปล่าแบบไม่ลื่น สนุกสุดๆ ทั้งครอบครัว',
+        desc_en: 'Climb straight up cascading limestone rocks barefoot thanks to natural mineral grip—pure fun!'
+      },
+      {
+        id: 'dantewada', zone: 'maetaeng', icon: '🧚',
+        name_th: 'แดนเทวดา (Dantewada)', name_en: 'Dantewada Land of Angels',
+        durationMin: 90, feeForeigner: 80, feeThai: 80, cityDriveMin: 45, cityKm: 36,
+        desc_th: 'อาณาจักรน้ำตกจำลอง สวนดอกไม้ และหมอกแฟนตาซี มุมถ่ายรูปสวยอลังการเหมือนเมืองสวรรค์',
+        desc_en: 'Whimsical waterfall park with misty gardens, caves, and dramatic photo spots.'
+      },
+      {
+        id: 'wat_ban_den', zone: 'maetaeng', icon: '🏛️',
+        name_th: 'วัดบ้านเด่นสะหรีศรีเมืองแกน', name_en: 'Wat Ban Den (Blue & Gold Temple)',
+        durationMin: 60, feeForeigner: 0, feeThai: 0, cityDriveMin: 55, cityKm: 44,
+        desc_th: 'วัดล้านนาสุดวิจิตรบนเนินเขา โดดเด่นด้วยวิหารสีน้ำเงิน-ทองและประติมากรรม 12 นักษัตร',
+        desc_en: 'Dazzling hilltop Lanna temple complex famed for its vibrant blue roofs and intricate carvings.'
+      },
+      {
+        id: 'elephant_sanctuary', zone: 'maetaeng', icon: '🐘',
+        name_th: 'ปางช้างแม่แตงเชิงอนุรักษ์', name_en: 'Ethical Mae Taeng Elephant Sanctuary',
+        durationMin: 150, feeForeigner: 1500, feeThai: 900, cityDriveMin: 70, cityKm: 55,
+        desc_th: 'ใช้เวลากับน้องช้างอย่างมีจริยธรรม ให้อาหาร เดินเล่นริมน้ำ และอาบน้ำโคลนอย่างใกล้ชิด (No riding)',
+        desc_en: 'Ethical, no-riding elephant encounter: feed, walk alongside, and bathe rescued elephants.'
+      },
+      {
+        id: 'elely_cafe', zone: 'maetaeng', icon: '🧋',
+        name_th: 'คาเฟ่ช้างแม่แตง (Elely / Pang Dee Dee)', name_en: 'Elephant Cafe (Elely / Pang Dee Dee)',
+        durationMin: 60, feeForeigner: 0, feeThai: 0, cityDriveMin: 55, cityKm: 46,
+        desc_th: 'พักจิบเครื่องดื่มเย็นๆ ท่ามกลางธรรมชาติ พร้อมชมความน่ารักของน้องช้างริมลำธาร',
+        desc_en: 'Relaxing riverside coffee break where friendly elephants stroll nearby in a lush valley.'
+      },
+      {
+        id: 'maetaeng_rafting', zone: 'maetaeng', icon: '🛶',
+        name_th: 'ล่องแพไม้ไผ่แม่แตง & ขับ ATV', name_en: 'Mae Taeng Bamboo Rafting & ATV',
+        durationMin: 120, feeForeigner: 800, feeThai: 600, cityDriveMin: 65, cityKm: 52,
+        desc_th: 'ผจญภัยสายลุย ล่องแพชมธรรมชาติสองฝั่งแม่น้ำแตง หรือขับรถ ATV ลุยเส้นทางป่าเขา',
+        desc_en: 'Adventure combo: peaceful bamboo rafting down the Mae Taeng River or off-road ATV trails.'
+      },
+      {
+        id: 'chiang_dao_cave', zone: 'maetaeng', icon: '🕯️',
+        name_th: 'ถ้ำเชียงดาว (วัดถ้ำเชียงดาว)', name_en: 'Chiang Dao Cave & Lantern Walk',
+        durationMin: 90, feeForeigner: 40, feeThai: 20, cityDriveMin: 80, cityKm: 72,
+        desc_th: 'สำรวจถ้ำหินงอกหินย้อยขนาดมหึมาใต้ดอยหลวงเชียงดาว พร้อมไกด์ถือตะเกียงนำทางเข้าสู่โถงถ้ำลึก',
+        desc_en: 'Explore dramatic limestone caverns beneath Doi Luang with an optional local lantern guide.'
+      },
+      {
+        id: 'wat_tham_pha_plong', zone: 'maetaeng', icon: '🧘',
+        name_th: 'วัดถ้ำผาปล่อง (เชียงดาว)', name_en: 'Wat Tham Pha Plong Forest Monastery',
+        durationMin: 60, feeForeigner: 0, feeThai: 0, cityDriveMin: 85, cityKm: 75,
+        desc_th: 'เดินขึ้นบันได 510 ขั้นท่ามกลางป่าเงียบสงบ สักการะเจดีย์และชมวิวผาหินเชียงดาวอันศักดิ์สิทธิ์',
+        desc_en: 'Peaceful hillside forest monastery reached by 510 shaded steps with limestone cliff views.'
+      },
+      {
+        id: 'chiang_dao_cafe', zone: 'maetaeng', icon: '🏔️',
+        name_th: 'จุดชมวิวดอยหลวงเชียงดาว & คาเฟ่บ้านระเบียงดาว', name_en: 'Doi Luang Chiang Dao Viewpoint & Cafes',
+        durationMin: 60, feeForeigner: 0, feeThai: 0, cityDriveMin: 95, cityKm: 82,
+        desc_th: 'จิบกาแฟหลักสิบ วิวภูเขาหินปูนสูงตระหง่านหลักล้านที่ดอยหลวงเชียงดาว',
+        desc_en: 'Sip local mountain coffee facing Thailand’s third-highest peak, dramatic Doi Luang.'
+      },
+
+      // === 4. MAE KAMPONG & SAN KAMPHAENG ===
+      {
+        id: 'maekampong_village', zone: 'maekampong', icon: '🏡',
+        name_th: 'หมู่บ้านแม่กำปอง & น้ำตกแม่กำปอง', name_en: 'Mae Kampong Village & Waterfall',
+        durationMin: 150, feeForeigner: 0, feeThai: 0, cityDriveMin: 70, cityKm: 50,
+        desc_th: 'หมู่บ้านสโลว์ไลฟ์กลางหุบเขาอายุกว่า 100 ปี อากาศเย็นสบายทั้งปี เดินเล่นริมลำธาร ชิมข้าวซอยและเมี่ยง',
+        desc_en: 'Centuries-old mountain village with cool mist, forest stream cafes, and authentic Northern food.'
+      },
+      {
+        id: 'first_valley', zone: 'maekampong', icon: '☕',
+        name_th: 'First Valley Coffee Academy', name_en: 'First Valley Coffee Academy',
+        durationMin: 60, feeForeigner: 0, feeThai: 0, cityDriveMin: 50, cityKm: 36,
+        desc_th: 'แวะชิมกาแฟสเปเชียลตี้คั่วสดท่ามกลางหุบเขา ก่อนขึ้นไปสัมผัสอากาศหนาวที่แม่กำปอง',
+        desc_en: 'Specialty mountain coffee roastery nestled in the valley—the ideal warm-up stop en route.'
+      },
+      {
+        id: 'kew_fin', zone: 'maekampong', icon: '☁️',
+        name_th: 'จุดชมวิวกิ่วฝิ่น (รอยต่อเชียงใหม่-ลำปาง)', name_en: 'Kew Fin Summit Viewpoint',
+        durationMin: 45, feeForeigner: 0, feeThai: 0, cityDriveMin: 85, cityKm: 56,
+        desc_th: 'จุดชมทะเลหมอกและพระอาทิตย์ขึ้นเหนือหมู่บ้านแม่กำปอง สูงกว่า 1,500 เมตร อากาศเย็นตลอดปี',
+        desc_en: 'High mountain pass (1,517 m) above Mae Kampong offering panoramic cloud-sea vistas.'
+      },
+      {
+        id: 'the_giant_cafe', zone: 'maekampong', icon: '🌳',
+        name_th: 'เดอะไจแอนท์ เชียงใหม่ (คาเฟ่บนต้นไม้ยักษ์)', name_en: 'The Giant Chiang Mai Treehouse Cafe',
+        durationMin: 60, feeForeigner: 0, feeThai: 0, cityDriveMin: 75, cityKm: 52,
+        desc_th: 'จิบกาแฟบนบ้านต้นไม้ยักษ์กลางป่าลึก พร้อมสะพานแขวนถ่ายรูปสุดชิคท่ามกลางหุบเขา',
+        desc_en: 'Iconic giant treehouse cafe suspended above a lush forest valley with a suspension bridge.'
+      },
+      {
+        id: 'skp_hot_springs', zone: 'maekampong', icon: '♨️',
+        name_th: 'น้ำพุร้อนสันกำแพง', name_en: 'San Kamphaeng Hot Springs',
+        durationMin: 75, feeForeigner: 100, feeThai: 40, cityDriveMin: 45, cityKm: 36,
+        desc_th: 'แช่เท้าผ่อนคลายในน้ำแร่ธรรมชาติ ชมน้ำพุร้อนพุ่งสูง และลองต้มไข่น้ำแร่แสนสนุก',
+        desc_en: 'Soak your feet in natural mineral springs, watch geysers, and boil eggs in hot pools.'
+      },
+      {
+        id: 'muang_on_cave', zone: 'maekampong', icon: '🦇',
+        name_th: 'ถ้ำเมืองออน', name_en: 'Muang On Cave',
+        durationMin: 60, feeForeigner: 30, feeThai: 30, cityDriveMin: 45, cityKm: 35,
+        desc_th: 'ถ้ำศักดิ์สิทธิ์กลางหุบเขาแม่ออน มีพระธาตุนมผาและหินงอกหินย้อยสวยงามแปลกตา',
+        desc_en: 'Sacred hillside limestone cavern featuring a subterranean stupa and dramatic formations.'
+      },
+      {
+        id: 'bo_sang_umbrella', zone: 'maekampong', icon: '☂️',
+        name_th: 'ศูนย์หัตถกรรมร่มบ่อสร้าง', name_en: 'Bo Sang Umbrella Craft Village',
+        durationMin: 60, feeForeigner: 0, feeThai: 0, cityDriveMin: 25, cityKm: 12,
+        desc_th: 'ชมการทำร่มกระดาษสาและเพ้นท์ลวดลายด้วยมือแบบดั้งเดิม พร้อมมุมถ่ายรูปร่มสีสันสดใส',
+        desc_en: 'Watch master artisans craft and hand-paint traditional colorful Saa-paper umbrellas.'
+      },
+      {
+        id: 'maiiam_museum', zone: 'maekampong', icon: '🖼️',
+        name_th: 'พิพิธภัณฑ์ศิลปะร่วมสมัยใหม่เอี่ยม (MAIIAM)', name_en: 'MAIIAM Contemporary Art Museum',
+        durationMin: 75, feeForeigner: 200, feeThai: 150, cityDriveMin: 25, cityKm: 14,
+        desc_th: 'พิพิธภัณฑ์ศิลปะร่วมสมัยระดับเอเชีย โดดเด่นด้วยกำแพงกระจกสะท้อนแสงและนิทรรศการหมุนเวียนสุดล้ำ',
+        desc_en: 'Renowned contemporary art museum famous for its shimmering mirrored facade and exhibitions.'
+      },
+
+      // === 5. DOI INTHANON & MAE WANG ===
+      {
+        id: 'inthanon_summit', zone: 'inthanon', icon: '🏔️',
+        name_th: 'ยอดดอยอินทนนท์ & เส้นทางอ่างกา', name_en: 'Doi Inthanon Summit & Ang Ka Trail',
+        durationMin: 90, feeForeigner: 300, feeThai: 60, cityDriveMin: 120, cityKm: 98,
+        desc_th: 'จุดสูงสุดแดนสยาม (2,565 ม.) เดินสะพานไม้ป่าดึกดำบรรพ์ที่ปกคลุมด้วยมอสและเฟิร์นสุดมหัศจรรย์',
+        desc_en: 'Stand at Thailand’s highest peak (2,565 m) and wander the misty, moss-draped Ang Ka boardwalk.'
+      },
+      {
+        id: 'twin_pagodas', zone: 'inthanon', icon: '👑',
+        name_th: 'พระมหาธาตุนภเมทนีดล-นภพลภูมิสิริ', name_en: 'Twin Royal Pagodas & Flower Garden',
+        durationMin: 60, feeForeigner: 100, feeThai: 100, cityDriveMin: 110, cityKm: 92,
+        desc_th: 'พระมหาธาตุคู่บนยอดเขา พร้อมสวนดอกไม้เมืองหนาวและจุดชมวิวทะเลหมอกสุดตระการตา',
+        desc_en: 'Majestic hilltop twin pagodas framed by terraced alpine flower gardens and cloud-sea views.'
+      },
+      {
+        id: 'wachirathan', zone: 'inthanon', icon: '🌊',
+        name_th: 'น้ำตกวชิรธาร', name_en: 'Wachirathan Waterfall',
+        durationMin: 45, feeForeigner: 0, feeThai: 0, cityDriveMin: 90, cityKm: 76,
+        desc_th: 'น้ำตกขนาดใหญ่ทรงพลังที่มีละอองน้ำฟุ้งกระจาย มักเห็นสายรุ้งพาดผ่านยามแสงแดดส่อง',
+        desc_en: 'Roaring 80-meter cascade famous for rainbows shimmering through the cool mist.'
+      },
+      {
+        id: 'pha_dok_siew', zone: 'inthanon', icon: '🥾',
+        name_th: 'เส้นทางเดินป่าผาดอกเสี้ยว & กาแฟแม่กลางหลวง', name_en: 'Pha Dok Siew Trail & Mae Klang Luang',
+        durationMin: 120, feeForeigner: 100, feeThai: 100, cityDriveMin: 105, cityKm: 85,
+        desc_th: 'เดินชมธรรมชาติผ่านน้ำตก นาขั้นบันได และปิดท้ายด้วยกาแฟดริปสดของชาวปกาเกอะญอ',
+        desc_en: 'Guided nature walk past waterfalls and terraced rice fields ending with fresh Karen village coffee.'
+      },
+      {
+        id: 'kew_mae_pan', zone: 'inthanon', icon: '🌾',
+        name_th: 'เส้นทางศึกษาธรรมชาติกิ่วแม่ปาน (พ.ย.-พ.ค.)', name_en: 'Kew Mae Pan Nature Trail (Nov–May)',
+        durationMin: 150, feeForeigner: 100, feeThai: 100, cityDriveMin: 115, cityKm: 94,
+        desc_th: 'เส้นทางเดินป่าชมวิวสันเขาและทุ่งหญ้ากึ่งอัลไพน์ที่สวยที่สุดแห่งหนึ่งของไทย (มีไกด์ท้องถิ่น)',
+        desc_en: 'Spectacular 3.2 km ridge trek above the clouds through cloud forest and alpine meadows.'
+      },
+      {
+        id: 'mae_ya_waterfall', zone: 'inthanon', icon: '🏞️',
+        name_th: 'น้ำตกแม่ยะ', name_en: 'Mae Ya Waterfall',
+        durationMin: 60, feeForeigner: 0, feeThai: 0, cityDriveMin: 80, cityKm: 68,
+        desc_th: 'น้ำตกที่ใหญ่และสวยที่สุดแห่งหนึ่งในอุทยานฯ ดอยอินทนนท์ สายน้ำไหลลดหลั่นกว่า 30 ชั้น',
+        desc_en: 'Monumental 260-meter cascading waterfall curtain, one of Thailand’s grandest.'
+      },
+      {
+        id: 'wat_chom_thong', zone: 'inthanon', icon: '🙏',
+        name_th: 'วัดพระธาตุศรีจอมทองวรวิหาร', name_en: 'Wat Phra That Si Chom Thong',
+        durationMin: 45, feeForeigner: 0, feeThai: 0, cityDriveMin: 60, cityKm: 58,
+        desc_th: 'วัดพระธาตุประจำปีเกิดปีชวด และเป็นที่ประดิษฐานพระบรมสารีริกธาตุคู่บ้านคู่เมืองจอมทอง',
+        desc_en: 'Revered 15th-century Lanna temple en route to Doi Inthanon, sacred to those born in the Year of the Rat.'
+      },
+      {
+        id: 'mae_wang_rafting', zone: 'inthanon', icon: '🎋',
+        name_th: 'ล่องแพไม้ไผ่แม่วาง', name_en: 'Mae Wang Bamboo Rafting',
+        durationMin: 90, feeForeigner: 500, feeThai: 400, cityDriveMin: 60, cityKm: 48,
+        desc_th: 'ล่องแพไม้ไผ่ชิลๆ กลางลำน้ำวาง ชมวิวป่าเขาและวิถีชีวิตชุมชนท้องถิ่นสุดผ่อนคลาย',
+        desc_en: 'Gentle bamboo raft float down the scenic Mae Wang river through lush countryside.'
+      },
+
+      // === 6. HANG DONG & LANNA ===
+      {
+        id: 'rajapruek', zone: 'hangdong', icon: '🌸',
+        name_th: 'อุทยานหลวงราชพฤกษ์ (หอคำหลวง)', name_en: 'Royal Park Rajapruek',
+        durationMin: 120, feeForeigner: 200, feeThai: 100, cityDriveMin: 25, cityKm: 14,
+        desc_th: 'ชมความสง่างามของหอคำหลวงสถาปัตยกรรมล้านนา และสวนพฤกษศาสตร์นานาชาติสุดร่มรื่น',
+        desc_en: 'Grand Lanna-style Ho Kham Luang pavilion surrounded by 24 international botanical gardens.'
+      },
+      {
+        id: 'baan_kang_wat', zone: 'hangdong', icon: '🎨',
+        name_th: 'บ้านข้างวัด & วัดอุโมงค์', name_en: 'Baan Kang Wat & Wat Umong',
+        durationMin: 90, feeForeigner: 20, feeThai: 0, cityDriveMin: 18, cityKm: 8,
+        desc_th: 'หมู่บ้านงานคราฟต์สุดฮิปและวัดอุโมงค์อายุ 700 ปี เดินชมอุโมงค์อิฐโบราณและชิมขนมโฮมเมด',
+        desc_en: 'Artisan craft village paired with the 700-year-old forest tunnel temple of Wat Umong.'
+      },
+      {
+        id: 'yam_khang', zone: 'hangdong', icon: '🔥',
+        name_th: 'บ้านไร่กองขิง (นวดย่ำขาง & สปาล้านนา)', name_en: 'Ban Rai Kong Khing (Yam Khang Fire Massage)',
+        durationMin: 90, feeForeigner: 500, feeThai: 400, cityDriveMin: 25, cityKm: 16,
+        desc_th: 'เปิดประสบการณ์ภูมิปัญญาล้านนา “ย่ำขาง” นวดบำบัดด้วยสมุนไพรและความร้อน ผ่อนคลายกล้ามเนื้อขั้นสุด',
+        desc_en: 'Authentic Lanna wellness ritual using heated herbal iron plates for deep muscle recovery.'
+      },
+      {
+        id: 'baan_tawai', zone: 'hangdong', icon: '🪵',
+        name_th: 'หมู่บ้านถวาย (หัตถกรรมแกะสลักไม้)', name_en: 'Baan Tawai Handicraft Village',
+        durationMin: 90, feeForeigner: 0, feeThai: 0, cityDriveMin: 25, cityKm: 17,
+        desc_th: 'แหล่งรวมงานแกะสลักไม้และของตกแต่งบ้านสไตล์ล้านนาฝีมือช่างชั้นครู',
+        desc_en: 'Northern Thailand’s renowned woodcarving and artisan home-decor center.'
+      },
+      {
+        id: 'grand_canyon', zone: 'hangdong', icon: '🏊',
+        name_th: 'แกรนด์แคนยอน เชียงใหม่ (Grand Canyon Water Park)', name_en: 'Grand Canyon Water Park',
+        durationMin: 120, feeForeigner: 950, feeThai: 650, cityDriveMin: 30, cityKm: 20,
+        desc_th: 'สวนน้ำกลางหน้าผาดินแดงสุดมันส์ มีเครื่องเล่นเป่าลม ซิปไลน์ และพายคายัคสุดชิล',
+        desc_en: 'Floating obstacle course, cliff jumping, zipline, and kayaking in a dramatic red-cliff quarry.'
+      },
+      {
+        id: 'loha_prasat_ton_kwen', zone: 'hangdong', icon: '🏛️',
+        name_th: 'โลหะปราสาท วัดบ้านปง & วัดต้นเกว๋น', name_en: 'Loha Prasat Wat Ban Pong & Wat Ton Kwen',
+        durationMin: 90, feeForeigner: 0, feeThai: 0, cityDriveMin: 25, cityKm: 16,
+        desc_th: 'ชมโลหะปราสาทแห่งล้านนาสีขาวเงินบนยอดเขา และวัดต้นเกว๋นสถาปัตยกรรมไม้ล้านนาแท้ที่สมบูรณ์ที่สุด',
+        desc_en: 'Hilltop silver-white Loha Prasat paired with classic 19th-century wooden Lanna Wat Ton Kwen.'
+      },
+
+      // === 7. OLD CITY & NIGHT ===
+      {
+        id: 'old_city_temples', zone: 'city', icon: '🏯',
+        name_th: 'วัดเจดีย์หลวง & วัดพระสิงห์ (คูเมือง)', name_en: 'Old City Temples (Chedi Luang & Phra Singh)',
+        durationMin: 90, feeForeigner: 50, feeThai: 0, cityDriveMin: 10, cityKm: 3,
+        desc_th: 'ย้อนรอยอาณาจักรล้านนา ชมเจดีย์หลวงเก่าแก่กว่า 600 ปี และพระพุทธสิหิงค์คู่บ้านคู่เมือง',
+        desc_en: 'Walk through 600 years of Lanna history at Chiang Mai’s two most revered Old City temples.'
+      },
+      {
+        id: 'thapae_warorot', zone: 'city', icon: '🧱',
+        name_th: 'ประตูท่าแพ & กาดหลวง (ตลาดวโรรส)', name_en: 'Tha Phae Gate & Warorot Market',
+        durationMin: 75, feeForeigner: 0, feeThai: 0, cityDriveMin: 10, cityKm: 3,
+        desc_th: 'เช็คอินกำแพงอิฐประตูท่าแพสุดคลาสสิก แล้วไปช้อปของฝากเชียงใหม่ ไส้อั่ว น้ำพริกหนุ่ม ที่กาดหลวง',
+        desc_en: 'Snap photos at the historic brick Tha Phae Gate and browse Northern delicacies at Warorot Market.'
+      },
+      {
+        id: 'lok_moli_sri_suphan', zone: 'city', icon: '🥈',
+        name_th: 'วัดโลกโมฬี & วัดศรีสุพรรณ (อุโบสถเงิน)', name_en: 'Wat Lok Moli & Silver Temple (Wat Sri Suphan)',
+        durationMin: 75, feeForeigner: 50, feeThai: 0, cityDriveMin: 12, cityKm: 4,
+        desc_th: 'ชมเจดีย์อิฐโบราณวัดโลกโมฬี และอุโบสถเงินแท้ทั้งหลังแห่งแรกของโลกที่วัดศรีสุพรรณ',
+        desc_en: 'Ancient brick chedi of Wat Lok Moli and the world’s first handcrafted silver ordination hall.'
+      },
+      {
+        id: 'night_safari', zone: 'city', icon: '🦁',
+        name_th: 'เชียงใหม่ไนท์ซาฟารี (Chiang Mai Night Safari)', name_en: 'Chiang Mai Night Safari',
+        durationMin: 150, feeForeigner: 850, feeThai: 350, cityDriveMin: 25, cityKm: 14,
+        hasDirectPerk: true,
+        desc_th: 'ผจญภัยยามค่ำคืน นั่งรถรางชมสัตว์ป่าระยะประชิด! (จองตรงกับคนขับรับส่วนลดค่าบัตรเข้าชมพิเศษ)',
+        desc_en: 'Thrilling nocturnal wildlife tram adventure! (Special ticket discount when booked direct with us)'
+      },
+      {
+        id: 'walking_street', zone: 'city', icon: '🏮',
+        name_th: 'ถนนคนเดินท่าแพ / วัวลาย (เสาร์-อาทิตย์)', name_en: 'Sunday / Saturday Night Walking Street',
+        durationMin: 120, feeForeigner: 0, feeThai: 0, cityDriveMin: 10, cityKm: 3,
+        desc_th: 'เดินชิลถนนคนเดินยอดฮิต ชิมสตรีทฟู้ดล้านนา ฟังดนตรีเปิดหมวก และช้อปงานแฮนด์เมด',
+        desc_en: 'Lively evening market packed with local street food, live music, and artisan crafts.'
+      },
+
+      // === 8. CHIANG RAI ===
+      {
+        id: 'white_temple', zone: 'chiangrai', icon: '🤍',
+        name_th: 'วัดร่องขุ่น (White Temple)', name_en: 'White Temple (Wat Rong Khun)',
+        durationMin: 90, feeForeigner: 200, feeThai: 0, cityDriveMin: 180, cityKm: 180,
+        desc_th: 'งานพุทธศิลป์ระดับโลกสีขาวบริสุทธิ์ระยิบระยับ ผลงานอาจารย์เฉลิมชัย โฆษิตพิพัฒน์',
+        desc_en: 'World-famous gleaming white contemporary temple masterpiece by artist Chalermchai Kositpipat.'
+      },
+      {
+        id: 'blue_temple', zone: 'chiangrai', icon: '💙',
+        name_th: 'วัดร่องเสือเต้น (Blue Temple)', name_en: 'Blue Temple (Wat Rong Suea Ten)',
+        durationMin: 60, feeForeigner: 0, feeThai: 0, cityDriveMin: 195, cityKm: 192,
+        desc_th: 'วิหารสีน้ำเงินครามตัดลวดลายทองอันน่าตื่นตา พร้อมพระพุทธรูปสีขาวมุกกลางโถงวิหาร',
+        desc_en: 'Electric sapphire-blue temple with intricate gold accents and a luminous white Buddha statue.'
+      },
+      {
+        id: 'black_house', zone: 'chiangrai', icon: '🖤',
+        name_th: 'พิพิธภัณฑ์บ้านดำ (Black House)', name_en: 'Black House (Baan Dam Museum)',
+        durationMin: 60, feeForeigner: 80, feeThai: 80, cityDriveMin: 205, cityKm: 202,
+        desc_th: 'อาณาจักรศิลปะล้านนาร่วมสมัยโทนสีดำขรึม ผลงานระดับตำนานของอาจารย์ถวัลย์ ดัชนี',
+        desc_en: 'Dramatic dark-timber art complex showcasing the bold works of National Artist Thawan Duchanee.'
+      },
+      {
+        id: 'red_temple', zone: 'chiangrai', icon: '🐉',
+        name_th: 'วัดห้วยปลากั้ง (เจ้าแม่กวนอิมยักษ์)', name_en: 'Wat Huay Pla Kang (Big Guan Yin)',
+        durationMin: 60, feeForeigner: 40, feeThai: 40, cityDriveMin: 200, cityKm: 198,
+        desc_th: 'สักการะองค์เจ้าแม่กวนอิมสีขาวขนาดใหญ่สูง 25 ชั้น พร้อมเจดีย์พบโชค 9 ชั้นชมวิวเมืองเชียงราย',
+        desc_en: 'Monumental 25-story white Guan Yin statue with an elevator to panoramic hilltop views.'
+      },
+      {
+        id: 'mae_kachan', zone: 'chiangrai', icon: '🥚',
+        name_th: 'น้ำพุร้อนแม่ขะจาน (จุดพักครึ่งทาง)', name_en: 'Mae Kachan Hot Spring (Rest Stop)',
+        durationMin: 30, feeForeigner: 0, feeThai: 0, cityDriveMin: 80, cityKm: 75,
+        desc_th: 'แวะยืดเส้นยืดสาย แช่เท้าคลายเมื่อย และต้มไข่นกกระทาในบ่อน้ำพุร้อนระหว่างทางไปเชียงราย',
+        desc_en: 'Refreshing halfway rest stop to stretch, soak feet, and boil quail eggs en route to Chiang Rai.'
+      },
+      {
+        id: 'golden_triangle', zone: 'chiangrai', icon: '🌏',
+        name_th: 'สามเหลี่ยมทองคำ (เชียงแสน)', name_en: 'Golden Triangle (Mekong Border)',
+        durationMin: 75, feeForeigner: 0, feeThai: 0, cityDriveMin: 240, cityKm: 245,
+        desc_th: 'จุดบรรจบแม่น้ำโขง 3 แผ่นดิน ไทย-ลาว-เมียนมา ชมวิวริมโขงและพระพุทธนวล้านตื้อองค์ใหญ่',
+        desc_en: 'Historic Mekong River viewpoint where Thailand, Laos, and Myanmar meet.'
+      }
+    ];
+
+    const PRESETS = {
+      waterfall: {
+        mode: 'full',
+        startMin: 510,
+        days: [['dantewada', 'wat_ban_den', 'bua_tong', 'elely_cafe']]
+      },
+      doisuthep: {
+        mode: 'full',
+        startMin: 510,
+        days: [['wat_pha_lat', 'doisuthep_temple', 'bhubing_hmong', 'baan_kang_wat']]
+      },
+      inthanon: {
+        mode: 'full',
+        startMin: 480,
+        days: [['wachirathan', 'inthanon_summit', 'twin_pagodas', 'pha_dok_siew']]
+      },
+      maekampong: {
+        mode: 'half',
+        startMin: 540,
+        days: [['first_valley', 'maekampong_village']]
+      },
+      monjam: {
+        mode: 'full',
+        startMin: 510,
+        days: [['qsb_garden', 'mon_jam', 'pongyang_coaster', 'huay_tueng_thao']]
+      },
+      chiangrai: {
+        mode: 'full',
+        startMin: 420,
+        days: [['mae_kachan', 'white_temple', 'blue_temple', 'black_house']]
+      }
+    };
+
+    // =========================================================================
+    // 2. I18N DICTIONARY
+    // =========================================================================
+    const I18N = {
+      th: {
+        badge_top: 'CHIANG MAI PRIVATE JIGSAW TOUR',
+        btn_surprise: 'สุ่มจัดทริปน่าตื่นเต้น',
+        hero_title: 'ต่อจิ๊กซอร์ทริปเชียงใหม่ในแบบของคุณ',
+        hero_sub: 'เลือกสถานที่ที่อยากไปมาต่อกันเหมือนตัวต่อจิ๊กซอร์ ระบบคำนวณเวลาเดินทางระหว่างจุด เรื่องเล่าไฮไลต์ และงบประมาณต่อคนให้ทันที!',
+        presets_label: 'ทริปยอดนิยม:',
+        preset_waterfall: 'น้ำตกบัวตอง & แดนเทวดา',
+        preset_doisuthep: 'ดอยสุเทพ & วัฒนธรรมล้านนา',
+        preset_inthanon: 'ดอยอินทนนท์ Full Day',
+        preset_maekampong: 'แม่กำปอง Slow Life',
+        preset_monjam: 'ม่อนแจ่ม & สวนพฤกษฯ',
+        preset_chiangrai: 'เชียงราย 3 วัดดัง',
+        label_mode: 'รูปแบบ:',
+        mode_half: 'ครึ่งวัน (4-5 ชม.)',
+        mode_full: 'เต็มวัน (8-10 ชม.)',
+        mode_multi: 'หลายวัน (Multi-Day)',
+        label_start: 'เริ่มรับ:',
+        label_pickup: 'จุดรับ:',
+        pickup_oldcity: 'ตัวเมือง / คูเมือง',
+        pickup_nimman: 'นิมมานเหมินท์',
+        pickup_airport: 'สนามบินเชียงใหม่ (CNX)',
+        label_pax: 'ผู้เดินทาง:',
+        lib_title: 'คลังจิ๊กซอร์สถานที่ท่องเที่ยว',
+        btn_add_day: 'เพิ่มวัน',
+        btn_clear_day: 'ล้างวันนี้',
+        calc_badge: 'สรุปความคุ้มค่า & ราคาทริป',
+        per_person_unit: '/ ท่าน (โดยประมาณ)',
+        btn_copy: 'คัดลอกแผน',
+        btn_whatsapp: 'WhatsApp',
+        btn_line: 'LINE OA',
+        btn_wechat: 'WeChat',
+        stat_total_time: 'เวลารวมทั้งวัน',
+        stat_drive_time: 'เวลาอยู่บนรถ',
+        stat_stops: 'จำนวนจุดเช็คอิน',
+        stat_vibe: 'ระดับความสนุก',
+        perks_default: 'สิทธิพิเศษจองตรง: ปรับเวลาเที่ยวได้ยืดหยุ่น + ฟรีน้ำดื่มเย็นตลอดทริป + ไม่มีค่าใช้จ่ายแอบแฝง',
+        perks_nightsafari: '🎁 สิทธิพิเศษจองตรง: รับส่วนลดบัตรเข้าชม Chiang Mai Night Safari ทันที + ฟรีน้ำดื่มเย็นตลอดทริป!',
+        story_title: 'เรื่องเล่าประจำวันสำหรับทริปนี้',
+        all_zones: 'ทั้งหมด',
+        search_placeholder: 'ค้นหาสถานที่ เช่น น้ำตกบัวตอง, ดอยสุเทพ, ช้าง...',
+        visitor_foreigner: 'บัตรเข้าชม: ชาวต่างชาติ',
+        visitor_thai: 'บัตรเข้าชม: คนไทย',
+        add_piece: '+ ต่อจิ๊กซอร์',
+        added_piece: '✓ อยู่ในแผนแล้ว',
+        free: 'เข้าฟรี',
+        empty_title: 'ยังไม่มีตัวต่อจิ๊กซอร์ในวันนี้',
+        empty_sub: 'เลือกสถานที่จากคลังด้านซ้าย หรือกดปุ่ม "ทริปยอดนิยม" ด้านบนเพื่อเริ่มต้นจัดแผน!',
+        drive_from_pickup: 'รับจากโรงแรม/จุดนัดพบ → เดินทางประมาณ',
+        drive_between: 'ขับรถไปจุดถัดไปประมาณ',
+        drive_return: 'เดินทางกลับส่งที่พักประมาณ',
+        stay_label: 'เวลาเที่ยว:',
+        min_unit: 'นาที',
+        km_unit: 'กม.',
+        hr_unit: 'ชม.'
+      },
+      en: {
+        badge_top: 'CHIANG MAI PRIVATE JIGSAW TOUR',
+        btn_surprise: 'Surprise Me!',
+        hero_title: 'Build Your Chiang Mai Jigsaw Adventure',
+        hero_sub: 'Snap attractions together like puzzle pieces. Instantly calculate driving times, daily stories, and per-person pricing!',
+        presets_label: 'Popular Routes:',
+        preset_waterfall: 'Sticky Waterfall & Angel Park',
+        preset_doisuthep: 'Doi Suthep & Lanna Culture',
+        preset_inthanon: 'Doi Inthanon Full Day',
+        preset_maekampong: 'Mae Kampong Slow Life',
+        preset_monjam: 'Mon Jam & Canopy Walk',
+        preset_chiangrai: 'Chiang Rai Temples',
+        label_mode: 'Package:',
+        mode_half: 'Half-Day (4-5h)',
+        mode_full: 'Full-Day (8-10h)',
+        mode_multi: 'Multi-Day',
+        label_start: 'Pickup:',
+        label_pickup: 'From:',
+        pickup_oldcity: 'Old City / Downtown',
+        pickup_nimman: 'Nimman Area',
+        pickup_airport: 'Chiang Mai Airport (CNX)',
+        label_pax: 'Guests:',
+        lib_title: 'Attraction Jigsaw Library',
+        btn_add_day: 'Add Day',
+        btn_clear_day: 'Clear Day',
+        calc_badge: 'Trip Value & Price Estimator',
+        per_person_unit: '/ person (est.)',
+        btn_copy: 'Copy Plan',
+        btn_whatsapp: 'WhatsApp',
+        btn_line: 'LINE OA',
+        btn_wechat: 'WeChat',
+        stat_total_time: 'Total Duration',
+        stat_drive_time: 'Driving Time',
+        stat_stops: 'Total Stops',
+        stat_vibe: 'Excitement',
+        perks_default: 'Direct-Booking Perks: Flexible pace + Complimentary cold water + No hidden fees',
+        perks_nightsafari: '🎁 Direct-Booking Perks: Special Chiang Mai Night Safari ticket discount + Complimentary cold water!',
+        story_title: 'Your Daily Trip Story',
+        all_zones: 'All Zones',
+        search_placeholder: 'Search places e.g. Sticky Waterfall, Doi Suthep...',
+        visitor_foreigner: 'Tickets: Foreigner Rate',
+        visitor_thai: 'Tickets: Thai Resident',
+        add_piece: '+ Snap Piece',
+        added_piece: '✓ In Plan',
+        free: 'Free Entry',
+        empty_title: 'No Jigsaw Pieces Snapped Yet',
+        empty_sub: 'Pick attractions from the library or tap a Popular Route above to start building!',
+        drive_from_pickup: 'Hotel pickup → Drive approx.',
+        drive_between: 'Drive to next stop approx.',
+        drive_return: 'Return drop-off approx.',
+        stay_label: 'Stay:',
+        min_unit: 'min',
+        km_unit: 'km',
+        hr_unit: 'hrs'
+      }
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      lang: 'th',
+      mode: 'full', // 'half' | 'full' | 'multi'
+      startMin: 510, // 08:30
+      pickup: 'oldcity',
+      pax: 2,
+      visitorType: 'foreigner', // 'foreigner' | 'thai'
+      activeZone: 'all',
+      searchQuery: '',
+      activeDayIndex: 0,
+      days: [
+        [
+          { id: 'dantewada', customDuration: null },
+          { id: 'wat_ban_den', customDuration: null },
+          { id: 'bua_tong', customDuration: null },
+          { id: 'elely_cafe', customDuration: null }
+        ]
+      ]
+    };
+
+    // Helper: Get attraction by id
+    const getAttr = (id) => ATTRACTIONS.find(a => a.id === id);
+
+    // Helper: Format minutes since midnight to HH:MM
+    function formatTime(totalMin) {
+      const m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(m / 60)).padStart(2, '0');
+      const mm = String(m % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    // Helper: Format duration in hours/mins
+    function formatDuration(mins) {
+      const h = Math.floor(mins / 60);
+      const m = Math.round(mins % 60);
+      if (state.lang === 'th') {
+        if (h === 0) return `${m} นาที`;
+        if (m === 0) return `${h} ชม.`;
+        return `${h} ชม. ${m} น.`;
+      } else {
+        if (h === 0) return `${m}m`;
+        if (m === 0) return `${h}h`;
+        return `${h}h ${m}m`;
+      }
+    }
+
+    // Helper: Compute driving time & km between two attractions or from pickup
+    function getDriveLeg(fromAttr, toAttr) {
+      const pickupOffset = state.pickup === 'nimman' ? 5 : state.pickup === 'airport' ? 10 : 0;
+      if (!fromAttr) {
+        return {
+          min: toAttr.cityDriveMin + pickupOffset,
+          km: toAttr.cityKm + (pickupOffset > 0 ? 3 : 0)
+        };
+      }
+      if (!toAttr) {
+        return {
+          min: fromAttr.cityDriveMin + pickupOffset,
+          km: fromAttr.cityKm + (pickupOffset > 0 ? 3 : 0)
+        };
+      }
+      const z1 = fromAttr.zone;
+      const z2 = toAttr.zone;
+      const key1 = `${z1}-${z2}`;
+      const key2 = `${z2}-${z1}`;
+      if (ZONE_MATRIX[key1]) return ZONE_MATRIX[key1];
+      if (ZONE_MATRIX[key2]) return ZONE_MATRIX[key2];
+      // Fallback: sum via city
+      const c1 = CITY_TO_ZONE[z1] || { min: 30, km: 20 };
+      const c2 = CITY_TO_ZONE[z2] || { min: 30, km: 20 };
+      return {
+        min: Math.round((c1.min + c2.min) * 0.85),
+        km: Math.round((c1.km + c2.km) * 0.85)
+      };
+    }
+
+    // Helper: Calculate Day Schedule & Pricing
+    function computeDayMetrics(dayItems) {
+      let currentMin = state.startMin;
+      let totalDriveMin = 0;
+      let totalStayMin = 0;
+      let totalKm = 0;
+      let entryFeesTotal = 0;
+      const zonesUsed = new Set();
+      let hasNightSafari = false;
+      const legs = [];
+
+      for (let i = 0; i < dayItems.length; i++) {
+        const item = dayItems[i];
+        const attr = getAttr(item.id);
+        if (!attr) continue;
+        zonesUsed.add(attr.zone);
+        if (attr.hasDirectPerk) hasNightSafari = true;
+
+        const prevAttr = i === 0 ? null : getAttr(dayItems[i - 1].id);
+        const drive = getDriveLeg(prevAttr, attr);
+        totalDriveMin += drive.min;
+        totalKm += drive.km;
+
+        const arriveMin = currentMin + drive.min;
+        const stayMin = (item.customDuration !== undefined && item.customDuration !== null) ? item.customDuration : attr.durationMin;
+        totalStayMin += stayMin;
+        const departMin = arriveMin + stayMin;
+
+        const feePerPax = state.visitorType === 'foreigner' ? attr.feeForeigner : attr.feeThai;
+        entryFeesTotal += feePerPax * state.pax;
+
+        legs.push({
+          index: i,
+          attr,
+          driveMin: drive.min,
+          driveKm: drive.km,
+          arriveMin,
+          departMin,
+          stayMin,
+          feePerPax
+        });
+
+        currentMin = departMin;
+      }
+
+      // Return leg
+      let returnLeg = null;
+      if (legs.length > 0) {
+        const lastAttr = legs[legs.length - 1].attr;
+        returnLeg = getDriveLeg(lastAttr, null);
+        totalDriveMin += returnLeg.min;
+        totalKm += returnLeg.km;
+        currentMin += returnLeg.min;
+      }
+
+      const totalDayMin = legs.length > 0 ? (currentMin - state.startMin) : 0;
+
+      // Grounded Private Car / Van Pricing
+      let baseCarPrice = 0;
+      if (legs.length > 0) {
+        if (zonesUsed.has('chiangrai')) {
+          baseCarPrice = 4500;
+        } else if (zonesUsed.has('inthanon')) {
+          baseCarPrice = 2800;
+        } else if (state.mode === 'half' && totalDayMin <= 330) {
+          baseCarPrice = 1800;
+        } else if (zonesUsed.has('maekampong') && legs.length <= 3) {
+          baseCarPrice = 2200;
+        } else {
+          baseCarPrice = 2400;
+        }
+        // VIP Van upgrade for 5-8 passengers
+        if (state.pax >= 5) {
+          baseCarPrice = Math.round(baseCarPrice * 1.35 / 100) * 100;
+        }
+      }
+
+      const grandTotal = baseCarPrice + entryFeesTotal;
+      const perPerson = state.pax > 0 ? Math.round(grandTotal / state.pax) : 0;
+
+      return {
+        legs,
+        returnLeg,
+        endMin: currentMin,
+        totalDayMin,
+        totalDriveMin,
+        totalStayMin,
+        totalKm,
+        zonesUsed,
+        hasNightSafari,
+        baseCarPrice,
+        entryFeesTotal,
+        grandTotal,
+        perPerson
+      };
+    }
+
+    // =========================================================================
+    // 4. RENDERING
+    // =========================================================================
+    function renderAll() {
+      applyStaticI18n();
+      renderModeButtons();
+      renderZoneFilters();
+      renderLibrary();
+      renderDayTabs();
+      renderTimelineAndDashboard();
+    }
+
+    function applyStaticI18n() {
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('search-input').placeholder = dict.search_placeholder;
+      document.getElementById('visitor-type-label').textContent =
+        state.visitorType === 'foreigner' ? dict.visitor_foreigner : dict.visitor_thai;
+      document.getElementById('pax-count').textContent = state.pax;
+      document.getElementById('vehicle-badge').textContent =
+        state.pax >= 5 ? (state.lang === 'th' ? 'VIP Van (5-8 ท่าน)' : 'VIP Van (5-8 pax)') : (state.lang === 'th' ? 'Private Car (1-4 ท่าน)' : 'Private Car (1-4 pax)');
+    }
+
+    function renderModeButtons() {
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const m = btn.getAttribute('data-mode');
+        if (m === state.mode) {
+          btn.className = 'mode-btn rounded-lg px-3 py-1.5 text-xs font-bold transition bg-emerald-800 text-white shadow-sm';
+        } else {
+          btn.className = 'mode-btn rounded-lg px-3 py-1.5 text-xs font-bold transition text-stone-600 hover:bg-stone-200/70';
+        }
+      });
+      const addDayBtn = document.getElementById('btn-add-day');
+      if (state.mode === 'multi') {
+        addDayBtn.classList.remove('hidden');
+      } else {
+        addDayBtn.classList.add('hidden');
+      }
+    }
+
+    function renderZoneFilters() {
+      const container = document.getElementById('zone-filters');
+      const allLabel = I18N[state.lang].all_zones;
+      let html = `
+        <button type="button" data-zone="all" class="zone-chip shrink-0 rounded-full px-3 py-1 text-xs font-bold border transition ${
+          state.activeZone === 'all' ? 'bg-emerald-900 text-white border-emerald-900' : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200'
+        }">${allLabel}</button>
+      `;
+      Object.entries(ZONES).forEach(([key, z]) => {
+        const active = state.activeZone === key;
+        html += `
+          <button type="button" data-zone="${key}" class="zone-chip shrink-0 rounded-full px-3 py-1 text-xs font-bold border transition ${
+            active ? 'bg-emerald-900 text-white border-emerald-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-100'
+          }">${state.lang === 'th' ? z.th : z.en}</button>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderLibrary() {
+      const container = document.getElementById('library-list');
+      const dict = I18N[state.lang];
+      const currentDayIds = new Set((state.days[state.activeDayIndex] || []).map(x => x.id));
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = ATTRACTIONS.filter(a => {
+        if (state.activeZone !== 'all' && a.zone !== state.activeZone) return false;
+        if (q) {
+          const hay = `${a.name_th} ${a.name_en} ${a.desc_th} ${a.desc_en}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('lib-count').textContent =
+        state.lang === 'th' ? `${filtered.length} สถานที่` : `${filtered.length} places`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="py-8 text-center text-sm text-stone-400">ไม่พบสถานที่ที่ค้นหา</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(a => {
+        const z = ZONES[a.zone];
+        const isAdded = currentDayIds.has(a.id);
+        const fee = state.visitorType === 'foreigner' ? a.feeForeigner : a.feeThai;
+        const feeText = fee === 0 ? dict.free : `฿${fee.toLocaleString()}`;
+        const name = state.lang === 'th' ? a.name_th : a.name_en;
+        const desc = state.lang === 'th' ? a.desc_th : a.desc_en;
+
+        return `
+          <div class="puzzle-card rounded-xl border border-stone-200 bg-stone-50/60 p-3 hover:border-emerald-300 hover:bg-white">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-xl shadow-sm border border-stone-200">
+                  ${a.icon}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${z.color}">
+                      ${state.lang === 'th' ? z.th : z.en}
+                    </span>
+                    <span class="text-[11px] font-semibold text-stone-500">⏱ ${formatDuration(a.durationMin)}</span>
+                    <span class="text-[11px] font-semibold ${fee === 0 ? 'text-emerald-700' : 'text-amber-700'}">• ${feeText}</span>
+                  </div>
+                  <h3 class="mt-1 text-sm font-bold text-stone-900 leading-snug">${name}</h3>
+                  <p class="mt-0.5 text-xs text-stone-600 line-clamp-2">${desc}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-add-id="${a.id}"
+                class="add-piece-btn shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
+                  isAdded
+                    ? 'bg-emerald-100 text-emerald-800 cursor-default'
+                    : 'bg-emerald-800 text-white hover:bg-emerald-700 active:scale-95'
+                }"
+                ${isAdded ? 'disabled' : ''}
+              >
+                ${isAdded ? dict.added_piece : dict.add_piece}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDayTabs() {
+      const container = document.getElementById('day-tabs');
+      container.innerHTML = state.days.map((_, idx) => {
+        const active = idx === state.activeDayIndex;
+        return `
+          <div class="inline-flex items-center">
+            <button type="button" data-day-idx="${idx}" class="day-tab-btn rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition ${
+              active ? 'bg-emerald-900 text-white shadow-sm' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+            }">
+              Day ${idx + 1}
+            </button>
+            ${state.days.length > 1 ? `
+              <button type="button" data-del-day="${idx}" class="del-day-btn ml-1 rounded-md px-1.5 py-0.5 text-[11px] font-bold text-stone-400 hover:bg-rose-100 hover:text-rose-700" title="Remove Day">×</button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTimelineAndDashboard() {
+      const dict = I18N[state.lang];
+      const dayItems = state.days[state.activeDayIndex] || [];
+      const metrics = computeDayMetrics(dayItems);
+
+      // Update Timeline Header
+      document.getElementById('timeline-title').textContent =
+        state.lang === 'th'
+          ? `แผนการเดินทางรายวัน (Day ${state.activeDayIndex + 1})`
+          : `Daily Jigsaw Itinerary (Day ${state.activeDayIndex + 1})`;
+
+      // Update Dashboard Numbers
+      document.getElementById('price-per-person').textContent = `฿${metrics.perPerson.toLocaleString()}`;
+      document.getElementById('total-trip-price').textContent =
+        state.lang === 'th'
+          ? `รวมทั้งหมด: ฿${metrics.grandTotal.toLocaleString()}`
+          : `Total: ฿${metrics.grandTotal.toLocaleString()}`;
+
+      document.getElementById('price-breakdown-text').textContent =
+        state.lang === 'th'
+          ? `ค่ารถส่วนตัวเหมาคัน ฿${metrics.baseCarPrice.toLocaleString()} + ค่าเข้าชมประมาณ ฿${metrics.entryFeesTotal.toLocaleString()} (สำหรับ ${state.pax} ท่าน)`
+          : `Private vehicle ฿${metrics.baseCarPrice.toLocaleString()} + est. tickets ฿${metrics.entryFeesTotal.toLocaleString()} (for ${state.pax} guests)`;
+
+      document.getElementById('stat-hours').textContent = formatDuration(metrics.totalDayMin);
+      document.getElementById('stat-drive').textContent =
+        state.lang === 'th' ? `${metrics.totalDriveMin} นาที (~${metrics.totalKm} กม.)` : `${metrics.totalDriveMin}m (~${metrics.totalKm} km)`;
+      document.getElementById('stat-stops').textContent =
+        state.lang === 'th' ? `${metrics.legs.length} จุด` : `${metrics.legs.length} stops`;
+
+      // Vibe / Excitement Meter
+      let vibeText = state.lang === 'th' ? 'พร้อมต่อจิ๊กซอร์' : 'Ready!';
+      if (metrics.legs.length >= 4) vibeText = state.lang === 'th' ? '🔥 จัดเต็มสุดคุ้ม!' : '🔥 Epic Full-Day!';
+      else if (metrics.legs.length >= 2) vibeText = state.lang === 'th' ? '✨ กำลังสนุก!' : '✨ Balanced & Fun!';
+      else if (metrics.legs.length === 1) vibeText = state.lang === 'th' ? '🌿 ชิลๆ สบายๆ' : '🌿 Easy & Relaxed';
+      document.getElementById('stat-vibe').textContent = vibeText;
+
+      // Perks Banner
+      document.getElementById('perks-text').textContent =
+        metrics.hasNightSafari ? dict.perks_nightsafari : dict.perks_default;
+
+      // Smart Route Alert & Pace Badge
+      const alertBox = document.getElementById('route-alert');
+      const paceBadge = document.getElementById('pace-badge');
+      let alertMsg = '';
+      let alertClass = '';
+
+      if (metrics.zonesUsed.has('chiangrai') && (metrics.zonesUsed.has('inthanon') || metrics.zonesUsed.has('maetaeng'))) {
+        alertClass = 'border-rose-300 bg-rose-50 text-rose-900';
+        alertMsg = state.lang === 'th'
+          ? '⚠️ แนะนำแยกวัน: เชียงรายใช้เวลาเดินทางไป-กลับประมาณ 6-7 ชม. ไม่ควรจัดรวมกับดอยอินทนนท์หรือแม่แตงในวันเดียวกัน'
+          : '⚠️ Route Tip: Chiang Rai is a 6–7 hr round-trip drive. We recommend splitting it into a separate day from Doi Inthanon or Mae Taeng.';
+      } else if (state.mode === 'half' && metrics.totalDayMin > 330) {
+        alertClass = 'border-amber-300 bg-amber-50 text-amber-900';
+        alertMsg = state.lang === 'th'
+          ? `💡 เวลารวม ${formatDuration(metrics.totalDayMin)} เกินแพ็กเกจครึ่งวัน (~5 ชม.) แนะนำเปลี่ยนเป็นโหมด "เต็มวัน" หรือลดลง 1 จุดเพื่อให้เที่ยวได้ไม่รีบ`
+          : `💡 Total time (${formatDuration(metrics.totalDayMin)}) exceeds Half-Day (~5h). Consider switching to Full-Day or removing 1 stop.`;
+      } else if (metrics.totalDayMin > 660) {
+        alertClass = 'border-amber-300 bg-amber-50 text-amber-900';
+        alertMsg = state.lang === 'th'
+          ? `⏰ ทริปนี้ยาว ${formatDuration(metrics.totalDayMin)} (กลับถึงที่พักประมาณ ${formatTime(metrics.endMin)}) แนะนำเริ่มออกเดินทาง 07:00–08:00 น.`
+          : `⏰ Long day (${formatDuration(metrics.totalDayMin)}, return ~${formatTime(metrics.endMin)}). An early 07:00–08:00 start is recommended.`;
+      }
+
+      if (alertMsg) {
+        alertBox.className = `rounded-2xl border px-4 py-3 text-xs sm:text-sm font-semibold ${alertClass}`;
+        alertBox.textContent = alertMsg;
+        alertBox.classList.remove('hidden');
+      } else {
+        alertBox.classList.add('hidden');
+      }
+
+      if (metrics.legs.length === 0) {
+        paceBadge.textContent = state.lang === 'th' ? '🧩 รอต่อจิ๊กซอร์' : '🧩 Empty';
+      } else if (metrics.totalDayMin > 660) {
+        paceBadge.textContent = state.lang === 'th' ? '⚡ ทริปแน่นจุใจ' : '⚡ Packed Day';
+      } else {
+        paceBadge.textContent = state.lang === 'th' ? '✨ เวลาลงตัวกำลังดี' : '✨ Smooth Pace';
+      }
+
+      // Render Timeline
+      const timelineContainer = document.getElementById('timeline-container');
+      if (metrics.legs.length === 0) {
+        timelineContainer.innerHTML = `
+          <div class="rounded-2xl border-2 border-dashed border-stone-200 bg-stone-50 py-12 px-6 text-center">
+            <div class="text-4xl">🧩</div>
+            <h4 class="mt-3 text-base font-bold text-stone-800">${dict.empty_title}</h4>
+            <p class="mt-1 text-xs text-stone-500 max-w-md mx-auto">${dict.empty_sub}</p>
+          </div>
+        `;
+        document.getElementById('story-box').classList.add('hidden');
+        return;
+      }
+
+      let html = '';
+      metrics.legs.forEach((leg, idx) => {
+        const z = ZONES[leg.attr.zone];
+        const name = state.lang === 'th' ? leg.attr.name_th : leg.attr.name_en;
+        const desc = state.lang === 'th' ? leg.attr.desc_th : leg.attr.desc_en;
+        const driveText = idx === 0
+          ? `${dict.drive_from_pickup} ${leg.driveMin} ${dict.min_unit} (~${leg.driveKm} ${dict.km_unit})`
+          : `${dict.drive_between} ${leg.driveMin} ${dict.min_unit} (~${leg.driveKm} ${dict.km_unit})`;
+
+        // Driving Leg Connector
+        html += `
+          <div class="flex items-center gap-3 py-2 pl-4">
+            <div class="flex flex-col items-center">
+              <div class="h-4 w-0.5 bg-stone-300"></div>
+              <div class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-xs text-amber-800 border border-amber-300">🚗</div>
+              <div class="h-4 w-0.5 bg-stone-300"></div>
+            </div>
+            <div class="rounded-lg bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-600">
+              ${driveText}
+            </div>
+          </div>
+        `;
+
+        // Jigsaw Stop Card
+        html += `
+          <div class="puzzle-card jigsaw-notch-top animate-pop rounded-2xl border-2 border-stone-200 bg-white p-4 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex items-start gap-3 flex-1 min-w-[220px]">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-stone-50 text-2xl border border-stone-200">
+                  ${leg.attr.icon}
+                </div>
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-md bg-emerald-900 px-2 py-0.5 text-xs font-extrabold text-white">
+                      ${formatTime(leg.arriveMin)} – ${formatTime(leg.departMin)}
+                    </span>
+                    <span class="rounded-md border px-2 py-0.5 text-[10px] font-bold ${z.color}">
+                      ${state.lang === 'th' ? z.th : z.en}
+                    </span>
+                    ${leg.feePerPax > 0
+                      ? `<span class="text-[11px] font-bold text-amber-700">🎟️ ฿${leg.feePerPax}/${state.lang === 'th' ? 'คน' : 'pax'}</span>`
+                      : `<span class="text-[11px] font-bold text-emerald-700">🎟️ ${dict.free}</span>`
+                    }
+                  </div>
+                  <h4 class="mt-1.5 text-sm sm:text-base font-extrabold text-stone-900">${idx + 1}. ${name}</h4>
+                  <p class="mt-1 text-xs sm:text-sm text-stone-600 leading-relaxed">${desc}</p>
+                </div>
+              </div>
+
+              <!-- Controls: Duration + Reorder + Delete -->
+              <div class="flex flex-col items-end gap-2">
+                <div class="flex items-center gap-1">
+                  <button type="button" data-move-up="${idx}" class="move-up-btn rounded-lg border border-stone-200 bg-stone-50 px-2 py-1 text-xs font-bold text-stone-600 hover:bg-stone-200 disabled:opacity-30" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                  <button type="button" data-move-down="${idx}" class="move-down-btn rounded-lg border border-stone-200 bg-stone-50 px-2 py-1 text-xs font-bold text-stone-600 hover:bg-stone-200 disabled:opacity-30" ${idx === metrics.legs.length - 1 ? 'disabled' : ''}>↓</button>
+                  <button type="button" data-remove-idx="${idx}" class="remove-btn rounded-lg border border-rose-200 bg-rose-50 px-2 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">×</button>
+                </div>
+                <div class="flex items-center gap-1.5 rounded-lg bg-stone-100 px-2 py-1 text-xs">
+                  <span class="text-stone-500 font-medium">${dict.stay_label}</span>
+                  <button type="button" data-dur-minus="${idx}" class="dur-minus-btn h-5 w-5 rounded bg-white font-bold text-stone-700 shadow-sm hover:bg-stone-200">-</button>
+                  <span class="font-bold text-emerald-900 min-w-[3.2rem] text-center">${formatDuration(leg.stayMin)}</span>
+                  <button type="button" data-dur-plus="${idx}" class="dur-plus-btn h-5 w-5 rounded bg-white font-bold text-stone-700 shadow-sm hover:bg-stone-200">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Return Leg
+      if (metrics.returnLeg) {
+        html += `
+          <div class="flex items-center gap-3 py-2 pl-4">
+            <div class="flex flex-col items-center">
+              <div class="h-4 w-0.5 bg-stone-300"></div>
+              <div class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-xs text-emerald-800 border border-emerald-300">🏨</div>
+            </div>
+            <div class="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-900">
+              ${dict.drive_return} ${metrics.returnLeg.min} ${dict.min_unit} • ${state.lang === 'th' ? 'ถึงที่พักประมาณ' : 'Drop-off ~'} ${formatTime(metrics.endMin)}
+            </div>
+          </div>
+        `;
+      }
+
+      timelineContainer.innerHTML = html;
+
+      // Daily Story Summary
+      const storyBox = document.getElementById('story-box');
+      storyBox.classList.remove('hidden');
+      const stopNames = metrics.legs.map(l => state.lang === 'th' ? l.attr.name_th : l.attr.name_en);
+      if (state.lang === 'th') {
+        document.getElementById('story-text').textContent =
+          `เริ่มต้นวันเวลา ${formatTime(state.startMin)} น. ออกเดินทางจาก${document.getElementById('select-pickup').selectedOptions[0].textContent} พาคุณไปสัมผัสเสน่ห์เชียงใหม่ครบ ${metrics.legs.length} จุดไฮไลต์ ได้แก่ ${stopNames.join(' → ')} ใช้เวลารวมทั้งทริปประมาณ ${formatDuration(metrics.totalDayMin)} กลับถึงที่พักอย่างสบายใจเวลา ~${formatTime(metrics.endMin)} น. เฉลี่ยเพียง ฿${metrics.perPerson.toLocaleString()}/ท่าน!`;
+      } else {
+        document.getElementById('story-text').textContent =
+          `Your adventure begins at ${formatTime(state.startMin)} with a private pickup, connecting ${metrics.legs.length} hand-picked highlights: ${stopNames.join(' → ')}. Total trip duration is ~${formatDuration(metrics.totalDayMin)}, returning comfortably around ${formatTime(metrics.endMin)} — averaging just ฿${metrics.perPerson.toLocaleString()} per guest!`;
+      }
+    }
+
+    // =========================================================================
+    // 5. ACTIONS & EVENT LISTENERS
+    // =========================================================================
+    function showToast(msg, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function buildItineraryText() {
+      const dayItems = state.days[state.activeDayIndex] || [];
+      const metrics = computeDayMetrics(dayItems);
+      if (metrics.legs.length === 0) {
+        showToast(state.lang === 'th' ? 'กรุณาเลือกสถานที่อย่างน้อย 1 จุดก่อนคัดลอกหรือส่งแผน' : 'Add at least 1 stop first!', '⚠️');
+        return null;
+      }
+
+      const lines = [];
+      if (state.lang === 'th') {
+        lines.push(`🧩 แผนเที่ยวเชียงใหม่ส่วนตัว (Day ${state.activeDayIndex + 1})`);
+        lines.push(`👥 ผู้เดินทาง: ${state.pax} ท่าน | 🕒 เริ่ม ${formatTime(state.startMin)} น.`);
+        lines.push('');
+        metrics.legs.forEach((l, i) => {
+          lines.push(`${i + 1}. ${l.attr.icon} ${l.attr.name_th}`);
+          lines.push(`   ⏰ ${formatTime(l.arriveMin)} – ${formatTime(l.departMin)} (${formatDuration(l.stayMin)})`);
+        });
+        lines.push('');
+        lines.push(`🏨 กลับถึงที่พักประมาณ: ${formatTime(metrics.endMin)} น. (รวม ${formatDuration(metrics.totalDayMin)})`);
+        lines.push(`💰 ค่ารถเหมาคัน: ฿${metrics.baseCarPrice.toLocaleString()} | ค่าเข้าชมประมาณ: ฿${metrics.entryFeesTotal.toLocaleString()}`);
+        lines.push(`✨ เฉลี่ยเพียง ฿${metrics.perPerson.toLocaleString()} / ท่าน`);
+      } else {
+        lines.push(`🧩 Private Chiang Mai Jigsaw Itinerary (Day ${state.activeDayIndex + 1})`);
+        lines.push(`👥 Guests: ${state.pax} | 🕒 Pickup: ${formatTime(state.startMin)}`);
+        lines.push('');
+        metrics.legs.forEach((l, i) => {
+          lines.push(`${i + 1}. ${l.attr.icon} ${l.attr.name_en}`);
+          lines.push(`   ⏰ ${formatTime(l.arriveMin)} – ${formatTime(l.departMin)} (${formatDuration(l.stayMin)})`);
+        });
+        lines.push('');
+        lines.push(`🏨 Return drop-off ~${formatTime(metrics.endMin)} (Total ${formatDuration(metrics.totalDayMin)})`);
+        lines.push(`💰 Private Vehicle: ฿${metrics.baseCarPrice.toLocaleString()} | Est. Tickets: ฿${metrics.entryFeesTotal.toLocaleString()}`);
+        lines.push(`✨ Est. ฿${metrics.perPerson.toLocaleString()} / person`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function copyTextSilently(text, onSuccess) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (onSuccess) onSuccess();
+        }).catch(() => {
+          fallbackCopy(text, onSuccess);
+        });
+      } else {
+        fallbackCopy(text, onSuccess);
+      }
+    }
+
+    function copyPlanToClipboard() {
+      const text = buildItineraryText();
+      if (!text) return;
+      copyTextSilently(text, () => {
+        showToast(state.lang === 'th' ? 'คัดลอกแผนส่งแชทเรียบร้อยแล้ว!' : 'Itinerary copied to clipboard!');
+      });
+    }
+
+    function openExternalChat(url) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function sendPlanViaWhatsApp() {
+      const text = buildItineraryText();
+      if (!text) return;
+      const phone = ['66', '974', '452', '966'].join('');
+      openExternalChat('https://wa.me/' + phone + '?text=' + encodeURIComponent(text));
+    }
+
+    function sendPlanViaLine() {
+      const text = buildItineraryText();
+      if (!text) return;
+      const lineId = '%40' + '007ehjdu';
+      openExternalChat('https://line.me/R/oaMessage/' + lineId + '/?' + encodeURIComponent(text));
+    }
+
+    function sendPlanViaWeChat() {
+      const text = buildItineraryText();
+      if (!text) return;
+      copyTextSilently(text, () => {
+        showToast(
+          state.lang === 'th'
+            ? 'คัดลอกแผนแล้ว! เพิ่มเพื่อน WeChat ID: bookcoolcool เพื่อส่งแผนได้เลย'
+            : 'Plan copied! Add WeChat ID: bookcoolcool and paste to send.',
+          '✳️'
+        );
+      });
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (onSuccess) {
+          onSuccess();
+        } else {
+          showToast(state.lang === 'th' ? 'คัดลอกแผนส่งแชทเรียบร้อยแล้ว!' : 'Itinerary copied to clipboard!');
+        }
+      } catch (e) {
+        showToast('Copy failed', '⚠️');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Event Delegation & Bindings
+    document.getElementById('btn-lang').addEventListener('click', () => {
+      state.lang = state.lang === 'th' ? 'en' : 'th';
+      renderAll();
+    });
+
+    document.getElementById('btn-surprise').addEventListener('click', () => {
+      const keys = Object.keys(PRESETS);
+      const pick = keys[Math.floor(Math.random() * keys.length)];
+      const p = PRESETS[pick];
+      state.mode = p.mode;
+      state.startMin = p.startMin;
+      document.getElementById('select-start-time').value = String(p.startMin === 450 ? 480 : p.startMin);
+      state.days = p.days.map(d => d.map(id => ({ id, customDuration: null })));
+      state.activeDayIndex = 0;
+      renderAll();
+      showToast(state.lang === 'th' ? 'จัดเซ็ตจิ๊กซอร์ทริปแนะนำให้แล้ว!' : 'Loaded an exciting curated route!', '🎲');
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-preset');
+        const p = PRESETS[key];
+        if (!p) return;
+        state.mode = p.mode;
+        state.startMin = p.startMin === 450 ? 480 : p.startMin;
+        document.getElementById('select-start-time').value = String(state.startMin);
+        state.days = p.days.map(d => d.map(id => ({ id, customDuration: null })));
+        state.activeDayIndex = 0;
+        renderAll();
+        showToast(state.lang === 'th' ? 'โหลดทริปยอดนิยมเรียบร้อย!' : 'Preset route loaded!');
+      });
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.getAttribute('data-mode');
+        if (state.mode !== 'multi' && state.days.length > 1) {
+          state.days = [state.days[state.activeDayIndex]];
+          state.activeDayIndex = 0;
+        }
+        renderAll();
+      });
+    });
+
+    document.getElementById('select-start-time').addEventListener('change', (e) => {
+      state.startMin = parseInt(e.target.value, 10);
+      renderTimelineAndDashboard();
+    });
+
+    document.getElementById('select-pickup').addEventListener('change', (e) => {
+      state.pickup = e.target.value;
+      renderTimelineAndDashboard();
+    });
+
+    document.getElementById('pax-minus').addEventListener('click', () => {
+      if (state.pax > 1) {
+        state.pax--;
+        renderAll();
+      }
+    });
+
+    document.getElementById('pax-plus').addEventListener('click', () => {
+      if (state.pax < 8) {
+        state.pax++;
+        renderAll();
+      }
+    });
+
+    document.getElementById('btn-visitor-type').addEventListener('click', () => {
+      state.visitorType = state.visitorType === 'foreigner' ? 'thai' : 'foreigner';
+      renderAll();
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderLibrary();
+    });
+
+    document.getElementById('zone-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.zone-chip');
+      if (!btn) return;
+      state.activeZone = btn.getAttribute('data-zone');
+      renderZoneFilters();
+      renderLibrary();
+    });
+
+    document.getElementById('library-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('.add-piece-btn');
+      if (!btn || btn.disabled) return;
+      const id = btn.getAttribute('data-add-id');
+      state.days[state.activeDayIndex].push({ id, customDuration: null });
+      renderLibrary();
+      renderTimelineAndDashboard();
+    });
+
+    document.getElementById('day-tabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.day-tab-btn');
+      if (tab) {
+        state.activeDayIndex = parseInt(tab.getAttribute('data-day-idx'), 10);
+        renderAll();
+        return;
+      }
+      const del = e.target.closest('.del-day-btn');
+      if (del && state.days.length > 1) {
+        const idx = parseInt(del.getAttribute('data-del-day'), 10);
+        state.days.splice(idx, 1);
+        if (state.activeDayIndex >= state.days.length) {
+          state.activeDayIndex = state.days.length - 1;
+        }
+        renderAll();
+      }
+    });
+
+    document.getElementById('btn-add-day').addEventListener('click', () => {
+      state.days.push([]);
+      state.activeDayIndex = state.days.length - 1;
+      renderAll();
+    });
+
+    document.getElementById('btn-clear-day').addEventListener('click', () => {
+      state.days[state.activeDayIndex] = [];
+      renderAll();
+    });
+
+    document.getElementById('timeline-container').addEventListener('click', (e) => {
+      const dayArr = state.days[state.activeDayIndex];
+      const up = e.target.closest('.move-up-btn');
+      if (up) {
+        const i = parseInt(up.getAttribute('data-move-up'), 10);
+        if (i > 0) {
+          [dayArr[i - 1], dayArr[i]] = [dayArr[i], dayArr[i - 1]];
+          renderTimelineAndDashboard();
+        }
+        return;
+      }
+      const down = e.target.closest('.move-down-btn');
+      if (down) {
+        const i = parseInt(down.getAttribute('data-move-down'), 10);
+        if (i < dayArr.length - 1) {
+          [dayArr[i], dayArr[i + 1]] = [dayArr[i + 1], dayArr[i]];
+          renderTimelineAndDashboard();
+        }
+        return;
+      }
+      const rem = e.target.closest('.remove-btn');
+      if (rem) {
+        const i = parseInt(rem.getAttribute('data-remove-idx'), 10);
+        dayArr.splice(i, 1);
+        renderLibrary();
+        renderTimelineAndDashboard();
+        return;
+      }
+      const dMinus = e.target.closest('.dur-minus-btn');
+      if (dMinus) {
+        const i = parseInt(dMinus.getAttribute('data-dur-minus'), 10);
+        const cur = (dayArr[i].customDuration !== undefined && dayArr[i].customDuration !== null) ? dayArr[i].customDuration : getAttr(dayArr[i].id).durationMin;
+        dayArr[i].customDuration = Math.max(30, cur - 30);
+        renderTimelineAndDashboard();
+        return;
+      }
+      const dPlus = e.target.closest('.dur-plus-btn');
+      if (dPlus) {
+        const i = parseInt(dPlus.getAttribute('data-dur-plus'), 10);
+        const cur = (dayArr[i].customDuration !== undefined && dayArr[i].customDuration !== null) ? dayArr[i].customDuration : getAttr(dayArr[i].id).durationMin;
+        dayArr[i].customDuration = Math.min(300, cur + 30);
+        renderTimelineAndDashboard();
+        return;
+      }
+    });
+
+    document.getElementById('btn-copy-plan').addEventListener('click', copyPlanToClipboard);
+    document.getElementById('btn-send-whatsapp').addEventListener('click', sendPlanViaWhatsApp);
+    document.getElementById('btn-send-line').addEventListener('click', sendPlanViaLine);
+    document.getElementById('btn-send-wechat').addEventListener('click', sendPlanViaWeChat);
+
+    // Initialize
+    renderAll();
+  </script>
+</body>
+</html>
