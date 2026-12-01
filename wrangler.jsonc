@@ -1,7 +1,38 @@
 {
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "bookwithbook",
+  "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
-    "directory": "."
-  }
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bookwithbook-db",
+      "database_id": "1f9454c5-9314-42a1-9291-dfd7aad34a44",
+      "migrations_dir": "migrations"
+    }
+  ]
+  // Uncomment after enabling R2 in the Cloudflare Dashboard (`wrangler r2 bucket create bookwithbook-media`):
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MEDIA_BUCKET",
+  //     "bucket_name": "bookwithbook-media"
+  //   }
+  // ]
 }

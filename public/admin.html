@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin CMS v6.0 Full Production — BookWithBook.com</title>
-  <script src="cms-config.js"></script>
+  <script src="cms-config.js?v=61"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Prompt', sans-serif; background: #F6F4EF; color: #1C2522; margin: 0; padding: 20px; }
@@ -54,6 +54,7 @@
       <h1>🧩 BookWithBook.com — Admin CMS v6.0 (Full System)</h1>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <a href="index.html" target="_blank" class="btn" style="text-decoration:none; background:#1C2522;">🌐 เปิดหน้าเว็บหลัก (57 จุด)</a>
+        <button class="btn" style="background:#6B7280;" onclick="resetBrowserOverride()">🔄 ใช้ค่าล่าสุดจากเซิร์ฟเวอร์</button>
         <button class="btn btn-amber" onclick="exportConfig()">💾 Export cms-config.js (พร้อมดีพลอย)</button>
       </div>
     </div>
@@ -64,6 +65,7 @@
       <button class="tab-btn" onclick="openTab('tabPromos', this)">🎁 3. โค้ดส่วนลด (-25% เฉพาะค่ารถ)</button>
       <button class="tab-btn" onclick="openTab('tabSpots', this)">🧩 4. คลังสถานที่ (57 จุด) & รูปภาพ</button>
       <button class="tab-btn" onclick="openTab('tabReviews', this)">⭐ 5. รีวิวลูกค้า</button>
+      <button class="tab-btn" onclick="openTab('tabWise', this)">💙 6. มัดจำผ่าน Wise</button>
     </div>
 
     <!-- TAB 1: DRIVERS -->
@@ -190,12 +192,53 @@
         </table>
       </div>
     </div>
+
+    <!-- TAB 6: WISE DEPOSIT -->
+    <div id="tabWise" class="tab-pane">
+      <div class="card">
+        <h2>💙 ตั้งค่าระบบจ่ายเงินมัดจำผ่าน Wise (Wisetag / Pay Link)</h2>
+        <p style="font-size:0.84rem; color:#57605C;">ใส่ <strong>Wise ID (Wisetag เช่น <code>@yourid</code> หรือ <code>yourid</code>)</strong> หรือวางลิงก์ Wise Business (<code>https://wise.com/pay/business/...</code>) เพื่อแสดงปุ่มจ่ายมัดจำและคำนวณยอดมัดจำให้ลูกค้าในหน้าจองทริปอัตโนมัติ</p>
+        <div class="grid-2" style="margin-top:12px;">
+          <div>
+            <label>สถานะระบบมัดจำ Wise</label>
+            <select id="wEnabled" onchange="updateWisePreview()">
+              <option value="true">เปิดใช้งาน (แสดงปุ่มจ่ายมัดจำเมื่อมี Wise ID)</option>
+              <option value="false">ปิดใช้งานชั่วคราว</option>
+            </select>
+          </div>
+          <div>
+            <label>Wise ID / Wisetag หรือ Wise Pay URL</label>
+            <input id="wId" placeholder="เช่น @yourwisetag หรือ https://wise.com/pay/me/yourwisetag" oninput="updateWisePreview()" />
+          </div>
+          <div>
+            <label>วิธีคำนวณเงินมัดจำ</label>
+            <select id="wDepositMode" onchange="updateWisePreview()">
+              <option value="percent">คิดเป็นเปอร์เซ็นต์ (% ของยอดรวมทั้งหมด)</option>
+              <option value="fixed">เหมาจ่ายคงที่ (บาท / การจอง)</option>
+            </select>
+          </div>
+          <div>
+            <label>ค่ามัดจำ (% หรือ บาท)</label>
+            <input type="number" id="wDepositValue" min="0" value="30" oninput="updateWisePreview()" />
+          </div>
+        </div>
+        <div style="margin-top:12px; padding:12px; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:10px; font-size:0.84rem;">
+          <div><strong>🔗 ลิงก์ชำระเงินที่จะเปิดให้ลูกค้า:</strong> <code id="wPreviewUrl" style="word-break:break-all;">(ยังไม่ได้ระบุ Wise ID)</code></div>
+          <div style="margin-top:4px; color:#57605C; font-size:0.78rem;">หมายเหตุ: การกดบันทึกจะเก็บค่าไว้ในเบราว์เซอร์นี้ทันทีเพื่อทดสอบบนหน้าเว็บ และควรกดปุ่ม <strong>💾 Export cms-config.js</strong> ด้านบนเพื่ออัปเดตไฟล์ขึ้นระบบจริงให้ลูกค้าทุกคนเห็น</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button class="btn" onclick="saveWiseSettings()">💾 บันทึกการตั้งค่า Wise</button>
+          <button class="btn" style="background:#0EA5E9;" onclick="testWiseLink()">🔗 ทดสอบเปิดลิงก์ Wise</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
     let CMS = JSON.parse(JSON.stringify(window.DEFAULT_CMS_CONFIG));
     try {
-      const saved = localStorage.getItem('jigsaw_cms_override_v60');
+      localStorage.removeItem('jigsaw_cms_override_v60');
+      const saved = localStorage.getItem('jigsaw_cms_override_v61');
       if (saved) CMS = Object.assign(CMS, JSON.parse(saved));
     } catch (e) {}
 
@@ -219,7 +262,16 @@
     }
 
     function saveLocal() {
-      localStorage.setItem('jigsaw_cms_override_v60', JSON.stringify(CMS));
+      localStorage.setItem('jigsaw_cms_override_v61', JSON.stringify(CMS));
+    }
+
+    function resetBrowserOverride() {
+      if (!confirm('ล้างค่าที่แก้ไขค้างไว้ในเบราว์เซอร์นี้ และโหลดค่าล่าสุดจากเซิร์ฟเวอร์ใช่หรือไม่?')) return;
+      localStorage.removeItem('jigsaw_cms_override_v60');
+      localStorage.removeItem('jigsaw_cms_override_v61');
+      CMS = JSON.parse(JSON.stringify(window.DEFAULT_CMS_CONFIG));
+      renderAllAdmin();
+      alert('รีเซ็ตเป็นค่าล่าสุดจากเซิร์ฟเวอร์เรียบร้อยแล้ว');
     }
 
     // Drivers
@@ -413,12 +465,62 @@
       `).join('');
     }
 
+    // Wise Deposit Settings
+    function buildWisePreviewUrl(rawId, depositExample) {
+      const val = (rawId || '').trim();
+      if (!val) return '';
+      if (/^https?:\/\//i.test(val) || /^wise\.com\//i.test(val)) {
+        const base = /^https?:\/\//i.test(val) ? val : ('https://' + val);
+        if (base.indexOf('/pay/business/') !== -1 && depositExample > 0) {
+          const sep = base.indexOf('?') === -1 ? '?' : '&';
+          return base + sep + 'amount=' + depositExample + '&currency=THB&description=' + encodeURIComponent('BookWithBook Deposit');
+        }
+        return base;
+      }
+      const handle = val.replace(/^@+/, '').trim();
+      return handle ? ('https://wise.com/pay/me/' + encodeURIComponent(handle)) : '';
+    }
+
+    function updateWisePreview() {
+      const url = buildWisePreviewUrl(document.getElementById('wId').value, 1000);
+      document.getElementById('wPreviewUrl').textContent = url || '(ยังไม่ได้ระบุ Wise ID)';
+    }
+
+    function loadWiseForm() {
+      const brand = CMS.brand || {};
+      const pricing = CMS.pricing || {};
+      document.getElementById('wEnabled').value = brand.wiseEnabled === false ? 'false' : 'true';
+      document.getElementById('wId').value = brand.wiseId || '';
+      document.getElementById('wDepositMode').value = pricing.depositMode === 'fixed' ? 'fixed' : 'percent';
+      document.getElementById('wDepositValue').value = (pricing.depositValue !== undefined && pricing.depositValue !== null) ? pricing.depositValue : 30;
+      updateWisePreview();
+    }
+
+    function saveWiseSettings() {
+      CMS.brand = CMS.brand || {};
+      CMS.pricing = CMS.pricing || {};
+      CMS.brand.wiseEnabled = document.getElementById('wEnabled').value !== 'false';
+      CMS.brand.wiseId = document.getElementById('wId').value.trim();
+      CMS.pricing.depositMode = document.getElementById('wDepositMode').value === 'fixed' ? 'fixed' : 'percent';
+      CMS.pricing.depositValue = Math.max(0, Number(document.getElementById('wDepositValue').value) || 0);
+      saveLocal();
+      updateWisePreview();
+      alert('บันทึกการตั้งค่า Wise มัดจำเรียบร้อย! (กด Export cms-config.js เพื่อนำไปอัปโหลดขึ้นเว็บหลัก)');
+    }
+
+    function testWiseLink() {
+      const url = buildWisePreviewUrl(document.getElementById('wId').value, 1000);
+      if (!url) return alert('กรุณากรอก Wise ID หรือ Wise Pay Link ก่อนครับ');
+      window.open(url, '_blank');
+    }
+
     function renderAllAdmin() {
       renderDrivers();
       loadPricingForm();
       renderPromos();
       renderSpots();
       renderReviewsAdmin();
+      loadWiseForm();
     }
 
     function exportConfig() {

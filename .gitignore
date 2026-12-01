@@ -15,9 +15,16 @@
 *.tmp
 .cache/
 
-# Environment variables (if added later)
+# Environment variables & local secrets
 .env
 .env.local
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Node & Build
+node_modules/
+dist/
 
 # Wrangler
 .wrangler/

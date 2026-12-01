@@ -10,7 +10,7 @@
   <meta property="og:title" content="BookWithBook.com — Chiang Mai Jigsaw Tour Planner v6.0" />
   <meta property="og:description" content="วางแผนทริปเที่ยวเชียงใหม่ส่วนตัว 57 สถานที่ 8 โซน คำนวณเวลาจริง ราคารถ 3 ระดับ และโค้ดส่วนลด 25%" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23063A2C'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-size='36'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E" />
-  <script src="cms-config.js"></script>
+  <script src="cms-config.js?v=61"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -292,6 +292,50 @@
       background: #10B981; color: #fff; border: none; border-radius: 8px;
       padding: 7px 14px; font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
     }
+
+    /* Wise Deposit Box */
+    .wise-box {
+      background: rgba(159, 232, 112, 0.12);
+      border: 1.5px solid #9FE870;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0 4px;
+    }
+    .wise-top {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 6px;
+    }
+    .wise-title { font-size: 0.86rem; font-weight: 800; color: #9FE870; }
+    .wise-badge {
+      background: #163300; color: #9FE870; border: 1px solid rgba(159, 232, 112, 0.45);
+      padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+    }
+    .wise-amounts {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+      font-size: 0.82rem; color: #ECFDF5; margin-bottom: 8px;
+    }
+    .wise-deposit-val { font-size: 1.12rem; font-weight: 800; color: #9FE870; }
+    .wise-id-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: rgba(0, 0, 0, 0.25); border-radius: 8px; padding: 6px 10px;
+      font-size: 0.78rem; margin-bottom: 8px;
+    }
+    .wise-id-text { color: #FDE68A; font-weight: 700; word-break: break-all; }
+    .btn-wise-copy {
+      background: rgba(255, 255, 255, 0.18); color: #fff; border: none; border-radius: 6px;
+      padding: 4px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .btn-wise-pay {
+      width: 100%; background: #9FE870; color: #163300; border: none; border-radius: 10px;
+      padding: 10px 12px; font-weight: 800; font-size: 0.88rem; cursor: pointer; font-family: inherit;
+      display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 8px;
+    }
+    .btn-wise-pay:hover { background: #B4EE8D; }
+    .wise-ref-input {
+      width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.95); color: #1C2522; font-family: inherit; font-size: 0.8rem; font-weight: 600;
+    }
+    .wise-note { font-size: 0.71rem; color: #D1FAE5; margin-top: 5px; opacity: 0.9; }
 
     .cta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     @media (max-width: 520px) { .cta-grid { grid-template-columns: 1fr; } }
@@ -646,6 +690,29 @@
 
             <div class="breakdown-box" id="breakdownBox"></div>
 
+            <div class="wise-box" id="wiseDepositBox" style="display:none;">
+              <div class="wise-top">
+                <span class="wise-title" data-i18n="wiseTitle">💙 จ่ายเงินมัดจำจองคิวผ่าน Wise</span>
+                <span class="wise-badge" id="wiseDepositBadge">30%</span>
+              </div>
+              <div class="wise-amounts">
+                <div>
+                  <span id="wiseDepositLbl">ยอดมัดจำตอนนี้:</span>
+                  <span class="wise-deposit-val" id="wiseDepositAmount">฿0</span>
+                </div>
+                <div style="font-size:0.75rem; color:#D1FAE5;" id="wiseBalanceText">คงเหลือจ่ายวันเดินทาง: ฿0</div>
+              </div>
+              <div class="wise-id-row">
+                <span class="wise-id-text" id="wiseIdDisplay">@wisetag</span>
+                <button type="button" class="btn-wise-copy" data-i18n="wiseCopyId" onclick="copyWiseId()">📋 คัดลอก ID</button>
+              </div>
+              <button type="button" class="btn-wise-pay" id="btnWisePay" onclick="openWiseDeposit()">
+                <span>💙</span> <span id="btnWisePayLabel">เปิดแอป Wise เพื่อจ่ายมัดจำ</span>
+              </button>
+              <input type="text" id="wiseTransferRef" class="wise-ref-input" data-i18n-placeholder="wiseRefPlaceholder" placeholder="กรอกรหัสอ้างอิง Wise / ชื่อผู้โอน (หลังโอนแล้ว)" />
+              <div class="wise-note" data-i18n="wiseNote">💡 เมื่อโอนมัดจำผ่าน Wise แล้ว สามารถกรอกรหัสอ้างอิงและกดส่งทริปทาง WhatsApp / LINE / WeChat ด้านล่างได้เลย</div>
+            </div>
+
             <div class="cta-grid">
               <button type="button" class="btn btn-wa" onclick="sendBooking('whatsapp')">
                 <span>💬</span> <span id="btnWaLabel">WhatsApp</span>
@@ -802,12 +869,35 @@
   <script>
     var CMS = JSON.parse(JSON.stringify(window.DEFAULT_CMS_CONFIG));
     try {
-      var savedCms = localStorage.getItem('jigsaw_cms_override_v60');
+      localStorage.removeItem('jigsaw_cms_override_v60');
+      var savedCms = localStorage.getItem('jigsaw_cms_override_v61');
       if (savedCms) CMS = Object.assign(CMS, JSON.parse(savedCms));
     } catch (e) {}
 
     var urlParams = new URLSearchParams(window.location.search);
     var driverSlug = (urlParams.get('d') || '').trim().toLowerCase();
+
+    if (!localStorage.getItem('jigsaw_cms_override_v61') && typeof fetch === 'function') {
+      fetch('/api/bootstrap' + (driverSlug ? ('?d=' + encodeURIComponent(driverSlug)) : ''))
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || !data.brand) return;
+          CMS.brand = Object.assign({}, CMS.brand, data.brand);
+          if (data.pricing) CMS.pricing = Object.assign({}, CMS.pricing, data.pricing);
+          if (Array.isArray(data.promoCodes) && data.promoCodes.length > 0) CMS.promoCodes = data.promoCodes;
+          if (Array.isArray(data.attractions) && data.attractions.length > 0) CMS.attractions = data.attractions;
+          if (Array.isArray(data.reviews) && data.reviews.length > 0) CMS.reviews = data.reviews;
+          if (data.driver) {
+            activeDriver = data.driver;
+            document.getElementById('driverBanner').classList.add('active');
+            document.getElementById('driverBannerText').textContent = 'Driver: ' + activeDriver.name + ' (' + activeDriver.languages + ')';
+            document.getElementById('driverPlateText').textContent = '🚘 ' + activeDriver.carModel + ' • ' + activeDriver.plate;
+            document.getElementById('fbDriverRef').value = activeDriver.id + ' (' + activeDriver.plate + ')';
+          }
+          if (typeof renderAll === 'function') renderAll();
+        })
+        .catch(function () {});
+    }
     var activeDriver = (driverSlug && CMS.drivers && CMS.drivers[driverSlug] && CMS.drivers[driverSlug].active)
       ? CMS.drivers[driverSlug]
       : null;
@@ -904,6 +994,10 @@
         promoQuickBtn: 'กดใช้โค้ด DEC25',
         promoPlaceholder: 'กรอกโค้ดส่วนลด เช่น DEC25',
         promoApplyBtn: 'ใช้โค้ด',
+        wiseTitle: '💙 จ่ายเงินมัดจำจองคิวผ่าน Wise',
+        wiseCopyId: '📋 คัดลอก ID',
+        wiseRefPlaceholder: 'กรอกรหัสอ้างอิง Wise / ชื่อผู้โอน (หลังโอนแล้ว)',
+        wiseNote: '💡 เมื่อโอนมัดจำผ่าน Wise แล้ว กรอกรหัสอ้างอิงแล้วกดส่งจองทาง WhatsApp / LINE / WeChat ด้านล่างได้เลย',
         discHeading: '⚠️ ข้อตกลงและขอบเขตการให้บริการ (โปรดอ่านก่อนจอง)',
         discBody: 'เว็บไซต์นี้เป็นเพียงเครื่องมือช่วยจัดแผนการเดินทางและคำนวณราคากลางเบื้องต้นเท่านั้น การให้บริการจริง การปรับเปลี่ยนเส้นทาง เงื่อนไขเพิ่มเติม และการชำระเงิน ขึ้นอยู่กับการตกลงกันโดยตรงระหว่างผู้โดยสารและคนขับ',
         btnReport: 'แจ้งข้อเสนอแนะ / ร้องเรียนเพื่อพัฒนาปรับปรุง (ไม่ใช่เพื่อรับผิดชอบ)',
@@ -974,6 +1068,10 @@
         promoQuickBtn: 'Apply DEC25',
         promoPlaceholder: 'Enter promo code e.g. DEC25',
         promoApplyBtn: 'Apply',
+        wiseTitle: '💙 Pay Booking Deposit via Wise',
+        wiseCopyId: '📋 Copy ID',
+        wiseRefPlaceholder: 'Wise Transfer Ref / Sender Name (after paying)',
+        wiseNote: '💡 After sending your deposit via Wise, enter the transfer ref above and send your plan via WhatsApp / LINE / WeChat below.',
         discHeading: '⚠️ Service Scope & Disclaimer (Please Read)',
         discBody: 'This website is solely an itinerary planning and standard price estimation tool. Actual service delivery, route adjustments, extra terms, and payments are subject to direct mutual agreement between the passenger and the driver.',
         btnReport: 'Submit Feedback / Complaint for Improvement Only (No Liability)',
@@ -1044,6 +1142,10 @@
         promoQuickBtn: '使用优惠码 DEC25',
         promoPlaceholder: '输入优惠码 如 DEC25',
         promoApplyBtn: '立即使用',
+        wiseTitle: '💙 通过 Wise 支付预订定金',
+        wiseCopyId: '📋 复制 ID',
+        wiseRefPlaceholder: '转账后填写 Wise 参考号 / 付款人姓名（选填）',
+        wiseNote: '💡 通过 Wise 支付定金后，可填写参考号并点击下方 WhatsApp / LINE / 微信发送行程单确认预订。',
         discHeading: '⚠️ 服务范围与免责声明（预订前请阅读）',
         discBody: '本网站仅为行程规划与标准参考报价工具。实际用车服务、路线调整、附加条款及费用支付均由乘客与司机直接协商确定。',
         btnReport: '提交意见反馈 / 投诉（仅用于服务改进，非平台担责）',
@@ -1769,12 +1871,130 @@
         ? ('复制完整行程单（总计: ฿' + allDaysTotal.toLocaleString() + '）')
         : ('คัดลอกแผนทริปทั้งหมด (รวมสุทธิ: ฿' + allDaysTotal.toLocaleString() + ')');
 
+      renderWiseBox(allDaysTotal);
+
       if (activeDriver) {
         var shortName = activeDriver.name.split(' ')[0];
         document.getElementById('btnWaLabel').textContent = 'WhatsApp ' + shortName;
         document.getElementById('btnLineLabel').textContent = 'LINE ' + shortName;
         document.getElementById('btnWechatLabel').textContent = 'WeChat ' + shortName;
       }
+    }
+
+    function getWiseConfig() {
+      var brand = CMS.brand || {};
+      var pricing = CMS.pricing || {};
+      var rawId = (brand.wiseId || '').trim();
+      var enabled = brand.wiseEnabled !== false && rawId.length > 0;
+      var mode = pricing.depositMode === 'fixed' ? 'fixed' : 'percent';
+      var value = (pricing.depositValue !== undefined && pricing.depositValue !== null) ? Number(pricing.depositValue) : 30;
+      if (isNaN(value) || value < 0) value = 0;
+      return { enabled: enabled, rawId: rawId, mode: mode, value: value };
+    }
+
+    function computeWiseDeposit(allDaysTotal) {
+      var cfg = getWiseConfig();
+      var deposit = 0;
+      if (allDaysTotal > 0 && cfg.value > 0) {
+        deposit = cfg.mode === 'fixed'
+          ? Math.min(allDaysTotal, Math.round(cfg.value))
+          : Math.min(allDaysTotal, Math.round(allDaysTotal * (cfg.value / 100)));
+      }
+      return {
+        cfg: cfg,
+        deposit: deposit,
+        balance: Math.max(0, allDaysTotal - deposit)
+      };
+    }
+
+    function buildWisePayUrl(rawId, depositAmount) {
+      var val = (rawId || '').trim();
+      if (!val) return '';
+      if (/^https?:\/\//i.test(val) || /^wise\.com\//i.test(val)) {
+        var base = /^https?:\/\//i.test(val) ? val : ('https://' + val);
+        if (base.indexOf('/pay/business/') !== -1 && depositAmount > 0) {
+          var sep = base.indexOf('?') === -1 ? '?' : '&';
+          return base + sep + 'amount=' + depositAmount + '&currency=THB&description=' + encodeURIComponent('BookWithBook Deposit');
+        }
+        return base;
+      }
+      var handle = val.replace(/^@+/, '').trim();
+      return handle ? ('https://wise.com/pay/me/' + encodeURIComponent(handle)) : '';
+    }
+
+    function formatWiseDisplayId(rawId) {
+      var val = (rawId || '').trim();
+      if (!val) return '';
+      if (/^https?:\/\//i.test(val) || /^wise\.com\//i.test(val)) {
+        return val.replace(/^https?:\/\//i, '');
+      }
+      return val.charAt(0) === '@' ? val : ('@' + val);
+    }
+
+    function renderWiseBox(allDaysTotal) {
+      var box = document.getElementById('wiseDepositBox');
+      if (!box) return;
+      var info = computeWiseDeposit(allDaysTotal);
+      if (!info.cfg.enabled || info.deposit <= 0) {
+        box.style.display = 'none';
+        window._currentWiseInfo = null;
+        return;
+      }
+      window._currentWiseInfo = info;
+      box.style.display = 'block';
+      var lang = state.lang || 'th';
+      var badgeEl = document.getElementById('wiseDepositBadge');
+      if (badgeEl) {
+        badgeEl.textContent = info.cfg.mode === 'fixed'
+          ? (lang === 'en' ? 'Fixed Deposit' : lang === 'zh' ? '固定定金' : 'มัดจำคงที่')
+          : (info.cfg.value + '% ' + (lang === 'en' ? 'Deposit' : lang === 'zh' ? '定金' : 'มัดจำ'));
+      }
+      document.getElementById('wiseDepositLbl').textContent = lang === 'en'
+        ? 'Deposit Due Now:'
+        : lang === 'zh'
+        ? '需付定金:'
+        : 'ยอดมัดจำตอนนี้:';
+      document.getElementById('wiseDepositAmount').textContent = '฿' + info.deposit.toLocaleString();
+      document.getElementById('wiseBalanceText').textContent = (lang === 'en'
+        ? 'Balance on trip day: ฿'
+        : lang === 'zh'
+        ? '行程当天尾款: ฿'
+        : 'คงเหลือจ่ายวันเดินทาง: ฿') + info.balance.toLocaleString();
+      document.getElementById('wiseIdDisplay').textContent = 'Wise ID: ' + formatWiseDisplayId(info.cfg.rawId);
+      document.getElementById('btnWisePayLabel').textContent = lang === 'en'
+        ? ('Pay ฿' + info.deposit.toLocaleString() + ' Deposit via Wise')
+        : lang === 'zh'
+        ? ('打开 Wise 支付定金 ฿' + info.deposit.toLocaleString())
+        : ('เปิดแอป Wise จ่ายมัดจำ ฿' + info.deposit.toLocaleString());
+    }
+
+    function copyWiseId() {
+      var info = window._currentWiseInfo;
+      if (!info || !info.cfg.rawId) return;
+      var displayId = formatWiseDisplayId(info.cfg.rawId);
+      var lang = state.lang || 'th';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(displayId).catch(function () {});
+      }
+      showToast(lang === 'en' ? ('📋 Copied Wise ID: ' + displayId) : lang === 'zh' ? ('📋 已复制 Wise ID: ' + displayId) : ('📋 คัดลอก Wise ID แล้ว: ' + displayId));
+    }
+
+    function openWiseDeposit() {
+      var info = window._currentWiseInfo;
+      if (!info || !info.cfg.rawId) return;
+      var url = buildWisePayUrl(info.cfg.rawId, info.deposit);
+      if (!url) return;
+      var lang = state.lang || 'th';
+      var copySummary = 'Wise ID: ' + formatWiseDisplayId(info.cfg.rawId) + ' | Amount: ' + info.deposit + ' THB';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(copySummary).catch(function () {});
+      }
+      showToast(lang === 'en'
+        ? ('💙 Opening Wise (Deposit: ฿' + info.deposit.toLocaleString() + ' THB)')
+        : lang === 'zh'
+        ? ('💙 正在打开 Wise（定金: ฿' + info.deposit.toLocaleString() + ' 泰铢）')
+        : ('💙 กำลังเปิดแอป Wise (ยอดมัดจำ: ฿' + info.deposit.toLocaleString() + ' บาท)'));
+      window.open(url, '_blank');
     }
 
     function buildBookingText() {
@@ -1806,6 +2026,14 @@
 
       lines.push('--------------------------------');
       lines.push('💰 Est. Total: ฿' + allDaysTotal.toLocaleString() + ' (~฿' + Math.round(allDaysTotal / state.pax).toLocaleString() + '/pax)');
+      var wiseInfo = computeWiseDeposit(allDaysTotal);
+      if (wiseInfo.cfg.enabled && wiseInfo.deposit > 0) {
+        lines.push('💙 Wise Deposit: ฿' + wiseInfo.deposit.toLocaleString() + ' (Balance on trip day: ฿' + wiseInfo.balance.toLocaleString() + ')');
+        lines.push('🔗 Wise ID: ' + formatWiseDisplayId(wiseInfo.cfg.rawId));
+        var refEl = document.getElementById('wiseTransferRef');
+        var wiseRef = refEl ? refEl.value.trim() : '';
+        if (wiseRef) lines.push('🧾 Wise Transfer Ref / Sender: ' + wiseRef);
+      }
       return lines.join('\n');
     }
 

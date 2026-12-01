@@ -7,7 +7,9 @@ window.DEFAULT_CMS_CONFIG = {
     "lineUrl": "https://line.me/R/ti/p/@007ehjdu",
     "whatsapp": "66974452966",
     "wechat": "bookcoolcool",
-    "email": "support@bookwithbook.com"
+    "email": "support@bookwithbook.com",
+    "wiseId": "@keeratik27",
+    "wiseEnabled": true
   },
   "pricing": {
     "sedanBase": 2200,
@@ -19,7 +21,9 @@ window.DEFAULT_CMS_CONFIG = {
     "includedHoursFullDay": 10,
     "includedHoursHalfDay": 5,
     "crossZoneNear": 800,
-    "crossZoneFar": 1000
+    "crossZoneFar": 1000,
+    "depositMode": "percent",
+    "depositValue": 30
   },
   "promoCodes": [
     {
