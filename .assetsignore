@@ -1,5 +1,8 @@
 .git
 .gitignore
+.wrangler
+.DS_Store
 README.md
+HANDOFF.md
 wrangler.jsonc
 .assetsignore
