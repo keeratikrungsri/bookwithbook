@@ -563,7 +563,7 @@ const attractionSchema = z.object({
     en: z.string().trim().max(500),
     zh: z.string().trim().max(500),
   }),
-  photos: z.array(z.string().trim().min(1)).min(1).max(10),
+  photos: z.array(z.string().trim().min(1)).min(1).max(5),
 });
 
 app.post("/api/admin/attractions", async (c) => {

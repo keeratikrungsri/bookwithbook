@@ -1,4 +1,4 @@
-// BookWithBook.com - Chiang Mai Jigsaw Tour CMS Configuration (v6.0 Full Production)
+// BookWithBook.com - Chiang Mai Jigsaw Tour CMS Configuration
 window.DEFAULT_CMS_CONFIG = {
   "brand": {
     "name": "BookWithBook.com",
@@ -137,11 +137,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？306级纳迦阶梯建于1557年，寺后观景台可俯瞰整个清迈市区。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Phra_That_Doi_Suthep_01.jpg/960px-Phra_That_Doi_Suthep_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Wat_Phra_That_Doi_Suthep_Chaing_Mai.jpg/960px-Wat_Phra_That_Doi_Suthep_Chaing_Mai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Wat_Phra_That_Doi_Suthep_in_Chiang_Mai_01.jpg/960px-Wat_Phra_That_Doi_Suthep_in_Chiang_Mai_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Wat_Phra_That_Doi_Suthep_in_Chiang_Mai_03.jpg/960px-Wat_Phra_That_Doi_Suthep_in_Chiang_Mai_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/20171106_Wat_Phra_That_Doi_Suthep_0103_DxO.jpg/960px-20171106_Wat_Phra_That_Doi_Suthep_0103_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -165,11 +165,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？曾是僧侣徒步上素贴山的半山歇脚处，溪流与青苔古佛相映成趣。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Chiang_Mai_-_Wat_Pha_Lat_-_0001.jpg/960px-Chiang_Mai_-_Wat_Pha_Lat_-_0001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Wat_Pha_Lat_Buddha.jpg/960px-Wat_Pha_Lat_Buddha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Wat_Pha_Lat_1.jpg/960px-Wat_Pha_Lat_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Wat_Pha_Lat_3.jpg/960px-Wat_Pha_Lat_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Wat_Pha_Lat_2.jpg/960px-Wat_Pha_Lat_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -193,11 +193,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？建于1961年的皇家避暑行宫，高山花园内珍稀玫瑰四季盛开。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Bhubing_Palace_%287981858020%29.jpg/960px-Bhubing_Palace_%287981858020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Bhubing_Palace_garden_view_from_the_rose_garden_P1040291.jpg/960px-Bhubing_Palace_garden_view_from_the_rose_garden_P1040291.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Bhubing_Palace_garden_P1040279.jpg/960px-Bhubing_Palace_garden_P1040279.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bhubing_Palace_garden_P1040296a.jpg/960px-Bhubing_Palace_garden_P1040296a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Bhubing_Palace_garden_the_big_pond_P1040302.jpg/960px-Bhubing_Palace_garden_the_big_pond_P1040302.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -221,11 +221,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？传统苗族高山村落，可参观民俗博物馆、体验民族服饰并漫步花海。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/12_year_old_restoration_plot_Doi_Suthep-Pui_National_Park_N._Thailand.jpg/960px-12_year_old_restoration_plot_Doi_Suthep-Pui_National_Park_N._Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Doi_Pui_foothills%2C_Chiang_Mai._-_panoramio.jpg/960px-Doi_Pui_foothills%2C_Chiang_Mai._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Doi_Suthep-Pui_National_Park.jpg/960px-Doi_Suthep-Pui_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/20171106_Doi_Pui_Village_0140_DxO.jpg/960px-20171106_Doi_Pui_Village_0140_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/D85_0168_Doi_Suthep_Pui_National_Park.jpg/960px-D85_0168_Doi_Suthep_Pui_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -249,11 +249,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？拥有700多年历史的砖砌禅修隧道终年清凉宁静。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Wat_Umong_Suan_Phutthatham_1.jpg/960px-Wat_Umong_Suan_Phutthatham_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Talking_tree_at_Wat_Umong_Suan_Phutthatham.jpg/960px-Talking_tree_at_Wat_Umong_Suan_Phutthatham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Wat_Umong_Suan_Phutthatham_garden.jpg/960px-Wat_Umong_Suan_Phutthatham_garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Statues_at_Wat_Umong_Suan_Phutthatham.jpg/960px-Statues_at_Wat_Umong_Suan_Phutthatham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Garden_of_Wat_Umong_Suan_Phutthatham.jpg/960px-Garden_of_Wat_Umong_Suan_Phutthatham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -277,11 +277,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？这座14世纪的兰纳大佛塔曾供奉玉佛长达80年。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Wat_Chedi_Luang_Assembly_Hall%2C_Chiang_Mai%2C_Thailand_-_Diliff.jpg/960px-Wat_Chedi_Luang_Assembly_Hall%2C_Chiang_Mai%2C_Thailand_-_Diliff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/20171105_Wat_Chedi_Luang_Chiang_Mai_9897_DxO.jpg/960px-20171105_Wat_Chedi_Luang_Chiang_Mai_9897_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/20171105_Wat_Chedi_Luang_Chiang_Mai_9911_DxO.jpg/960px-20171105_Wat_Chedi_Luang_Chiang_Mai_9911_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/20171105_Wat_Chedi_Luang_Chiang_Mai_9910_DxO.jpg/960px-20171105_Wat_Chedi_Luang_Chiang_Mai_9910_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Wat_Chedi_Luang%2C_Buddhist_monks%2C_Chiang_Mai%2C_Thailand.jpg/960px-Wat_Chedi_Luang%2C_Buddhist_monks%2C_Chiang_Mai%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -305,11 +305,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？供奉着清迈镇城之宝帕辛佛像，兰纳木雕建筑极为精湛。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Chiang_Mai_-_Wat_Phra_Singh_-_0001.jpg/960px-Chiang_Mai_-_Wat_Phra_Singh_-_0001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Chiang_Mai_-_Wat_Phra_Singh_-_0006.jpg/960px-Chiang_Mai_-_Wat_Phra_Singh_-_0006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Chiang_Mai_-_Wat_Phra_Singh_-_0019.jpg/960px-Chiang_Mai_-_Wat_Phra_Singh_-_0019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Chiang_Mai_-_Wat_Phra_Singh_-_0004.jpg/960px-Chiang_Mai_-_Wat_Phra_Singh_-_0004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -333,11 +332,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？建于1296年清迈建城之初，以古象环绕佛塔闻名。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Chiang_Mai_-_Wat_Chiang_Man_-_0002.jpg/960px-Chiang_Mai_-_Wat_Chiang_Man_-_0002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Chiang_Mai_-_Wat_Chiang_Man_-_0001.jpg/960px-Chiang_Mai_-_Wat_Chiang_Man_-_0001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Chiang_Mai_-_Wat_Chiang_Man_-_0007.jpg/960px-Chiang_Mai_-_Wat_Chiang_Man_-_0007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Chiang_Mai_-_Wat_Chiang_Man_-_0006.jpg/960px-Chiang_Mai_-_Wat_Chiang_Man_-_0006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Chiang_Mai_-_Wat_Chiang_Man_-_0005.jpg/960px-Chiang_Mai_-_Wat_Chiang_Man_-_0005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -361,11 +360,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？成排洁白的兰纳王室佛塔背靠素贴山，黄昏时分尤为壮美。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Wat_Suan_Dok_chedi_1.jpg/960px-Wat_Suan_Dok_chedi_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Wat_Suan_Dok_1.jpg/960px-Wat_Suan_Dok_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Wat_Suan_Dok_3.jpg/960px-Wat_Suan_Dok_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Wat_Suan_Dok_2.jpg/960px-Wat_Suan_Dok_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Wat_Suan_Dok_4.jpg/960px-Wat_Suan_Dok_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -389,11 +388,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？海拔1350米的蒙占山全年凉爽，可360度俯瞰层峦叠嶂。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/%E0%B8%94%E0%B8%AD%E0%B8%A2%E0%B8%A1%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1_%E0%B8%95%E0%B8%B3%E0%B8%9A%E0%B8%A5_%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B9%81%E0%B8%A3%E0%B8%A1_%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B9%84%E0%B8%97%E0%B8%A2_-_panoramio.jpg/960px-%E0%B8%94%E0%B8%AD%E0%B8%A2%E0%B8%A1%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1_%E0%B8%95%E0%B8%B3%E0%B8%9A%E0%B8%A5_%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B9%81%E0%B8%A3%E0%B8%A1_%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B9%84%E0%B8%97%E0%B8%A2_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Mon_Cham_%28I%29.jpg/960px-Mon_Cham_%28I%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Mon_Cham_%28II%29.jpg/960px-Mon_Cham_%28II%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -417,11 +414,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？坐落于蒙占山谷中的可爱牧场，可近距离投喂绵羊和羊驼（100泰铢门票含饮品/饲料抵用券）。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80"
+        "https://upload.wikimedia.org/wikipedia/commons/0/0b/Sheep_grazing_in_spring_meadow_-_geograph.org.uk_-_258747.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://upload.wikimedia.org/wikipedia/commons/4/4b/Sheep_grazing_on_Colonsay_coastal_meadow_-_geograph.org.uk_-_1416454.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Chachani%2C_Peru_ESA413331.png/960px-Chachani%2C_Peru_ESA413331.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Dia_Nacional_de_la_Alpaca_09.jpg/960px-Dia_Nacional_de_la_Alpaca_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -445,11 +441,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？蒙占山高山花海中的童话欧式城堡，拥有绝美公主风拍照机位，门票含饮品优惠券。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80"
+        "https://upload.wikimedia.org/wikipedia/commons/a/a6/Acceso_al_pabellon-jardin_de_Espa%C3%B1a_en_Royal_Flora_Ratchaphruek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/%E7%94%9C%E8%8F%8A_Stevia_rebaudiana_-%E6%B3%B0%E5%9C%8B%E6%B8%85%E9%82%81%E8%8A%B1%E5%B1%95_Royal_Flora_Ratchaphruek%2C_Thailand-_%289240149538%29.jpg/960px-%E7%94%9C%E8%8F%8A_Stevia_rebaudiana_-%E6%B3%B0%E5%9C%8B%E6%B8%85%E9%82%81%E8%8A%B1%E5%B1%95_Royal_Flora_Ratchaphruek%2C_Thailand-_%289240149538%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/%E9%95%B7%E7%AF%80%E7%8F%A0_Parameria_barbata_-%E6%B3%B0%E5%9C%8B%E6%B8%85%E9%82%81%E8%8A%B1%E5%B1%95_Royal_Flora_Ratchaphruek%2C_Thailand-_%289237497841%29.jpg/960px-%E9%95%B7%E7%AF%80%E7%8F%A0_Parameria_barbata_-%E6%B3%B0%E5%9C%8B%E6%B8%85%E9%82%81%E8%8A%B1%E5%B1%95_Royal_Flora_Ratchaphruek%2C_Thailand-_%289237497841%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%E8%B6%8A%E5%8D%97%E9%A6%99%E8%8F%9C_Polygonum_odoratum_-%E6%B3%B0%E5%9C%8B%E6%B8%85%E9%82%81%E8%8A%B1%E5%B1%95_Royal_Flora_Ratchaphruek%2C_Thailand-_%289240252668%29.jpg/960px-%E8%B6%8A%E5%8D%97%E9%A6%99%E8%8F%9C_Polygonum_odoratum_-%E6%B3%B0%E5%9C%8B%E6%B8%85%E9%82%81%E8%8A%B1%E5%B1%95_Royal_Flora_Ratchaphruek%2C_Thailand-_%289240252668%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -473,11 +468,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？全长400米、离地20米的树冠天空步道设有玻璃观景台。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2490.jpg/960px-The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2490.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2491.jpg/960px-The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2491.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2515.jpg/960px-The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2515.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2534.jpg/960px-The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2534.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2617.jpg/960px-The_Queen_Sirikit_Botanic_Garden_-_Chiang_Mai_2013_2617.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -501,11 +496,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？清迈著名瀑布，十级飞瀑隐匿于郁郁葱葱的热带雨林中。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Doisuthepnationalpark0408b.jpg/960px-Doisuthepnationalpark0408b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Mae_sa1.jpg/960px-Mae_sa1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Mae_sa2.jpg/960px-Mae_sa2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Mae_sa3.jpg/960px-Mae_sa3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/MAE_SA_WATERFALL.jpg/960px-MAE_SA_WATERFALL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -529,11 +524,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？穿梭于湄林山林树冠间的刺激丛林过山车，老少皆宜。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Pong_Yaeng%2C_Mae_Rim_District%2C_Chiang_Mai%2C_Thailand_-_panoramio.jpg/960px-Pong_Yaeng%2C_Mae_Rim_District%2C_Chiang_Mai%2C_Thailand_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/%E0%B8%A0%E0%B8%B9%E0%B8%AB%E0%B8%A1%E0%B8%AD%E0%B8%81%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%97._Phu_Mork_Dao_Resort_-_panoramio.jpg/960px-%E0%B8%A0%E0%B8%B9%E0%B8%AB%E0%B8%A1%E0%B8%AD%E0%B8%81%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%97._Phu_Mork_Dao_Resort_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Street_in_Ban_Pong_Yaeng_Nai_%281%29.jpg/960px-Street_in_Ban_Pong_Yaeng_Nai_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -557,11 +550,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？湄林著名的社区花田，玛格丽特与鸡冠花交织成绚丽花毯。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Chiang_Mai_Orchids_P1110341.JPG/960px-Chiang_Mai_Orchids_P1110341.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Chiang_Mai_Orchids_P1110348.JPG/960px-Chiang_Mai_Orchids_P1110348.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Chiang_Mai_Orchids_P1110352.JPG/960px-Chiang_Mai_Orchids_P1110352.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Chiang_Mai_Orchids_P1110354.JPG/960px-Chiang_Mai_Orchids_P1110354.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Chiang_Mai_Orchids_P1110379.JPG/960px-Chiang_Mai_Orchids_P1110379.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -585,11 +578,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？湄林英伦玫瑰花园餐厅，小桥流水与繁花相映，非常适合午餐小憩。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Kafae_boran_Chiang_Mai.jpg/960px-Kafae_boran_Chiang_Mai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/2014_1130_Chiang_Mai_Doqaholic_Cafe.jpg/960px-2014_1130_Chiang_Mai_Doqaholic_Cafe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Akha_Ama_Coffee_Shop.jpg/960px-Akha_Ama_Coffee_Shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Tree_house_cafe_-_panoramio.jpg/960px-Tree_house_cafe_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -613,11 +605,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？汇集珍稀泰国兰花与热带蝴蝶生态温室，适合亲子游览。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Chiang_Mai_Orchids_P1110337.JPG/960px-Chiang_Mai_Orchids_P1110337.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Chiang_Mai_Orchids_P1110340.JPG/960px-Chiang_Mai_Orchids_P1110340.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Chiang_Mai_Orchids_P1110344.JPG/960px-Chiang_Mai_Orchids_P1110344.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Chiang_Mai_Orchids_P1110348.JPG/960px-Chiang_Mai_Orchids_P1110348.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Chiang_Mai_Orchids_P1110352.JPG/960px-Chiang_Mai_Orchids_P1110352.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -641,11 +633,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？拉玛五世王妃达拉拉丝米的故居，珍藏丰富的兰纳王室文物与历史。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Dara_Pirom_Palace_%28I%29.jpg/960px-Dara_Pirom_Palace_%28I%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Dara_Pirom_Palace_%28II%29.jpg/960px-Dara_Pirom_Palace_%28II%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Darapirom_Museum.png/960px-Darapirom_Museum.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -669,11 +659,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？富含矿物质的石灰岩使岩壁毫不打滑，可以赤脚逆流攀爬瀑布！"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio.jpg/960px-%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_%281%29.jpg/960px-%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_%282%29.jpg/960px-%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_%283%29.jpg/960px-%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_%284%29.jpg/960px-%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%9A%E0%B8%B1%E0%B8%A7%E0%B8%95%E0%B8%AD%E0%B8%87_Buatong_Waterfall_Thailand_-_panoramio_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -697,11 +687,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？仙境般的秘境花园拥有四层瀑布、碧绿溪流和梦幻花海。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://upload.wikimedia.org/wikipedia/commons/3/31/MokFaWaterfall_flip666.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%AB%E0%B8%A1%E0%B8%AD%E0%B8%81%E0%B8%9F%E0%B9%89%E0%B8%B2_%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%A5%E0%B8%B3%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%8842_%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%AD%E0%B8%A2%E0%B8%AA%E0%B8%B8%E0%B8%97%E0%B8%9E-%E0%B8%9B%E0%B8%B8%E0%B8%A2.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Mok_Fa_Waterfall.jpg/960px-Mok_Fa_Waterfall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -725,11 +713,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？100%严格筛选的零虐待大象保护营——绝无骑象或表演，可亲自喂食并与大象漫步。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1564760055775-d63b17a55c44?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Elephant_nature_park.JPG/960px-Elephant_nature_park.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://upload.wikimedia.org/wikipedia/commons/a/ab/The_elephant_herd_of_Elephant_Nature_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_herd_of_Elephant_Nature_Park.JPG/960px-The_herd_of_Elephant_Nature_Park.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Elephant_d%27Asie_%28Elephant_nature_park%2C_Tha%C3%AFlande%29.jpg/960px-Elephant_d%27Asie_%28Elephant_nature_park%2C_Tha%C3%AFlande%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -753,11 +740,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？乘长尾船游览群山环抱的翡翠湖面，在水上木屋享用午餐。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Mae_Ngat_Somboon_Chon.jpg/960px-Mae_Ngat_Somboon_Chon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Mae_Ngat_Somboon_Chon_lake_with_threes.jpg/960px-Mae_Ngat_Somboon_Chon_lake_with_threes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/%E0%B9%8A%E0%B8%B7Unseen_Giant_Rain_Tree_in_the_lake.jpg/960px-%E0%B9%8A%E0%B8%B7Unseen_Giant_Rain_Tree_in_the_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -781,11 +766,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？宏伟的兰纳山顶寺庙建筑群，以湛蓝屋顶与十二生肖佛塔闻名。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Wat_Ban_Den%2C_pavilion_with_the_reclining_Buddha_P_20180109_133819_1_p.jpg/960px-Wat_Ban_Den%2C_pavilion_with_the_reclining_Buddha_P_20180109_133819_1_p.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Wat_Ban_Den%2C_overview_P_20180109_132121_1_p.jpg/960px-Wat_Ban_Den%2C_overview_P_20180109_132121_1_p.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Wat_Ban_Den%2C_wooden_Wihan_building_P_20180109_133019_p.jpg/960px-Wat_Ban_Den%2C_wooden_Wihan_building_P_20180109_133019_p.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Wat_Ban_Den%2C_the_Ubosot_building_and_surrounding_buildings_P_20180109_134854_1_p.jpg/960px-Wat_Ban_Den%2C_the_Ubosot_building_and_surrounding_buildings_P_20180109_134854_1_p.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Wat_Ban_Den%2C_een_belangrijke_steen_IMG_20230127_124854a.jpg/960px-Wat_Ban_Den%2C_een_belangrijke_steen_IMG_20230127_124854a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -809,11 +794,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？深入清道山腹地的壮观石灰岩溶洞，洞前清泉流淌，洞内钟乳石奇特。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Chiang_Dao_Cave_-_panoramio_%2816%29.jpg/960px-Chiang_Dao_Cave_-_panoramio_%2816%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Chiang_Dao_Cave_2023-04-02-4.jpg/960px-Chiang_Dao_Cave_2023-04-02-4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Chiang_Dao_Cave_2023-04-02-5.jpg/960px-Chiang_Dao_Cave_2023-04-02-5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Chiang_Dao_Cave_2023-04-02-6.jpg/960px-Chiang_Dao_Cave_2023-04-02-6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Chiang_Dao_Cave_2023-04-02-9.jpg/960px-Chiang_Dao_Cave_2023-04-02-9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -837,11 +822,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？观赏泰国第三高峰清道山的最佳露台视角，壮丽山峰近在咫尺。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Flowers_and_Doi_Luang_Chiang_Dao.jpg/960px-Flowers_and_Doi_Luang_Chiang_Dao.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Hiker_overlooking_Doi_Luang_Chiang_Dao%2C_Chiang_Mai%2C_Thailand.jpg/960px-Hiker_overlooking_Doi_Luang_Chiang_Dao%2C_Chiang_Mai%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/%22Last_Light_over_Doi_Luang_Chiang_Dao%2C_Chiang_Dao_Wildlife_Sanctuary%22.jpg/960px-%22Last_Light_over_Doi_Luang_Chiang_Dao%2C_Chiang_Dao_Wildlife_Sanctuary%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Doi_Luang_Chiang_Dao_the_third_highest_mountain_in_Thailand.jpg/960px-Doi_Luang_Chiang_Dao_the_third_highest_mountain_in_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -865,11 +849,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？湄登山谷梯田茶园，可品尝现泡乌龙茶与特色炸茶叶沙拉。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Choui_Fong_tea_plantation.jpg/960px-Choui_Fong_tea_plantation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/2014_0601_Mae_Salong_tea_plantations.jpg/960px-2014_0601_Mae_Salong_tea_plantations.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Chiang_Rai%2C_Thailand_%2849717393797%29.jpg/960px-Chiang_Rai%2C_Thailand_%2849717393797%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Chiang_Rai%2C_Thailand_%2849717396767%29.jpg/960px-Chiang_Rai%2C_Thailand_%2849717396767%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -893,11 +876,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？海拔2565米的泰国最高峰，终年凉爽云雾缭绕。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Twin_Pagodas_of_Doi_Inthanon.JPG/960px-Twin_Pagodas_of_Doi_Inthanon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Pin_of_the_highest_point_in_Thailand_in_Doi_Inthanon_National_Park.jpg/960px-Pin_of_the_highest_point_in_Thailand_in_Doi_Inthanon_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/1006_Doi_Inthanon_2.jpg/960px-1006_Doi_Inthanon_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/1006_Doi_Inthanon_3.jpg/960px-1006_Doi_Inthanon_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/1006_%E0%B8%94%E0%B8%AD%E0%B8%A2%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%99%E0%B8%99%E0%B8%97%E0%B9%8C_%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%A7%E0%B8%8A%E0%B8%B4%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%A33.jpg/960px-1006_%E0%B8%94%E0%B8%AD%E0%B8%A2%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%99%E0%B8%99%E0%B8%97%E0%B9%8C_%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%A7%E0%B8%8A%E0%B8%B4%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%A33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -921,11 +904,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？为纪念泰国国王与王后而建的云端双塔，四周高山花园四季繁花似锦。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Naphamethinidon%2C_Naphaphonphumisiri_near_summit_of_Doi_Inthanon.jpg/960px-Naphamethinidon%2C_Naphaphonphumisiri_near_summit_of_Doi_Inthanon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Phra_Maha_Dhatu_Naphamethinidon_and_Naphaphonphumisiri_Pagoda_-_Doi_Inthanon.jpg/960px-Phra_Maha_Dhatu_Naphamethinidon_and_Naphaphonphumisiri_Pagoda_-_Doi_Inthanon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Doi_Inthanon%2C_Royal_Stupa_2%2C_Thailand.jpg/960px-Doi_Inthanon%2C_Royal_Stupa_2%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Doi_Inthanon%2C_Royal_Stupa%2C_Thailand.jpg/960px-Doi_Inthanon%2C_Royal_Stupa%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Doi_Inthanon%2C_Royal_Chedi%2C_Thailand.jpg/960px-Doi_Inthanon%2C_Royal_Chedi%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -949,11 +932,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？全长3.2公里的高山云海步道，穿越原始云雾林与高山草甸（11月至次年5月开放）。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Kew_Mae_Pan_Nature_Trail_Panorama_1.jpg/960px-Kew_Mae_Pan_Nature_Trail_Panorama_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Kew_Mae_Pan_Nature_Trail_Waterfall.jpg/960px-Kew_Mae_Pan_Nature_Trail_Waterfall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Kew_Mae_Pan_Nature_Trail_Hikers.jpg/960px-Kew_Mae_Pan_Nature_Trail_Hikers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Kew_Mae_Pan_Nature_Trail_Panorama_2.jpg/960px-Kew_Mae_Pan_Nature_Trail_Panorama_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Kew_Mae_Pan_Nature_Trail_Steps.jpg/960px-Kew_Mae_Pan_Nature_Trail_Steps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -977,11 +960,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？山顶轻松好走的木栈道，古树布满厚厚青苔与蕨类，宛如侏罗纪森林。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/ThaiDoiInthanonNW1.jpg/960px-ThaiDoiInthanonNW1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/ThaiDoiInthanonNW2.jpg/960px-ThaiDoiInthanonNW2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ThaiDoiInthanonNW3.jpg/960px-ThaiDoiInthanonNW3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/ThaiDoiInthanonNW4.jpg/960px-ThaiDoiInthanonNW4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Liquid_Jewels_of_Doi_Inthanon_Micro-climate.jpg/960px-Liquid_Jewels_of_Doi_Inthanon_Micro-climate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1005,11 +988,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？70米高瀑布水雾在阳光折射下常现绚丽彩虹。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Wachirathan_Waterfall.JPG/960px-Wachirathan_Waterfall.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Wachirathan_Falls.jpg/960px-Wachirathan_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%A7%E0%B8%8A%E0%B8%B4%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%A3_%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%99%E0%B8%99%E0%B8%97%E0%B9%8C_%2C_Wachirathan_Waterfall_-_panoramio.jpg/960px-%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%A7%E0%B8%8A%E0%B8%B4%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%A3_%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%99%E0%B8%99%E0%B8%97%E0%B9%8C_%2C_Wachirathan_Waterfall_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B9%80%E0%B8%A7%E0%B8%93%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%A7%E0%B8%8A%E0%B8%B4%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%A3_%2C_Around_The_Wachirathan_Waterfall_-_panoramio.jpg/960px-%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B9%80%E0%B8%A7%E0%B8%93%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%A7%E0%B8%8A%E0%B8%B4%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%A3_%2C_Around_The_Wachirathan_Waterfall_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/1006_%E0%B8%94%E0%B8%AD%E0%B8%A2%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%99%E0%B8%99%E0%B8%97%E0%B9%8C_%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%A7%E0%B8%8A%E0%B8%B4%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%A32.jpg/960px-1006_%E0%B8%94%E0%B8%AD%E0%B8%A2%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%99%E0%B8%99%E0%B8%97%E0%B9%8C_%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%A7%E0%B8%8A%E0%B8%B4%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%A32.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1033,11 +1016,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？茵他侬山谷中的克伦族村落，层层梯田美不胜收，可免费品尝现烘阿拉比卡咖啡。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/The_Mae_Kang_luang_waterfall.jpg/960px-The_Mae_Kang_luang_waterfall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Pha_Dok_Siao_Waterfall.jpg/960px-Pha_Dok_Siao_Waterfall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Rice_terrace_at_Ban_Mae_Klang_Luang.jpg/960px-Rice_terrace_at_Ban_Mae_Klang_Luang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1061,11 +1042,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？十二生肖属鼠者的本命佛塔，寺内供奉珍贵佛祖舍利。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Wat_Phra_That_Si_Chom_Thong_-_2017-07-08_%28003%29.jpg/960px-Wat_Phra_That_Si_Chom_Thong_-_2017-07-08_%28003%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Wat_Phra_That_Si_Chom_Thong_-_2017-07-08_%28004%29.jpg/960px-Wat_Phra_That_Si_Chom_Thong_-_2017-07-08_%28004%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Wat_Phra_That_Si_Chom_Thong_-_2017-07-08_%28005%29.jpg/960px-Wat_Phra_That_Si_Chom_Thong_-_2017-07-08_%28005%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Wat_Phra_That_Si_Chom_Thong_-_2017-07-08_%28006%29.jpg/960px-Wat_Phra_That_Si_Chom_Thong_-_2017-07-08_%28006%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Wat_Phra_That_Si_Chom_Thong_-_2017-07-08_%28007%29.jpg/960px-Wat_Phra_That_Si_Chom_Thong_-_2017-07-08_%28007%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1089,11 +1070,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？拥有百年历史的森林生态古村，清澈山溪穿村而过，慢生活气息十足。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Wat_Khantha_Phrueksa_-_2017-07-09_%28001%29.jpg/960px-Wat_Khantha_Phrueksa_-_2017-07-09_%28001%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Wat_Khantha_Phrueksa_-_2017-07-09_%28003%29.jpg/960px-Wat_Khantha_Phrueksa_-_2017-07-09_%28003%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Wat_Khantha_Phrueksa_-_2017-07-09_%28004%29.jpg/960px-Wat_Khantha_Phrueksa_-_2017-07-09_%28004%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Wat_Khantha_Phrueksa_-_2017-07-09_%28008%29.jpg/960px-Wat_Khantha_Phrueksa_-_2017-07-09_%28008%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Wat_Khantha_Phrueksa_-_2017-07-09_%28002%29.jpg/960px-Wat_Khantha_Phrueksa_-_2017-07-09_%28002%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1117,11 +1098,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？位于湄康蓬村上方山脊，可同时俯瞰清迈与南邦两府壮丽山景。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Chae_Son_National_Park.jpg/960px-Chae_Son_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Chae_Son_National_Park04.jpg/960px-Chae_Son_National_Park04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Chae_Son_National_Park07.jpg/960px-Chae_Son_National_Park07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Chae_Son_Waterfall%2C_Chae_Son_National_Park%2C_Lampang_Thailand.jpg/960px-Chae_Son_Waterfall%2C_Chae_Son_National_Park%2C_Lampang_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1145,11 +1125,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？位于湄康蓬村尽头的七级天然瀑布，空气清新凉爽。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Nam_tok_huai_kaeo_01_upper_reaches_dry_season.JPG/960px-Nam_tok_huai_kaeo_01_upper_reaches_dry_season.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Nam_tok_huai_kaeo_02_upper_reaches_dry_season.JPG/960px-Nam_tok_huai_kaeo_02_upper_reaches_dry_season.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Nam_tok_huai_kaeo_03_lower_reaches_rainy_season.JPG/960px-Nam_tok_huai_kaeo_03_lower_reaches_rainy_season.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Nam_tok_huai_kaeo_04_lower_reaches_rainy_season.JPG/960px-Nam_tok_huai_kaeo_04_lower_reaches_rainy_season.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1173,11 +1152,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？建在百年巨榕树冠上的树屋咖啡馆，走过吊桥即可俯瞰整片山谷。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Thai_House_Roof_View_Underneath.JPG/960px-Thai_House_Roof_View_Underneath.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Tree_house_cafe_-_panoramio.jpg/960px-Tree_house_cafe_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Bangkok_Tree_house_-_panoramio.jpg/960px-Bangkok_Tree_house_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1201,11 +1178,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？100°C天然硫磺温泉可用竹篮煮温泉蛋，并在矿物质暖溪中泡脚放松。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sankhanpang_Hot_Springs_P1110798.JPG/960px-Sankhanpang_Hot_Springs_P1110798.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Sankhanpang_Hot_Springs_P1110800.JPG/960px-Sankhanpang_Hot_Springs_P1110800.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Sankhanpang_Hot_Springs_P1110803.JPG/960px-Sankhanpang_Hot_Springs_P1110803.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Sankhanpang_Hot_Springs_P1110813.JPG/960px-Sankhanpang_Hot_Springs_P1110813.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Sankhanpang_Hot_Springs_P1110818.JPG/960px-Sankhanpang_Hot_Springs_P1110818.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1229,11 +1206,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？山甘烹附近的壮观钟乳石洞，洞内天然石笋形似佛塔。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg/960px-01-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%84%E0%B8%A4%E0%B8%AB%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%8C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Phraya_Nakhon_Cave_20260305.jpg/960px-Phraya_Nakhon_Cave_20260305.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Phraya_Nakhon_Cave_Thailand.jpg/960px-Phraya_Nakhon_Cave_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1257,11 +1232,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？现场观赏手工艺人制作并手绘传统桑皮纸伞的精湛技艺。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Schirm_rot_mit_Aufschrift_Bo_Sang_Ching_Mai_Thailand.jpg/960px-Schirm_rot_mit_Aufschrift_Bo_Sang_Ching_Mai_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Schirme_gr%C3%BCn_rot_blau_Bo_Sang_Ching_Mai_Thailand.jpg/960px-Schirme_gr%C3%BCn_rot_blau_Bo_Sang_Ching_Mai_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Schirme_gr%C3%BCn_gelb_Bo_Sang_Ching_Mai_Thailand.jpg/960px-Schirme_gr%C3%BCn_gelb_Bo_Sang_Ching_Mai_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9A%E0%B9%88%E0%B8%AD%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87_Wat_Bo_Sang_-_panoramio.jpg/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9A%E0%B9%88%E0%B8%AD%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87_Wat_Bo_Sang_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1285,11 +1259,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？泰国首家夜间野生动物园，乘坐敞篷观光车近距离观赏长颈鹿和斑马。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1564760055775-d63b17a55c44?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://upload.wikimedia.org/wikipedia/commons/1/10/Nitesafari01-thai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://upload.wikimedia.org/wikipedia/commons/2/27/Nitesafari02-thai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://upload.wikimedia.org/wikipedia/commons/3/38/Nitesafari03-thai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Chiang_Mai_Night_Safari_Rhinoceros.JPG/960px-Chiang_Mai_Night_Safari_Rhinoceros.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Chiang_Mai_Night_Safari_Rhinoceros_Cropped.JPG/960px-Chiang_Mai_Night_Safari_Rhinoceros_Cropped.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1313,11 +1287,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？占地广阔的皇家植物园，宏伟的兰纳式皇阁掩映在各国主题花园之中。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Bhutan_Garden%40Royal_Park_Rajapruek_%28I%29.jpg/960px-Bhutan_Garden%40Royal_Park_Rajapruek_%28I%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Royal_Park_Rajapruek%2C_Chiang_Mai_%281%29_%2812301286033%29.jpg/960px-Royal_Park_Rajapruek%2C_Chiang_Mai_%281%29_%2812301286033%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Royal_Park_Rajapruek%2C_Chiang_Mai_%286%29_%2812301785496%29.jpg/960px-Royal_Park_Rajapruek%2C_Chiang_Mai_%286%29_%2812301785496%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Royal_Park_Rajapruek%2C_Chiang_Mai_%289%29_%2812301409953%29.jpg/960px-Royal_Park_Rajapruek%2C_Chiang_Mai_%289%29_%2812301409953%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Royal_Park_Rajapruek%2C_Chiang_Mai_%2816%29_%2812301521773%29.jpg/960px-Royal_Park_Rajapruek%2C_Chiang_Mai_%2816%29_%2812301521773%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1341,11 +1315,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？拥有1300多年历史的古刹，以灵验的顺心佛和俯瞰清迈南部的观景台闻名。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Red_Car_Chiang_Mai_at_Wat_Phra_That_Doi_Kham.jpg/960px-Red_Car_Chiang_Mai_at_Wat_Phra_That_Doi_Kham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Sudeva_Statue.jpg/960px-Sudeva_Statue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/17-meter-tall_seated_Buddha_image%2C_Wat_Phra_That_Doi_Kham.jpg/960px-17-meter-tall_seated_Buddha_image%2C_Wat_Phra_That_Doi_Kham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Wat_Phra_That_Doi_Kham.jpg/960px-Wat_Phra_That_Doi_Kham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1369,11 +1342,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？红土峡谷悬崖环绕翡翠湖水，是热门户外水上乐园与皮划艇胜地。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ban_Pong%2C_Hang_Dong_District%2C_Chiang_Mai%2C_Thailand_-_panoramio.jpg/960px-Ban_Pong%2C_Hang_Dong_District%2C_Chiang_Mai%2C_Thailand_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Ban_Pong%2C_Hang_Dong_District%2C_Chiang_Mai%2C_Thailand_-_panoramio_%281%29.jpg/960px-Ban_Pong%2C_Hang_Dong_District%2C_Chiang_Mai%2C_Thailand_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Ban_Pong%2C_Hang_Dong_District%2C_Chiang_Mai%2C_Thailand_-_panoramio_%283%29.jpg/960px-Ban_Pong%2C_Hang_Dong_District%2C_Chiang_Mai%2C_Thailand_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Ban_Pong%2C_Hang_Dong_District%2C_Chiang_Mai%2C_Thailand_-_panoramio_%285%29.jpg/960px-Ban_Pong%2C_Hang_Dong_District%2C_Chiang_Mai%2C_Thailand_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1397,11 +1369,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？泰北最大的传统木雕与兰纳家居手工艺村落。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Baan_Tawai.jpg/960px-Baan_Tawai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Handicrafts_in_Chiang_Mai.JPG/960px-Handicrafts_in_Chiang_Mai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/DGJ_4019_-_Wood_Carving_%283723724335%29.jpg/960px-DGJ_4019_-_Wood_Carving_%283723724335%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Thai_-_woodcraft_01.jpg/960px-Thai_-_woodcraft_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1425,11 +1396,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？距离市区仅30分钟的峡谷秘境，清澈河水穿行于陡峭岩壁之间。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Ob_Khan_National_Park.jpg/960px-Ob_Khan_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Ob_Khan_National_Park_2.jpg/960px-Ob_Khan_National_Park_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Aobkan_National_Park_Chiangmai_Thailand_2_%28121416115%29.jpeg/960px-Aobkan_National_Park_Chiangmai_Thailand_2_%28121416115%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Aobkan_National_Park_Chiangmai_Thailand_%28121370643%29.jpeg/960px-Aobkan_National_Park_Chiangmai_Thailand_%28121370643%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Aobkan_National_Park_Chiangmai_Thailand_3_%28121416877%29.jpeg/960px-Aobkan_National_Park_Chiangmai_Thailand_3_%28121416877%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1453,11 +1424,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？融合兰纳砖砌美学的潮流街区，汇集精品咖啡馆、设计师店与米其林推荐美食。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Lantaarnpaal_op_nieuwe_gedeelte_Nimmanhaemin_Road_20230102_112027.jpg/960px-Lantaarnpaal_op_nieuwe_gedeelte_Nimmanhaemin_Road_20230102_112027.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Lantaarnpaal_op_nieuwe_gedeelte_Nimmanhaemin_Road_20230102_112018.jpg/960px-Lantaarnpaal_op_nieuwe_gedeelte_Nimmanhaemin_Road_20230102_112018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A1%E0%B8%A1%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AB%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B9%8C_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_%282%29.jpg/960px-%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A1%E0%B8%A1%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AB%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B9%8C_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A1%E0%B8%A1%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AB%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B9%8C_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_%283%29.jpg/960px-%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A1%E0%B8%A1%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AB%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B9%8C_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A1%E0%B8%A1%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AB%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B9%8C_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_%281%29.jpg/960px-%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A1%E0%B8%A1%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AB%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B9%8C_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1481,11 +1452,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？绿树成荫的文艺周末集市，汇集手工棉麻服饰、有机农产品与现场民谣音乐。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Chiang_mai_sunday_evening_market_01.jpg/960px-Chiang_mai_sunday_evening_market_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Chiang_Mai_sunday_evening_walking_street.jpg/960px-Chiang_Mai_sunday_evening_walking_street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://upload.wikimedia.org/wikipedia/commons/b/b4/Sunday_night_market_in_Chiang_Mai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Chiang_Mai_Sunday_Night_Market_2.jpg/960px-Chiang_Mai_Sunday_Night_Market_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Chiang_Mai_Sunday_Night_Market_3.jpg/960px-Chiang_Mai_Sunday_Night_Market_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1509,11 +1480,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？清迈历史最悠久的百年市集，泰北香肠、果干与河畔鲜花街极具烟火气。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Kapi_chiang_mai_warorot_market_01.jpg/960px-Kapi_chiang_mai_warorot_market_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Avocados_Warorot_Chiang_Mai.jpg/960px-Avocados_Warorot_Chiang_Mai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Talat_Warorot%2C_Chiang_Mai%2C_Thailand_%284245889349%29.jpg/960px-Talat_Warorot%2C_Chiang_Mai%2C_Thailand_%284245889349%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Warorot_Market_01.jpg/960px-Warorot_Market_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Warorot_Market_03.jpg/960px-Warorot_Market_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1537,11 +1508,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？13世纪清迈古城东门地标，也是周日夜市步行街的起点。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Eastern_Gate_of_Chiang_Mai.jpg/960px-Eastern_Gate_of_Chiang_Mai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/20171105_Tha_Phae_Gate_Chiang_Mai_9784_DxO.jpg/960px-20171105_Tha_Phae_Gate_Chiang_Mai_9784_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Butea_monosperma_bij_Tha_Phae_Gate%2C_Chiang_Mai_P1040493a.jpg/960px-Butea_monosperma_bij_Tha_Phae_Gate%2C_Chiang_Mai_P1040493a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Tha_Phae_Gate_1.jpg/960px-Tha_Phae_Gate_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Tha_Phae_Gate_2.jpg/960px-Tha_Phae_Gate_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1565,11 +1536,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？焕然一新的历史古运河，傍晚灯笼亮起宛如日本小樽河畔步行街。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Khlong_Mae_Kha_bridge_2_IMG_20230225_171541.jpg/960px-Khlong_Mae_Kha_bridge_2_IMG_20230225_171541.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Khlong_Mae_Kha_bridge_Ragang_Rd_IMG_20230225_172728.jpg/960px-Khlong_Mae_Kha_bridge_Ragang_Rd_IMG_20230225_172728.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Khlong_Mae_Kha_bridge_1_IMG_20230225_172228.jpg/960px-Khlong_Mae_Kha_bridge_1_IMG_20230225_172228.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Khlong_Mae_Kha_bloemen_langs_het_water_IMG_20230225_170730a.jpg/960px-Khlong_Mae_Kha_bloemen_langs_het_water_IMG_20230225_170730a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Khlong_Mae_Kha_bloemen_langs_het_water_IMG_20230225_172105a.jpg/960px-Khlong_Mae_Kha_bloemen_langs_het_water_IMG_20230225_172105a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1593,11 +1564,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？由泰国国宝级艺术家设计的白庙镶嵌着数万片镜面玻璃，阳光下璀璨夺目。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Wat_Rong_Khun-001.jpg/960px-Wat_Rong_Khun-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Wat_Rong_Khun1.jpg/960px-Wat_Rong_Khun1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Wat_Rong_Khun_view.jpg/960px-Wat_Rong_Khun_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Wat_Rong_Khun_01.jpg/960px-Wat_Rong_Khun_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Wat_Rong_Khun_02.jpg/960px-Wat_Rong_Khun_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1621,11 +1592,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？由白庙艺术家弟子打造的宝石蓝金殿，内供奉温润如玉的白色大佛。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Wat_Rong_Suea_Ten_%28Blue_Temple%2C_Chiang_Rai%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_%28October_2021%29_-_img_01.jpg/960px-Wat_Rong_Suea_Ten_%28Blue_Temple%2C_Chiang_Rai%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_%28October_2021%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Wat_Rong_Suea_Ten_%28Blue_Temple%2C_Chiang_Rai%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_%28October_2021%29_-_img_06.jpg/960px-Wat_Rong_Suea_Ten_%28Blue_Temple%2C_Chiang_Rai%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_%28October_2021%29_-_img_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Wat_Rong_Suea_Ten_%28Blue_Temple%2C_Chiang_Rai%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_%28October_2021%29_-_img_08.jpg/960px-Wat_Rong_Suea_Ten_%28Blue_Temple%2C_Chiang_Rai%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_%28October_2021%29_-_img_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Wat_Rong_Suea_Ten_%28Blue_Temple%2C_Chiang_Rai%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_%28October_2021%29_-_img_09.jpg/960px-Wat_Rong_Suea_Ten_%28Blue_Temple%2C_Chiang_Rai%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_%28October_2021%29_-_img_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Wat_Rong_Suea_Ten_%28Blue_Temple%2C_Chiang_Rai%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_%28October_2021%29_-_img_10.jpg/960px-Wat_Rong_Suea_Ten_%28Blue_Temple%2C_Chiang_Rai%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99_%28October_2021%29_-_img_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1649,11 +1620,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？由国宝级艺术家打造的40余座黑色兰纳木屋建筑群，充满震撼力与神秘艺术气息。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Baan_Dum_%28Black_House%29_-_By_Thawan_Duchanee_-_Chiang_Rai_-_Thailand_-_05_%2835262882356%29.jpg/960px-Baan_Dum_%28Black_House%29_-_By_Thawan_Duchanee_-_Chiang_Rai_-_Thailand_-_05_%2835262882356%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Baan_Dum_%28Black_House%29_-_By_Thawan_Duchanee_-_Chiang_Rai_-_Thailand_-_13_%2834459503044%29.jpg/960px-Baan_Dum_%28Black_House%29_-_By_Thawan_Duchanee_-_Chiang_Rai_-_Thailand_-_13_%2834459503044%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Baan_Dum_%28Black_House%29_-_By_Thawan_Duchanee_-_Chiang_Rai_-_Thailand_-_09_%2835262879896%29.jpg/960px-Baan_Dum_%28Black_House%29_-_By_Thawan_Duchanee_-_Chiang_Rai_-_Thailand_-_09_%2835262879896%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1677,11 +1646,11 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？清迈前往清莱途中的天然温泉驿站，可泡脚解乏并体验温泉煮蛋。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1598935898639-81586f7d2129?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Vendedoras_ambulantes_en_Mae_Khachan_Hot_Spring%2C_Chiang_Rai%2C_Tailandia_%2837692100425%29.jpg/960px-Vendedoras_ambulantes_en_Mae_Khachan_Hot_Spring%2C_Chiang_Rai%2C_Tailandia_%2837692100425%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Hot_Sping_Chiangrai_By_HS3CMI_-_panoramio.jpg/960px-%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Hot_Sping_Chiangrai_By_HS3CMI_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Hot_Sping_Chiangrai_By_HS3CMI_-_panoramio_-_CHAMRAT_CHAROENKHET.jpg/960px-%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Hot_Sping_Chiangrai_By_HS3CMI_-_panoramio_-_CHAMRAT_CHAROENKHET.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Hot_Sping_Chiangrai_By_HS3CMI_-_panoramio_-_CHAMRAT_CHAROENKHET_%281%29.jpg/960px-Hot_Sping_Chiangrai_By_HS3CMI_-_panoramio_-_CHAMRAT_CHAROENKHET_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Hot_Sping_Chiangrai_By_HS3CMI_-_panoramio_-_CHAMRAT_CHAROENKHET_%2825%29.jpg/960px-Hot_Sping_Chiangrai_By_HS3CMI_-_panoramio_-_CHAMRAT_CHAROENKHET_%2825%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     },
     {
@@ -1705,11 +1674,10 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "你知道吗？清莱大型生态观光农场，拥有翠绿乌龙茶园、波斯菊花海与金色狮子地标。"
       },
       "photos": [
-        "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Singha_Park_Chiang_Rai.jpg/960px-Singha_Park_Chiang_Rai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Singha_Park_International_Balloon_Fiesta_%28179502839%29.jpeg/960px-Singha_Park_International_Balloon_Fiesta_%28179502839%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/2014_0601_Mae_Salong_tea_plantations.jpg/960px-2014_0601_Mae_Salong_tea_plantations.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Choui_Fong_tea_plantation.jpg/960px-Choui_Fong_tea_plantation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
       ]
     }
   ],
