@@ -387,6 +387,7 @@
           <td>WA: ${esc(d.whatsapp)}<br>LINE: ${esc(d.lineId || '-')}<br>WC: ${esc(d.wechat || '-')}</td>
           <td>
             <button class="btn" style="padding:4px 9px; font-size:0.76rem;" onclick="copyDriverLink('${esc(d.id)}')">📋 ลิงก์</button>
+            <a class="btn" style="padding:4px 9px; font-size:0.76rem; background:#0EA5E9; text-decoration:none; display:inline-block;" href="qr-poster.html?d=${encodeURIComponent(d.id)}" target="_blank">🖼️ ป้าย QR</a>
             <button class="btn" style="padding:4px 9px; font-size:0.76rem; background:${d.active ? '#16A34A' : '#DC2626'};" onclick="toggleDriver('${esc(d.id)}')">${d.active ? 'ใช้งานอยู่' : 'ระงับ'}</button>
           </td>
         </tr>

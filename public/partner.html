@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookWithBook.com — สมัครพันธมิตรคนขับ (0% ค่าคอมฯ)</title>
+  <meta name="description" content="เว็บจองทริปส่วนตัวสำหรับพี่ๆ คนขับเชียงใหม่ ลูกค้าจัดทริปเอง 3 ภาษา จองตรงเข้า LINE/WhatsApp พี่ ไม่หักหัวคิว 0% เพียง ฿1,000/เดือน" />
+  <meta property="og:title" content="BookWithBook.com — เครื่องมือปิดงานเหมาสำหรับคนขับ (0% ค่าคอมฯ)" />
+  <meta property="og:description" content="ส่งลิงก์ส่วนตัวให้ลูกค้าจัดทริปเอง 3 ภาษา (ไทย/EN/中文) รับงานตรงเข้าแชทพี่ ไม่หักหัวคิว ทดลองฟรี 14 วัน" />
+  <script src="cms-config.js?v=62"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-dark: #063A2C;
+      --emerald: #065F46;
+      --emerald-soft: #E6F4EF;
+      --amber: #D97706;
+      --amber-light: #FBBF24;
+      --cream: #F6F4EF;
+      --ink: #1C2522;
+      --muted: #57605C;
+      --border: #E2DFD7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 92px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 14px; display: grid; gap: 16px; }
+
+    /* Hero Card */
+    .slide-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 6px 20px rgba(6, 58, 44, 0.05);
+    }
+    .slide-card.dark {
+      background: linear-gradient(140deg, #04291F 0%, #063A2C 60%, #0A523F 100%);
+      color: #FFFFFF;
+      border-color: #0A4D3B;
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+    .tag-gold { background: var(--amber-light); color: var(--emerald-dark); }
+    .tag-green { background: var(--emerald-soft); color: var(--emerald-dark); }
+    .tag-dark { background: rgba(255,255,255,0.14); color: #FDE68A; }
+
+    h1 { font-size: 1.72rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    h2 { font-size: 1.32rem; font-weight: 800; line-height: 1.3; color: var(--emerald-dark); margin-bottom: 6px; }
+    .slide-card.dark h2 { color: #FFFFFF; }
+    .sub { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .slide-card.dark .sub { color: #D1FAE5; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .kpi-box {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .kpi-num { font-size: 1.35rem; font-weight: 800; color: var(--amber-light); line-height: 1.15; }
+    .kpi-lbl { font-size: 0.72rem; color: #ECFDF5; margin-top: 3px; }
+
+    .list-cards { display: grid; gap: 10px; }
+    .mini-card {
+      background: #FAF9F6;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .mini-card.green { background: var(--emerald-soft); border-color: #A7F3D0; }
+    .mini-card.amber { background: #FFFBEB; border-color: #FDE68A; }
+    .mini-title { font-size: 0.95rem; font-weight: 800; color: var(--emerald-dark); margin-bottom: 3px; }
+    .mini-desc { font-size: 0.84rem; color: #374151; }
+
+    .mock-driver {
+      background: var(--emerald-dark);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+    }
+    .mock-badge {
+      display: inline-block; background: #10B981; color: #063A2C;
+      padding: 2px 8px; border-radius: 6px; font-weight: 800; font-size: 0.72rem; margin-bottom: 6px;
+    }
+
+    /* Interactive Savings Calculator */
+    .calc-box {
+      background: #ECFDF5;
+      border: 2px solid var(--emerald);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+    .calc-slider { width: 100%; margin: 10px 0; accent-color: var(--emerald); }
+    .calc-result {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+    }
+    .calc-cell {
+      background: #fff; border-radius: 12px; padding: 10px; border: 1px solid #A7F3D0; text-align: center;
+    }
+    .calc-cell .val { font-size: 1.15rem; font-weight: 800; }
+    .calc-cell.bad .val { color: #DC2626; }
+    .calc-cell.good .val { color: #059669; }
+
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+    table.cmp th, table.cmp td { padding: 9px 8px; border-bottom: 1px solid #E5E7EB; text-align: left; }
+    table.cmp th { background: var(--emerald-dark); color: #fff; }
+    table.cmp td.good { background: #ECFDF5; color: #065F46; font-weight: 700; }
+    table.cmp td.bad { color: #991B1B; }
+
+    .step-row { display: flex; gap: 12px; align-items: flex-start; }
+    .step-num {
+      min-width: 34px; height: 34px; border-radius: 50%;
+      background: var(--emerald-dark); color: var(--amber-light);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem;
+    }
+
+    .btn {
+      border: none; border-radius: 12px; padding: 11px 14px;
+      font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+    }
+    .btn-line { background: #06C755; color: #fff; }
+    .btn-wa { background: #22C55E; color: #fff; }
+    .btn-gold { background: var(--amber-light); color: var(--emerald-dark); }
+    .btn-outline { background: #fff; color: var(--emerald-dark); border: 1.5px solid var(--emerald); }
+
+    /* Sticky Bottom Bar for Mobile LINE */
+    .sticky-cta {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(255,255,255,0.96); border-top: 1.5px solid var(--border);
+      padding: 10px 12px; backdrop-filter: blur(8px);
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+    }
+    .sticky-inner {
+      max-width: 760px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 8px;
+    }
+    @media (max-width: 440px) {
+      .sticky-inner { grid-template-columns: 1fr 1fr; }
+      .btn-copy-hide { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 1. HERO -->
+    <section class="slide-card dark">
+      <span class="tag tag-gold">🧩 BOOKWITHBOOK.COM • สำหรับพี่ๆ คนขับเชียงใหม่</span>
+      <h1>มีเว็บจองทริปส่วนตัว<br/><span style="color:#FBBF24;">รับงานตรง 100% ไม่หักหัวคิว</span></h1>
+      <p class="sub">
+        ส่งแค่ลิงก์หรือ QR Code ให้ลูกค้าต่างชาติและคนไทย กดจัดทริปเองได้ 3 ภาษา (ไทย / EN / 中文)
+        คำนวณเวลา-ค่ารถ-ค่าข้ามโซนให้เสร็จ แล้วเด้งเข้าแชทพี่โดยตรง
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-num">0%</div><div class="kpi-lbl">ไม่หักหัวคิวต่อเที่ยว</div></div>
+        <div class="kpi-box"><div class="kpi-num">3 ภาษา</div><div class="kpi-lbl">ไทย • EN • 中文</div></div>
+        <div class="kpi-box"><div class="kpi-num">฿33/วัน</div><div class="kpi-lbl">เหมาจ่าย ฿1,000/เดือน</div></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+        <a href="/?d=somchai" class="btn btn-gold" style="flex:1;">👀 ดูตัวอย่างลิงก์คนขับ</a>
+        <a href="/qr-poster.html?d=somchai" class="btn" style="background:rgba(255,255,255,0.16); color:#fff; flex:1;">🖼️ ดูตัวอย่างป้าย QR ติดเบาะรถ</a>
+      </div>
+    </section>
+
+    <!-- 2. PAIN POINTS -->
+    <section class="slide-card">
+      <span class="tag tag-green">01 • ปัญหาที่เจอประจำ</span>
+      <h2>ขับรถดี บริการดี แต่ทำไมยังเหนื่อยตอนปิดงาน?</h2>
+      <div class="list-cards" style="margin-top:10px;">
+        <div class="mini-card">
+          <div class="mini-title">1. คุยกับลูกค้าต่างชาตินาน กว่าจะตกลงแผนได้</div>
+          <div class="mini-desc">ต้องแปลภาษา ส่งรูป ตอบคำถามซ้ำๆ ว่าที่ไหนใกล้กัน ไปกี่ชั่วโมง เสียเวลาทั้งวัน</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">2. โดนแอป / เอเยนต์หักค่าคอมฯ 20%–35%</div>
+          <div class="mini-desc">งานเหมา ฿3,000 โดนหักไป ฿600–฿1,000 ทุกเที่ยว ทั้งที่พี่เป็นคนขับและจ่ายค่าน้ำมันเอง</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">3. ลูกค้าข้ามโซน-เกินเวลา แล้วคิดว่าโก่งราคา</div>
+          <div class="mini-desc">เลือกม่อนแจ่มเช้า แม่กำปองบ่าย พอขอคิดค่ารถเพิ่มหรือค่า OT ลูกค้ากลับไม่เข้าใจ</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">4. ไม่มีระบบมัดจำ โดนจองปากเปล่าแล้วเทคิว</div>
+          <div class="mini-desc">ล็อกวันให้แล้วลูกค้าหาย เสียโอกาสรับงานอื่นในช่วงไฮซีซัน</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PERSONAL LINK -->
+    <section class="slide-card">
+      <span class="tag tag-green">02 • ทางออกในมือถือเครื่องเดียว</span>
+      <h2>ลิงก์ส่วนตัวของพี่คนเดียว: <code>bookwithbook.com/?d=ชื่อพี่</code></h2>
+      <p class="sub">เว็บจะกลายเป็นผู้ช่วยปิดการขาย 24 ชม. ในชื่อและเบอร์ของพี่เอง</p>
+      <div class="mock-driver">
+        <span class="mock-badge">✅ VERIFIED DRIVER</span><br/>
+        <strong>พี่สมชาย (Somchai) • ไทย / English</strong><br/>
+        🚘 Toyota Fortuner (SUV) • ทะเบียน ขก 8899 เชียงใหม่
+      </div>
+      <div class="list-cards" style="margin-top:12px;">
+        <div class="mini-card green">
+          <div class="mini-title">✅ ลูกค้าทักตรงเข้า WhatsApp / LINE / WeChat ของพี่</div>
+          <div class="mini-desc">ไม่มีแอดมินคั่นกลาง ไม่หักส่วนแบ่ง ลูกค้าได้ใบสรุปทริปภาษาไทย+อังกฤษอ่านง่าย</div>
+        </div>
+        <div class="mini-card green">
+          <div class="mini-title">✅ แปะป้าย QR หลังพนักพิงเบาะหน้า</div>
+          <div class="mini-desc">ระหว่างนั่งรถ ลูกค้าสแกนดูสถานที่จริงแล้วจองวันพรุ่งนี้ต่อกับพี่ได้ทันที!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURES -->
+    <section class="slide-card">
+      <span class="tag tag-green">03 • ฟีเจอร์ช่วยปิดงาน &amp; ปกป้องรายได้</span>
+      <h2>ครบทั้ง <span id="spotCountSpan">57</span> สถานที่จริง 3 ภาษา + กติกามาตรฐาน</h2>
+      <div class="list-cards" style="margin-top:10px;">
+        <div class="mini-card">
+          <div class="mini-title">🌍 สลับภาษา ไทย / English / 中文 ทันที</div>
+          <div class="mini-desc">ปิดงานนักท่องเที่ยวจีนและฝรั่งได้สบาย มีรูปสถานที่จริง + เวลาขับบนดอยจริง</div>
+        </div>
+        <div class="mini-card amber">
+          <div class="mini-title">🚗 คิดค่าข้ามโซน (+฿800 / +฿1,000) &amp; ค่า OT (+฿350/ชม.) ให้เลย</div>
+          <div class="mini-desc">ระบบช่วยแจ้งราคาตามมาตรฐานอย่างโปร่งใส พี่ไม่ต้องอึดอัดเวลาแจ้งลูกค้า</div>
+        </div>
+        <div class="mini-card amber">
+          <div class="mini-title">🎟️ แยกค่ารถกับค่าตั๋วหน้างานชัดเจน</div>
+          <div class="mini-desc">เขียนกำกับชัดเจนว่า “ค่าตั๋วเข้าชมลูกค้าจ่ายเองหน้างาน ไม่รวมในค่ารถ” ลดปัญหาเข้าใจผิด</div>
+        </div>
+        <div class="mini-card green">
+          <div class="mini-title">💙 รองรับมัดจำล็อกคิว 30% (คิดเฉพาะค่ารถ)</div>
+          <div class="mini-desc">คัดกรองลูกค้าจริง กันโดนเทคิว ส่วนที่เหลือ 70% รับวันเดินทาง</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SAVINGS CALCULATOR -->
+    <section class="slide-card">
+      <span class="tag tag-green">04 • ลองคำนวณความคุ้มค่าดูครับ</span>
+      <h2>เทียบจ่ายค่าคอมฯ 25% vs ค่าเครื่องมือ ฿1,000/เดือน</h2>
+      <div class="calc-box">
+        <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:700;">
+          <span>สมมติพี่วิ่งงานเหมา (เฉลี่ยงานละ ฿3,000):</span>
+          <span id="tripCountLbl" style="color:var(--emerald-dark);">10 งาน / เดือน</span>
+        </div>
+        <input type="range" id="tripSlider" class="calc-slider" min="2" max="25" value="10" oninput="updateSavings()" />
+        <div class="calc-result">
+          <div class="calc-cell bad">
+            <div style="font-size:0.74rem; color:#6B7280;">ถ้าโดนหักค่าคอมฯ 25%</div>
+            <div class="val" id="commLossVal">-฿7,500</div>
+            <div style="font-size:0.7rem; color:#991B1B;">เสียให้คนกลางฟรีๆ</div>
+          </div>
+          <div class="calc-cell good">
+            <div style="font-size:0.74rem; color:#6B7280;">ใช้ BookWithBook (฿1,000/ด.)</div>
+            <div class="val" id="netSaveVal">+฿6,500</div>
+            <div style="font-size:0.7rem; color:#065F46;">เงินเหลือเข้ากระเป๋าพี่เพิ่ม!</div>
+          </div>
+        </div>
+      </div>
+      <table class="cmp">
+        <thead>
+          <tr><th>เปรียบเทียบ</th><th>แอป/เอเยนต์</th><th>BookWithBook</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>หักหัวคิวต่อเที่ยว</td><td class="bad">20%–35%</td><td class="good">0% (ไม่หัก)</td></tr>
+          <tr><td>ฐานลูกค้า</td><td class="bad">ติดอยู่กับแอป</td><td class="good">เข้าแชทพี่โดยตรง</td></tr>
+          <tr><td>ลิงก์ &amp; QR ส่วนตัว</td><td class="bad">ไม่มี</td><td class="good">มีพร้อมป้ายติดรถ</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. HOW TO START + OFFER -->
+    <section class="slide-card dark">
+      <span class="tag tag-gold">05 • ข้อเสนอพิเศษรอบนำร่อง</span>
+      <h2>ทดลองเปิดลิงก์ส่วนตัว <span style="color:#FBBF24;">ฟรี 14 วันแรก!</span></h2>
+      <p class="sub">ไม่มีสัญญาผูกมัด ถ้าลองใช้แล้วชอบค่อยต่อเดือนละ ฿1,000 (วันละ 33 บาท)</p>
+      <div class="list-cards">
+        <div class="mini-card" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:#fff;">
+          <div class="step-row">
+            <div class="step-num">1</div>
+            <div><strong style="color:#FDE68A;">ส่งข้อมูลรถ &amp; แชท</strong><br/><span style="font-size:0.82rem; color:#D1FAE5;">ชื่อเล่น, รุ่นรถ, ทะเบียน, WhatsApp / LINE / WeChat</span></div>
+          </div>
+        </div>
+        <div class="mini-card" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:#fff;">
+          <div class="step-row">
+            <div class="step-num">2</div>
+            <div><strong style="color:#FDE68A;">รับลิงก์ส่วนตัว + ป้าย QR ติดเบาะรถ</strong><br/><span style="font-size:0.82rem; color:#D1FAE5;">นำไปแปะ TikTok / FB / Google Maps และหลังพนักพิงรถ</span></div>
+          </div>
+        </div>
+        <div class="mini-card" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:#fff;">
+          <div class="step-row">
+            <div class="step-num">3</div>
+            <div><strong style="color:#FDE68A;">เริ่มรับใบจองเข้าแชทพี่โดยตรง</strong><br/><span style="font-size:0.82rem; color:#D1FAE5;">รับเงินค่ารถเต็ม 100% ไม่หักหัวคิว</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Sticky Mobile Bottom Bar -->
+  <div class="sticky-cta">
+    <div class="sticky-inner">
+      <a id="ctaLine" href="https://line.me/R/ti/p/@007ehjdu" target="_blank" class="btn btn-line">💚 ทัก LINE สมัครฟรี 14 วัน</a>
+      <a id="ctaWa" href="https://wa.me/66974452966" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+      <button type="button" onclick="copyShareLink()" class="btn btn-outline btn-copy-hide">📋 คัดลอกลิงก์</button>
+    </div>
+  </div>
+
+  <script>
+    function updateSavings() {
+      var trips = Number(document.getElementById('tripSlider').value) || 10;
+      document.getElementById('tripCountLbl').textContent = trips + ' งาน / เดือน';
+      var commLoss = trips * 3000 * 0.25;
+      var netSave = Math.max(0, commLoss - 1000);
+      document.getElementById('commLossVal').textContent = '-฿' + commLoss.toLocaleString();
+      document.getElementById('netSaveVal').textContent = '+฿' + netSave.toLocaleString();
+    }
+
+    function copyShareLink() {
+      var url = window.location.origin + '/partner.html';
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+      alert('คัดลอกลิงก์แล้ว: ' + url + '\nนำไปวางส่งให้พี่ๆ คนขับใน LINE ได้เลยครับ!');
+    }
+
+    fetch('/api/bootstrap')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        if (Array.isArray(d.attractions)) {
+          document.getElementById('spotCountSpan').textContent = d.attractions.length;
+        }
+        if (d.brand) {
+          if (d.brand.lineUrl) document.getElementById('ctaLine').href = d.brand.lineUrl;
+          if (d.brand.whatsapp) document.getElementById('ctaWa').href = 'https://wa.me/' + d.brand.whatsapp;
+        }
+      })
+      .catch(function () {});
+
+    updateSavings();
+  </script>
+</body>
+</html>
