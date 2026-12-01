@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BookWithBook.com — สมัครพันธมิตรคนขับ (0% ค่าคอมฯ)</title>
-  <meta name="description" content="เว็บจองทริปส่วนตัวสำหรับพี่ๆ คนขับเชียงใหม่ ลูกค้าจัดทริปเอง 3 ภาษา จองตรงเข้า LINE/WhatsApp พี่ ไม่หักหัวคิว 0% เพียง ฿1,000/เดือน" />
+  <meta name="description" content="เว็บจองทริปส่วนตัวสำหรับพี่ๆ คนขับเชียงใหม่ ลูกค้าจัดทริปเอง 3 ภาษา จองตรงเข้า LINE/WhatsApp พี่ ไม่หักหัวคิว 0% โปร 3 เดือนแรก ฿700/เดือน" />
   <meta property="og:title" content="BookWithBook.com — เครื่องมือปิดงานเหมาสำหรับคนขับ (0% ค่าคอมฯ)" />
-  <meta property="og:description" content="ส่งลิงก์ส่วนตัวให้ลูกค้าจัดทริปเอง 3 ภาษา (ไทย/EN/中文) รับงานตรงเข้าแชทพี่ ไม่หักหัวคิว ทดลองฟรี 14 วัน" />
+  <meta property="og:description" content="ติดป้าย QR ในรถให้ลูกค้าสแกนจัดทริปเอง 3 ภาษา รับงานตรงเข้าแชทพี่ ไม่หักหัวคิว โปร 3 เดือนแรก ฿700/เดือน" />
   <script src="cms-config.js?v=62"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -31,7 +31,7 @@
     }
     .wrap { max-width: 760px; margin: 0 auto; padding: 14px; display: grid; gap: 16px; }
 
-    /* Hero Card */
+    /* Cards */
     .slide-card {
       background: #FFFFFF;
       border: 1.5px solid var(--border);
@@ -52,7 +52,7 @@
     }
     .tag-gold { background: var(--amber-light); color: var(--emerald-dark); }
     .tag-green { background: var(--emerald-soft); color: var(--emerald-dark); }
-    .tag-dark { background: rgba(255,255,255,0.14); color: #FDE68A; }
+    .tag-red { background: #FEE2E2; color: #991B1B; }
 
     h1 { font-size: 1.72rem; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
     h2 { font-size: 1.32rem; font-weight: 800; line-height: 1.3; color: var(--emerald-dark); margin-bottom: 6px; }
@@ -68,7 +68,7 @@
       padding: 12px 8px;
       text-align: center;
     }
-    .kpi-num { font-size: 1.35rem; font-weight: 800; color: var(--amber-light); line-height: 1.15; }
+    .kpi-num { font-size: 1.3rem; font-weight: 800; color: var(--amber-light); line-height: 1.15; }
     .kpi-lbl { font-size: 0.72rem; color: #ECFDF5; margin-top: 3px; }
 
     .list-cards { display: grid; gap: 10px; }
@@ -80,7 +80,9 @@
     }
     .mini-card.green { background: var(--emerald-soft); border-color: #A7F3D0; }
     .mini-card.amber { background: #FFFBEB; border-color: #FDE68A; }
+    .mini-card.warn { background: #FEF2F2; border-color: #FECACA; }
     .mini-title { font-size: 0.95rem; font-weight: 800; color: var(--emerald-dark); margin-bottom: 3px; }
+    .mini-card.warn .mini-title { color: #991B1B; }
     .mini-desc { font-size: 0.84rem; color: #374151; }
 
     .mock-driver {
@@ -128,6 +130,19 @@
       display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem;
     }
 
+    .rule-item {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 11px 12px; border-radius: 12px; background: #FAF9F6; border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .rule-item.strict { background: #FEF2F2; border-color: #FECACA; }
+    .rule-num {
+      min-width: 24px; height: 24px; border-radius: 7px;
+      background: var(--emerald-dark); color: #FBBF24;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.76rem;
+    }
+    .rule-item.strict .rule-num { background: #991B1B; color: #fff; }
+
     .btn {
       border: none; border-radius: 12px; padding: 11px 14px;
       font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
@@ -147,7 +162,7 @@
     }
     .sticky-inner {
       max-width: 760px; margin: 0 auto;
-      display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 8px;
+      display: grid; grid-template-columns: 1.25fr 1fr auto; gap: 8px;
     }
     @media (max-width: 440px) {
       .sticky-inner { grid-template-columns: 1fr 1fr; }
@@ -162,13 +177,13 @@
       <span class="tag tag-gold">🧩 BOOKWITHBOOK.COM • สำหรับพี่ๆ คนขับเชียงใหม่</span>
       <h1>มีเว็บจองทริปส่วนตัว<br/><span style="color:#FBBF24;">รับงานตรง 100% ไม่หักหัวคิว</span></h1>
       <p class="sub">
-        ส่งแค่ลิงก์หรือ QR Code ให้ลูกค้าต่างชาติและคนไทย กดจัดทริปเองได้ 3 ภาษา (ไทย / EN / 中文)
+        ติดป้าย QR ในรถหรือส่งลิงก์คุยส่วนตัวให้ลูกค้าต่างชาติและคนไทย กดจัดทริปเองได้ 3 ภาษา (ไทย / EN / 中文)
         คำนวณเวลา-ค่ารถ-ค่าข้ามโซนให้เสร็จ แล้วเด้งเข้าแชทพี่โดยตรง
       </p>
       <div class="kpi-grid">
         <div class="kpi-box"><div class="kpi-num">0%</div><div class="kpi-lbl">ไม่หักหัวคิวต่อเที่ยว</div></div>
         <div class="kpi-box"><div class="kpi-num">3 ภาษา</div><div class="kpi-lbl">ไทย • EN • 中文</div></div>
-        <div class="kpi-box"><div class="kpi-num">฿33/วัน</div><div class="kpi-lbl">เหมาจ่าย ฿1,000/เดือน</div></div>
+        <div class="kpi-box"><div class="kpi-num">฿700/ด.</div><div class="kpi-lbl">3 เดือนแรก (ปกติ ฿1,000)</div></div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
         <a href="/?d=somchai" class="btn btn-gold" style="flex:1;">👀 ดูตัวอย่างลิงก์คนขับ</a>
@@ -194,17 +209,17 @@
           <div class="mini-desc">เลือกม่อนแจ่มเช้า แม่กำปองบ่าย พอขอคิดค่ารถเพิ่มหรือค่า OT ลูกค้ากลับไม่เข้าใจ</div>
         </div>
         <div class="mini-card">
-          <div class="mini-title">4. ไม่มีระบบมัดจำ โดนจองปากเปล่าแล้วเทคิว</div>
-          <div class="mini-desc">ล็อกวันให้แล้วลูกค้าหาย เสียโอกาสรับงานอื่นในช่วงไฮซีซัน</div>
+          <div class="mini-title">4. ได้งานซ้อนแล้วต้องปล่อยหลุดไป</div>
+          <div class="mini-desc">คิวเต็มหรือรับไม่ทัน ไม่มีกลุ่มเพื่อนคนขับที่ไว้ใจได้ไว้ส่งงานต่อกันเอง</div>
         </div>
       </div>
     </section>
 
     <!-- 3. PERSONAL LINK -->
     <section class="slide-card">
-      <span class="tag tag-green">02 • ทางออกในมือถือเครื่องเดียว</span>
-      <h2>ลิงก์ส่วนตัวของพี่คนเดียว: <code>bookwithbook.com/?d=ชื่อพี่</code></h2>
-      <p class="sub">เว็บจะกลายเป็นผู้ช่วยปิดการขาย 24 ชม. ในชื่อและเบอร์ของพี่เอง</p>
+      <span class="tag tag-green">02 • ทางออกในรถของพี่เอง</span>
+      <h2>ป้าย QR ติดเบาะ &amp; ลิงก์ส่วนตัว: <code>bookwithbook.com/?d=ชื่อพี่</code></h2>
+      <p class="sub">เปลี่ยนผู้โดยสารในรถและลูกค้าที่ทักคุยส่วนตัว ให้เป็นงานเหมาล่วงหน้าหลายวัน</p>
       <div class="mock-driver">
         <span class="mock-badge">✅ VERIFIED DRIVER</span><br/>
         <strong>พี่สมชาย (Somchai) • ไทย / English</strong><br/>
@@ -249,7 +264,7 @@
     <!-- 5. SAVINGS CALCULATOR -->
     <section class="slide-card">
       <span class="tag tag-green">04 • ลองคำนวณความคุ้มค่าดูครับ</span>
-      <h2>เทียบจ่ายค่าคอมฯ 25% vs ค่าเครื่องมือ ฿1,000/เดือน</h2>
+      <h2>เทียบจ่ายค่าคอมฯ 25% vs สมาชิก BookWithBook</h2>
       <div class="calc-box">
         <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:700;">
           <span>สมมติพี่วิ่งงานเหมา (เฉลี่ยงานละ ฿3,000):</span>
@@ -263,9 +278,9 @@
             <div style="font-size:0.7rem; color:#991B1B;">เสียให้คนกลางฟรีๆ</div>
           </div>
           <div class="calc-cell good">
-            <div style="font-size:0.74rem; color:#6B7280;">ใช้ BookWithBook (฿1,000/ด.)</div>
-            <div class="val" id="netSaveVal">+฿6,500</div>
-            <div style="font-size:0.7rem; color:#065F46;">เงินเหลือเข้ากระเป๋าพี่เพิ่ม!</div>
+            <div style="font-size:0.74rem; color:#6B7280;">โปร 3 เดือนแรก ฿700/ด.</div>
+            <div class="val" id="netSaveVal">+฿6,800</div>
+            <div style="font-size:0.7rem; color:#065F46;" id="afterPromoNote">(เดือนที่ 4+: +฿6,500/ด.)</div>
           </div>
         </div>
       </div>
@@ -274,29 +289,90 @@
           <tr><th>เปรียบเทียบ</th><th>แอป/เอเยนต์</th><th>BookWithBook</th></tr>
         </thead>
         <tbody>
-          <tr><td>หักหัวคิวต่อเที่ยว</td><td class="bad">20%–35%</td><td class="good">0% (ไม่หัก)</td></tr>
+          <tr><td>ค่าสมาชิก</td><td class="bad">ไม่มี แต่หัก 20–35%/เที่ยว</td><td class="good">3 เดือนแรก ฿700/ด. (ปกติ ฿1,000)</td></tr>
+          <tr><td>หักหัวคิวต่อเที่ยว</td><td class="bad">฿600–฿1,000 ทุกงาน</td><td class="good">0% (ไม่หักแม้แต่บาทเดียว)</td></tr>
           <tr><td>ฐานลูกค้า</td><td class="bad">ติดอยู่กับแอป</td><td class="good">เข้าแชทพี่โดยตรง</td></tr>
-          <tr><td>ลิงก์ &amp; QR ส่วนตัว</td><td class="bad">ไม่มี</td><td class="good">มีพร้อมป้ายติดรถ</td></tr>
         </tbody>
       </table>
     </section>
 
-    <!-- 6. HOW TO START + OFFER -->
+    <!-- 6. DRIVER COMMUNITY JOB SHARING -->
+    <section class="slide-card">
+      <span class="tag tag-green">05 • คอมมูนิตี้ส่งงานซ้อน (เฉพาะสมาชิก)</span>
+      <h2>🤝 กลุ่มคนขับ BookWithBook — งานไม่หลุด มีรายได้หมุนเวียน</h2>
+      <p class="sub">สมาชิกทุกคนจะได้เข้ากลุ่มเฉพาะคนขับในเครือข่ายเดียวกัน</p>
+      <div class="list-cards">
+        <div class="mini-card green">
+          <div class="mini-title">🔁 ได้งานซ้อน / คิวเต็ม / รถขนาดไม่ตรง ➔ ส่งให้เพื่อนในกลุ่มก่อน</div>
+          <div class="mini-desc">แทนที่จะปล่อยลูกค้าหลุดไปข้างนอก ส่งงานต่อให้เพื่อนสมาชิกในกลุ่มที่รถว่างและไว้ใจได้ ลูกค้าไม่เสียความรู้สึก</div>
+        </div>
+        <div class="mini-card amber">
+          <div class="mini-title">💬 ค่าหัวคิว / ค่าแนะนำระหว่างคนขับ — ตกลงกันเองโดยตรง</div>
+          <div class="mini-desc">แพลตฟอร์มกลางไม่หักและไม่บังคับ พี่เจ้าของงานกับเพื่อนที่รับงานสามารถตกลงค่าแนะนำกันเองตามความเหมาะสมครับ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. IMPORTANT RULES & SUSTAINABILITY TERMS -->
+    <section class="slide-card">
+      <span class="tag tag-red">06 • ข้อห้ามสำคัญ &amp; กติกาเพื่อความยั่งยืน</span>
+      <h2>📌 ข้อตกลงการใช้งานสำหรับสมาชิก</h2>
+      <p class="sub">เพื่อให้ระบบใช้งานได้ยาวนาน เป็นธรรม และไม่ตัดราคาแข่งขันกันเอง</p>
+      <div class="list-cards">
+        <div class="rule-item strict">
+          <div class="rule-num">1</div>
+          <div>
+            <strong style="color:#991B1B;">ใช้ติดภายในรถเท่านั้น — ไม่อนุญาตให้เผยแพร่ในช่องทางอื่น:</strong>
+            ป้าย QR และลิงก์ส่วนตัวอนุญาตให้ใช้ <strong>ติดภายในรถ (หลังพนักพิงศีรษะ / ในห้องโดยสารของสมาชิก)</strong> และส่งคุยส่วนตัวกับลูกค้าที่ติดต่อกันอยู่เท่านั้น <strong>ห้ามนำไปโพสต์โปรโมตสาธารณะ ยิงแอด หรือเผยแพร่ในเพจ/กลุ่มสาธารณะ</strong> เพื่อป้องกันการตัดราคากันเองและรักษาภาพลักษณ์เครือข่าย
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">2</div>
+          <div>
+            <strong>1 สิทธิ์ / 1 คัน (ห้ามแชร์หรือสวมรอย):</strong>
+            1 แพ็กเกจผูกกับชื่อคนขับและเลขทะเบียนรถ 1 คัน ห้ามนำป้ายไปติดรถคันอื่นที่ไม่ได้ลงทะเบียน หรือส่งต่อให้คนนอกใช้งาน
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">3</div>
+          <div>
+            <strong>ยึดราคามาตรฐาน &amp; แยกค่าตั๋วอย่างซื่อสัตย์:</strong>
+            ไม่บวกราคาเกินใบสรุปทริป (ยกเว้นลูกค้าขอเพิ่มจุดแวะหรือชั่วโมงหน้างานที่ตกลงกันชัดเจน) และไม่บังคับพาลูกค้าแวะร้านนอกเส้นทางโดยไม่สมัครใจ
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">4</div>
+          <div>
+            <strong>รักษามาตรฐานรถและบริการ:</strong>
+            รถสะอาด ปลอดภัย แต่งกายสุภาพ หากมีเรื่องร้องเรียนร้ายแรงซ้ำซ้อน ระบบขอสงวนสิทธิ์ระงับสมาชิกเพื่อปกป้องชื่อเสียงของพี่ๆ คนขับส่วนใหญ่
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">5</div>
+          <div>
+            <strong>การต่ออายุและขอบเขตระบบ:</strong>
+            ชำระล่วงหน้ารายเดือน (หากไม่ต่ออายุ ลิงก์และป้าย QR จะหยุดทำงานอัตโนมัติ) ทั้งนี้ BookWithBook.com เป็นเครื่องมือช่วยจัดแผนและส่งต่อข้อมูลเท่านั้น การเดินทางและการส่งต่องานเป็นข้อตกลงระหว่างคนขับและคู่กรณีโดยตรง
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PROMO OFFER & 3 STEPS -->
     <section class="slide-card dark">
-      <span class="tag tag-gold">05 • ข้อเสนอพิเศษรอบนำร่อง</span>
-      <h2>ทดลองเปิดลิงก์ส่วนตัว <span style="color:#FBBF24;">ฟรี 14 วันแรก!</span></h2>
-      <p class="sub">ไม่มีสัญญาผูกมัด ถ้าลองใช้แล้วชอบค่อยต่อเดือนละ ฿1,000 (วันละ 33 บาท)</p>
+      <span class="tag tag-gold">07 • โปรโมชันเปิดตัวสมาชิกคนขับ</span>
+      <h2>3 เดือนแรกเพียง <span style="color:#FBBF24;">฿700 / เดือน</span></h2>
+      <p class="sub">เฉลี่ยวันละ 23 บาท (ประหยัด ฿900 ในช่วง 3 เดือนแรก • เดือนที่ 4 เป็นต้นไป ฿1,000/เดือน • ไม่มีสัญญาผูกมัด)</p>
       <div class="list-cards">
         <div class="mini-card" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:#fff;">
           <div class="step-row">
             <div class="step-num">1</div>
-            <div><strong style="color:#FDE68A;">ส่งข้อมูลรถ &amp; แชท</strong><br/><span style="font-size:0.82rem; color:#D1FAE5;">ชื่อเล่น, รุ่นรถ, ทะเบียน, WhatsApp / LINE / WeChat</span></div>
+            <div><strong style="color:#FDE68A;">ส่งข้อมูลรถ &amp; แชท</strong><br/><span style="font-size:0.82rem; color:#D1FAE5;">ชื่อเล่น, รุ่นรถ, ทะเบียน 1 คัน, WhatsApp / LINE / WeChat</span></div>
           </div>
         </div>
         <div class="mini-card" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:#fff;">
           <div class="step-row">
             <div class="step-num">2</div>
-            <div><strong style="color:#FDE68A;">รับลิงก์ส่วนตัว + ป้าย QR ติดเบาะรถ</strong><br/><span style="font-size:0.82rem; color:#D1FAE5;">นำไปแปะ TikTok / FB / Google Maps และหลังพนักพิงรถ</span></div>
+            <div><strong style="color:#FDE68A;">รับป้าย QR ติดหลังพนักพิง + เข้ากลุ่มคอมมูนิตี้</strong><br/><span style="font-size:0.82rem; color:#D1FAE5;">นำไปปริ้นต์ติดในรถและรับสิทธิ์ส่งต่องานซ้อนในกลุ่มสมาชิก</span></div>
           </div>
         </div>
         <div class="mini-card" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:#fff;">
@@ -312,7 +388,7 @@
   <!-- Sticky Mobile Bottom Bar -->
   <div class="sticky-cta">
     <div class="sticky-inner">
-      <a id="ctaLine" href="https://line.me/R/ti/p/@007ehjdu" target="_blank" class="btn btn-line">💚 ทัก LINE สมัครฟรี 14 วัน</a>
+      <a id="ctaLine" href="https://line.me/R/ti/p/@007ehjdu" target="_blank" class="btn btn-line">💚 ทัก LINE สมัครโปร ฿700/ด.</a>
       <a id="ctaWa" href="https://wa.me/66974452966" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
       <button type="button" onclick="copyShareLink()" class="btn btn-outline btn-copy-hide">📋 คัดลอกลิงก์</button>
     </div>
@@ -323,9 +399,11 @@
       var trips = Number(document.getElementById('tripSlider').value) || 10;
       document.getElementById('tripCountLbl').textContent = trips + ' งาน / เดือน';
       var commLoss = trips * 3000 * 0.25;
-      var netSave = Math.max(0, commLoss - 1000);
+      var netSavePromo = Math.max(0, commLoss - 700);
+      var netSaveStd = Math.max(0, commLoss - 1000);
       document.getElementById('commLossVal').textContent = '-฿' + commLoss.toLocaleString();
-      document.getElementById('netSaveVal').textContent = '+฿' + netSave.toLocaleString();
+      document.getElementById('netSaveVal').textContent = '+฿' + netSavePromo.toLocaleString();
+      document.getElementById('afterPromoNote').textContent = '(เดือนที่ 4+: +฿' + netSaveStd.toLocaleString() + '/ด.)';
     }
 
     function copyShareLink() {
