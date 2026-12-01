@@ -165,6 +165,8 @@ app.post("/api/bookings", async (c) => {
   const activePromo: PromoCodeRecord | null =
     promos.find((p) => p.code.toUpperCase() === normalizedPromo) || null;
 
+  let carTotal = 0;
+  let ticketTotal = 0;
   let estimatedTotal = 0;
   for (const day of input.days) {
     const est = calculateDayEstimate({
@@ -178,12 +180,14 @@ app.post("/api/bookings", async (c) => {
       ticketType: input.ticketType,
       promo: activePromo,
     });
+    carTotal += est.carBaseAfterDiscount + est.zoneFee + est.otFee;
+    ticketTotal += est.ticketTotal;
     estimatedTotal += est.grandTotal;
   }
 
   const bookingId = generateBookingId();
   const depositAmount = settings.brand.wiseEnabled !== false && settings.brand.wiseId
-    ? calculateDepositAmount(estimatedTotal, settings.pricing)
+    ? calculateDepositAmount(carTotal, settings.pricing)
     : 0;
   const wiseRef = input.wiseRef.trim();
   const paymentStatus = wiseRef ? "deposit_reported" : "unpaid";
@@ -231,8 +235,9 @@ app.post("/api/bookings", async (c) => {
     `📅 Date: ${input.travelDate} @ ${input.pickupTime} (${input.pickupLocation})`,
     `👥 Pax: ${input.pax} | Car: ${input.vehicleType.toUpperCase()} (${input.tripType})`,
     driver ? `🚘 Driver: ${driver.name} (${driver.plate})` : "🌐 Direct Booking",
-    `💰 Est. Total: ฿${estimatedTotal.toLocaleString()}`,
-    depositAmount > 0 ? `💙 Wise Deposit: ฿${depositAmount.toLocaleString()}${wiseRef ? ` (Ref: ${wiseRef})` : ""}` : "",
+    `🚗 Vehicle Total: ฿${carTotal.toLocaleString()}`,
+    `🎟️ Est. Tickets (Guest pays at gate): ฿${ticketTotal.toLocaleString()}`,
+    depositAmount > 0 ? `💙 Wise Deposit (Vehicle): ฿${depositAmount.toLocaleString()}${wiseRef ? ` (Ref: ${wiseRef})` : ""}` : "",
     input.hotelOrNote ? `📝 Note: ${input.hotelOrNote}` : "",
   ]
     .filter(Boolean)
@@ -244,6 +249,8 @@ app.post("/api/bookings", async (c) => {
     {
       ok: true,
       bookingId,
+      carTotal,
+      ticketTotal,
       estimatedTotal,
       depositAmount,
       paymentStatus,

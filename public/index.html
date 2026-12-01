@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BookWithBook.com — Chiang Mai Jigsaw Tour Planner v6.0</title>
-  <meta name="description" content="วางแผนทริปเที่ยวเชียงใหม่ส่วนตัวสไตล์จิ๊กซอร์กับ BookWithBook.com ครบ 57 สถานที่ 8 โซน คำนวณเวลาและราคากลางมาตรฐาน พร้อมโค้ดส่วนลดและส่งจองผ่าน WhatsApp, LINE OA และ WeChat" />
+  <title>BookWithBook.com — Chiang Mai Jigsaw Tour Planner</title>
+  <meta name="description" content="วางแผนทริปเที่ยวเชียงใหม่ส่วนตัวสไตล์จิ๊กซอร์กับ BookWithBook.com ครบทุกโซนเชียงใหม่-เชียงราย คำนวณเวลาและราคากลางมาตรฐาน พร้อมโค้ดส่วนลดและส่งจองผ่าน WhatsApp, LINE OA และ WeChat" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bookwithbook.com/" />
-  <meta property="og:title" content="BookWithBook.com — Chiang Mai Jigsaw Tour Planner v6.0" />
-  <meta property="og:description" content="วางแผนทริปเที่ยวเชียงใหม่ส่วนตัว 57 สถานที่ 8 โซน คำนวณเวลาจริง ราคารถ 3 ระดับ และโค้ดส่วนลด 25%" />
+  <meta property="og:title" content="BookWithBook.com — Chiang Mai Jigsaw Tour Planner" />
+  <meta property="og:description" content="วางแผนทริปเที่ยวเชียงใหม่ส่วนตัว คำนวณเวลาจริง ราคารถ 3 ระดับ แยกค่าตั๋วหน้างานชัดเจน และจ่ายมัดจำผ่าน Wise" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23063A2C'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-size='36'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E" />
   <script src="cms-config.js?v=61"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -108,13 +108,25 @@
     .hero h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 6px; }
     .hero p { color: #D1FAE5; font-size: 0.94rem; max-width: 820px; }
 
-    /* Presets */
-    .presets-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
-    .preset-chip {
-      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.24);
-      padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; cursor: pointer; font-family: inherit;
+    /* Popular Trip Presets (inside Step 2) */
+    .presets-box {
+      margin-top: 10px;
+      background: #F0FDF4;
+      border: 1.5px solid #BBF7D0;
+      border-radius: 12px;
+      padding: 10px 12px;
     }
-    .preset-chip:hover { background: var(--amber-light); color: var(--emerald-dark); font-weight: 600; }
+    .presets-title {
+      font-size: 0.78rem; font-weight: 800; color: var(--emerald-dark); margin-bottom: 7px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .presets-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .preset-chip {
+      background: var(--white); color: var(--emerald-dark); border: 1px solid #A7F3D0;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+    }
+    .preset-chip:hover { background: var(--emerald); color: #fff; border-color: var(--emerald); }
 
     /* Card */
     .card {
@@ -265,6 +277,26 @@
       border-top: 1px dashed rgba(255,255,255,0.28);
       margin-top: 5px; padding-top: 6px;
       font-weight: 800; font-size: 0.92rem; color: #FBBF24;
+    }
+    .bd-section-lbl {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.03em;
+      color: #A7F3D0; margin-bottom: 4px; text-transform: uppercase;
+    }
+    .ticket-gate-box {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0 10px;
+      font-size: 0.8rem;
+      color: #FEF3C7;
+    }
+    .ticket-gate-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-weight: 800; color: #FDE68A;
+    }
+    .ticket-gate-note {
+      font-size: 0.72rem; color: #FDE68A; opacity: 0.9; margin-top: 4px;
     }
 
     /* Promo Code Box */
@@ -526,7 +558,7 @@
   <header class="hero">
     <div class="container">
       <div class="hero-top">
-        <div class="brand-tag">🧩 BOOKWITHBOOK.COM • CHIANG MAI JIGSAW TOUR v6.0</div>
+        <div class="brand-tag">🧩 BOOKWITHBOOK.COM • CHIANG MAI PRIVATE JIGSAW TOUR</div>
         <div class="hero-actions">
           <button class="btn btn-reset-hero" onclick="confirmResetAll()">
             <span>🔄</span> <span data-i18n="btnResetAll">รีเซ็ตข้อมูลทริป</span>
@@ -541,17 +573,7 @@
       </div>
 
       <h1 data-i18n="heroTitle">ต่อจิ๊กซอร์ทริปเชียงใหม่ในแบบของคุณ</h1>
-      <p data-i18n="heroSub">เลือกสถานที่ที่อยากไปจากคลัง 57 แห่งทั่วเชียงใหม่-เชียงราย มาต่อกันเหมือนตัวต่อจิ๊กซอร์ ระบบคำนวณไทม์ไลน์เวลาจริง รูปถ่ายจริง และราคากลางมาตรฐาน 3 ประเภทรถให้ทันที</p>
-
-      <div class="presets-bar">
-        <span style="font-size:0.82rem; color:#FDE68A; font-weight:700;" data-i18n="popularLabel">ทริปยอดนิยม:</span>
-        <button class="preset-chip" data-i18n="presetMonJam" onclick="applyPreset(['mon-jam','mon-jam-sheep-farm','mon-jam-flower-castle'])">🐑 ม่อนแจ่ม • ฟาร์มแกะ • ปราสาทดอกไม้</button>
-        <button class="preset-chip" data-i18n="presetBuaTong" onclick="applyPreset(['buatong-waterfall','dantevada'])">💦 น้ำตกบัวตอง &amp; แดนเทวดา</button>
-        <button class="preset-chip" data-i18n="presetDoiSuthep" onclick="applyPreset(['doi-suthep','wat-pha-lat','wat-umong'])">⛰️ ดอยสุเทพ &amp; วัดลับกลางป่า</button>
-        <button class="preset-chip" data-i18n="presetInthanon" onclick="applyPreset(['doi-inthanon-summit','twin-royal-pagodas','wachirathan'])">🏔️ ดอยอินทนนท์ Full Day</button>
-        <button class="preset-chip" data-i18n="presetMaeKampong" onclick="applyPreset(['mae-kampong','san-kamphaeng-hotspring'])">☕ แม่กำปอง &amp; น้ำพุร้อน</button>
-        <button class="preset-chip" data-i18n="presetChiangRai" onclick="applyPreset(['chiang-rai-white-temple','chiang-rai-blue-temple','baan-dam-museum'])">🤍 เชียงราย 3 แลนด์มาร์กดัง</button>
-      </div>
+      <p id="heroSubText" data-i18n="heroSub">เลือกสถานที่ที่อยากไปทั่วเชียงใหม่-เชียงราย มาต่อกันเหมือนตัวต่อจิ๊กซอร์ คำนวณไทม์ไลน์เวลาจริง รูปถ่ายจริง และแยกราคารถกับค่าตั๋วหน้างานชัดเจน</p>
     </div>
   </header>
 
@@ -573,8 +595,9 @@
           </div>
 
           <div class="ctrl-group">
-            <label data-i18n="lblStart">เวลาเริ่มรับ &amp; จุดรับ</label>
+            <label data-i18n="lblStart">วันที่เดินทาง • เวลาเริ่มรับ &amp; จุดรับ</label>
             <div class="pill-group">
+              <input type="date" id="travelDate" onchange="saveTravelDate()" style="padding:6px 10px; border-radius:9px; border:1px solid var(--border); font-family:inherit; font-weight:600;" />
               <select id="pickupTime" onchange="renderAll()" style="padding:6px 10px; border-radius:9px; border:1px solid var(--border); font-family:inherit; font-weight:600;">
                 <option value="06:00">06:00</option>
                 <option value="07:00">07:00</option>
@@ -592,38 +615,50 @@
           </div>
 
           <div class="ctrl-group">
-            <label data-i18n="lblTicket">เรตบัตรเข้าชมสถานที่</label>
+            <label data-i18n="lblTicket">เรตบัตรเข้าชมสถานที่ (จ่ายเองหน้างาน)</label>
             <div class="pill-group" id="ticketGroup">
               <button type="button" class="opt-pill active" data-val="thai" data-i18n="ticketThai" onclick="setOption('ticketType','thai',this)">คนไทย (Thai)</button>
               <button type="button" class="opt-pill" data-val="foreign" data-i18n="ticketForeign" onclick="setOption('ticketType','foreign',this)">ชาวต่างชาติ (Foreigner)</button>
             </div>
           </div>
-
-          <div class="ctrl-group" style="grid-column: 1 / -1;">
-            <label data-i18n="lblTripType">2. รูปแบบทริป (Duration) &amp; เซอร์ไพรส์ทริป</label>
-            <div class="pill-group" id="tripTypeGroup">
-              <button type="button" class="opt-pill" data-val="half" data-i18n="modeHalf" onclick="setOption('tripType','half',this)">ครึ่งวัน (5 ชม.)</button>
-              <button type="button" class="opt-pill active" data-val="full" data-i18n="modeFull" onclick="setOption('tripType','full',this)">เต็มวัน (10 ชม.)</button>
-            </div>
-
-            <div class="surprise-mode-box">
-              <div class="surprise-step-hint" id="surpriseStepHint" data-i18n="surpriseStepHint">💡 เลือกจำนวนผู้เดินทางและรูปแบบทริปด้านบนให้เรียบร้อย แล้วกดเซอร์ไพรส์ทริปได้เลย</div>
-              <div class="surprise-actions-row">
-                <button type="button" class="btn btn-random" onclick="randomTripByZone(true)">
-                  <span>🎲</span> <span data-i18n="btnRandom">เซอร์ไพรส์ทริปตามโซน</span>
-                </button>
-                <button type="button" class="btn-customize-link" onclick="switchTab('customize')">
-                  <span>🧩</span> <span data-i18n="btnGoCustomize">จัดทริปของคุณเอง (Customize)</span>
-                </button>
-                <span id="surpriseSetupBadge" style="font-size:0.78rem; font-weight:700; color:var(--emerald-dark);"></span>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="vehicle-tier-bar">
-          <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--muted);" data-i18n="lblVehicleTier">เลือกประเภทรถพร้อมคนขับ (3 ไทป์มาตรฐาน — ปรับอัตโนมัติตามจำนวนคน หรือกดอัปเกรดขนาดรถได้)</label>
+          <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--muted);" data-i18n="lblVehicleTier">เลือกประเภทรถพร้อมคนขับ (ปรับอัตโนมัติตามจำนวนคน หรือกดอัปเกรดขนาดรถได้)</label>
           <div class="vehicle-tier-grid" id="vehicleTierGrid"></div>
+        </div>
+
+        <div class="ctrl-group" style="margin-top:16px; padding-top:14px; border-top:1px dashed var(--border);">
+          <label data-i18n="lblTripType">2. เลือกรูปแบบทริปที่ต้องการ (ทริปยอดนิยม • เซอร์ไพรส์ทริป • จัดทริปเอง)</label>
+          <div class="pill-group" id="tripTypeGroup">
+            <button type="button" class="opt-pill" data-val="half" data-i18n="modeHalf" onclick="setOption('tripType','half',this)">ครึ่งวัน (5 ชม.)</button>
+            <button type="button" class="opt-pill active" data-val="full" data-i18n="modeFull" onclick="setOption('tripType','full',this)">เต็มวัน (10 ชม.)</button>
+          </div>
+
+          <div class="presets-box">
+            <div class="presets-title"><span>🔥</span> <span data-i18n="popularLabel">ทริปยอดนิยม (เลือกเส้นทางแนะนำตามค่าที่ตั้งไว้ด้านบน):</span></div>
+            <div class="presets-bar">
+              <button type="button" class="preset-chip" data-i18n="presetMonJam" onclick="applyPreset(['mon-jam','mon-jam-sheep-farm','mon-jam-flower-castle'])">🐑 ม่อนแจ่ม • ฟาร์มแกะ • ปราสาทดอกไม้</button>
+              <button type="button" class="preset-chip" data-i18n="presetBuaTong" onclick="applyPreset(['buatong-waterfall','dantevada'])">💦 น้ำตกบัวตอง &amp; แดนเทวดา</button>
+              <button type="button" class="preset-chip" data-i18n="presetDoiSuthep" onclick="applyPreset(['doi-suthep','wat-pha-lat','wat-umong'])">⛰️ ดอยสุเทพ &amp; วัดลับกลางป่า</button>
+              <button type="button" class="preset-chip" data-i18n="presetInthanon" onclick="applyPreset(['doi-inthanon-summit','twin-royal-pagodas','wachirathan'])">🏔️ ดอยอินทนนท์ Full Day</button>
+              <button type="button" class="preset-chip" data-i18n="presetMaeKampong" onclick="applyPreset(['mae-kampong','san-kamphaeng-hotspring'])">☕ แม่กำปอง &amp; น้ำพุร้อน</button>
+              <button type="button" class="preset-chip" data-i18n="presetChiangRai" onclick="applyPreset(['chiang-rai-white-temple','chiang-rai-blue-temple','baan-dam-museum'])">🤍 เชียงราย 3 แลนด์มาร์กดัง</button>
+            </div>
+          </div>
+
+          <div class="surprise-mode-box">
+            <div class="surprise-step-hint" id="surpriseStepHint" data-i18n="surpriseStepHint">💡 หรือให้ระบบสุ่มจัดทริปให้อัตโนมัติ / กดไปต่อจิ๊กซอร์เลือกสถานที่ด้วยตัวเอง</div>
+            <div class="surprise-actions-row">
+              <button type="button" class="btn btn-random" onclick="randomTripByZone(true)">
+                <span>🎲</span> <span data-i18n="btnRandom">เซอร์ไพรส์ทริปตามโซน</span>
+              </button>
+              <button type="button" class="btn-customize-link" onclick="switchTab('customize')">
+                <span>🧩</span> <span data-i18n="btnGoCustomize">จัดทริปของคุณเอง (Customize)</span>
+              </button>
+              <span id="surpriseSetupBadge" style="font-size:0.78rem; font-weight:700; color:var(--emerald-dark);"></span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -641,12 +676,12 @@
           <div data-i18n="footerDiscText">BookWithBook.com เป็นเพียงเครื่องมือเทคโนโลยีสำหรับจัดแผนท่องเที่ยวและแสดงราคากลางมาตรฐานเท่านั้น การตกลงจ้างงาน การให้บริการเดินทาง การแวะจุดเพิ่มเติม และการชำระเงิน ขึ้นอยู่กับการตกลงระหว่างคนขับและผู้ใช้บริการโดยตรง ช่องทางรับแจ้งข้อร้องเรียนจัดทำขึ้นเพื่อรวบรวมข้อมูลนำไปพัฒนาปรับปรุงคุณภาพระบบและคอมมูนิตี้คนขับเท่านั้น มิใช่การรับผิดชอบหรือชดใช้ความเสียหายแทนคู่กรณี</div>
         </div>
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-          <div data-i18n="footerCopy">© 2026 BookWithBook.com — Chiang Mai Jigsaw Tour Planner v6.0 (57 Attractions • 8 Zones)</div>
+          <div data-i18n="footerCopy">© 2026 BookWithBook.com — Chiang Mai Jigsaw Tour Planner</div>
           <div style="display:flex; gap:12px; align-items:center;">
             <button type="button" onclick="openFeedbackModal()" style="background:transparent; border:1px solid #FBBF24; color:#FBBF24; padding:5px 12px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:0.8rem; font-weight:600;">
               <span data-i18n="btnReportShort">📝 แจ้งข้อเสนอแนะ / ร้องเรียนเพื่อการพัฒนา</span>
             </button>
-            <a href="admin.html" style="color:#A7F3D0; text-decoration:none; font-size:0.8rem;">Admin CMS</a>
+            <a href="admin.html" style="color:#A7F3D0; text-decoration:none; font-size:0.8rem;">Admin</a>
           </div>
         </div>
       </footer>
@@ -657,9 +692,9 @@
       <div class="main-grid">
         <div>
           <section class="summary-box">
-            <div style="font-size:0.82rem; color:#FDE68A; font-weight:700;">⚡ <span data-i18n="sumTitle">สรุปความคุ้มค่า &amp; ราคากลางมาตรฐาน</span></div>
-            <div class="price-big" id="perPersonPrice">฿1,320 / ท่าน</div>
-            <div id="priceSubCaption" style="font-size:0.78rem; color:#D1FAE5;" data-i18n="priceSubCaption">เฉลี่ยต่อท่าน (รวมค่ารถ + ค่าเข้าชมทั้งหมด)</div>
+            <div style="font-size:0.82rem; color:#FDE68A; font-weight:700;">⚡ <span data-i18n="sumTitle">สรุปค่าบริการรถ &amp; ประมาณการค่าเข้าชมแยกชัดเจน</span></div>
+            <div class="price-big" id="perPersonPrice">฿2,200</div>
+            <div id="priceSubCaption" style="font-size:0.78rem; color:#D1FAE5;" data-i18n="priceSubCaption">ค่าบริการรถพร้อมคนขับสุทธิ (ไม่รวมค่าบัตรเข้าชมสถานที่)</div>
 
             <div class="stats-row">
               <div class="stat-cell">
@@ -678,8 +713,8 @@
 
             <div class="promo-box">
               <div class="promo-hint">
-                <span id="promoBannerLabel" data-i18n="promoBannerLabel">🎁 โปรโมชันเดือนธันวาคม: ลดเฉพาะค่าเช่ารถ 25%</span>
-                <button type="button" class="promo-quick-btn" data-i18n="promoQuickBtn" onclick="quickApplyPromo('DEC25')">กดใช้โค้ด DEC25</button>
+                <span id="promoBannerLabel">🎁 โปรโมชันพิเศษ: ส่วนลดเฉพาะค่าเช่ารถ</span>
+                <button type="button" id="promoQuickBtn" class="promo-quick-btn" data-i18n="promoQuickBtn" onclick="quickApplyPromo('DEC25')">กดใช้โค้ด DEC25</button>
               </div>
               <div class="promo-input-row">
                 <input type="text" id="promoInput" data-i18n-placeholder="promoPlaceholder" placeholder="กรอกโค้ดส่วนลด เช่น DEC25" />
@@ -689,6 +724,14 @@
             </div>
 
             <div class="breakdown-box" id="breakdownBox"></div>
+
+            <div class="ticket-gate-box" id="ticketGateBox">
+              <div class="ticket-gate-head">
+                <span id="ticketGateTitle">🎟️ ประมาณการค่าบัตรเข้าชม (ลูกค้าจ่ายเองหน้างาน)</span>
+                <span id="ticketGateTotal">฿0</span>
+              </div>
+              <div class="ticket-gate-note" id="ticketGateNote">* ไม่รวมในค่ารถและไม่นำมาคิดเงินมัดจำ — ชำระเอง ณ จุดขายบัตรหน้าสถานที่</div>
+            </div>
 
             <div class="wise-box" id="wiseDepositBox" style="display:none;">
               <div class="wise-top">
@@ -912,6 +955,7 @@
     var state = {
       lang: 'th',
       activeTab: 'home',
+      travelDate: '',
       tripType: 'full',
       pax: 2,
       vehicleType: 'sedan',
@@ -931,6 +975,24 @@
         }
       }
     } catch (e) {}
+
+    (function initTravelDate() {
+      var el = document.getElementById('travelDate');
+      if (!el) return;
+      if (!state.travelDate) {
+        var d = new Date();
+        d.setDate(d.getDate() + 1);
+        state.travelDate = d.toISOString().slice(0, 10);
+      }
+      el.value = state.travelDate;
+    })();
+
+    function saveTravelDate() {
+      var el = document.getElementById('travelDate');
+      if (!el) return;
+      state.travelDate = el.value || '';
+      saveState();
+    }
 
     if (state.appliedPromoCode) {
       document.getElementById('promoInput').value = state.appliedPromoCode;
@@ -962,8 +1024,8 @@
         btnAddDay: '+ เพิ่มวัน',
         btnAutoSort: '🧭 เรียงเส้นทางตามโซนอัตโนมัติ',
         heroTitle: 'ต่อจิ๊กซอร์ทริปเชียงใหม่ในแบบของคุณ',
-        heroSub: 'เลือกสถานที่ที่อยากไปจากคลัง 57 แห่งทั่วเชียงใหม่-เชียงราย มาต่อกันเหมือนตัวต่อจิ๊กซอร์ ระบบคำนวณไทม์ไลน์เวลาจริง รูปถ่ายจริง และราคากลางมาตรฐาน 3 ประเภทรถให้ทันที',
-        popularLabel: 'ทริปยอดนิยม:',
+        heroSub: 'เลือกสถานที่ที่อยากไปทั่วเชียงใหม่-เชียงราย มาต่อกันเหมือนตัวต่อจิ๊กซอร์ คำนวณไทม์ไลน์เวลาจริง รูปถ่ายจริง และแยกราคารถกับค่าตั๋วหน้างานชัดเจน',
+        popularLabel: 'ทริปยอดนิยม (เลือกเส้นทางแนะนำตามค่าที่ตั้งไว้ด้านบน):',
         presetMonJam: '🐑 ม่อนแจ่ม • ฟาร์มแกะ • ปราสาทดอกไม้',
         presetBuaTong: '💦 น้ำตกบัวตอง & แดนเทวดา',
         presetDoiSuthep: '⛰️ ดอยสุเทพ & วัดลับกลางป่า',
@@ -971,28 +1033,27 @@
         presetMaeKampong: '☕ แม่กำปอง & น้ำพุร้อน',
         presetChiangRai: '🤍 เชียงราย 3 แลนด์มาร์กดัง',
         lblPax: '1. จำนวนผู้เดินทาง (สูงสุด 10 ท่าน)',
-        lblStart: 'เวลาเริ่มรับ & จุดรับ',
+        lblStart: 'วันที่เดินทาง • เวลาเริ่มรับ & จุดรับ',
         locOldCity: 'ตัวเมือง / นิมมาน',
         locAirport: 'สนามบินเชียงใหม่ (CNX)',
         locHangDong: 'หางดง / แม่ริม',
-        lblTicket: 'เรตบัตรเข้าชมสถานที่',
+        lblTicket: 'เรตบัตรเข้าชมสถานที่ (จ่ายเองหน้างาน)',
         ticketThai: 'คนไทย (Thai)',
         ticketForeign: 'ชาวต่างชาติ (Foreigner)',
-        lblTripType: '2. รูปแบบทริป (Duration) & เซอร์ไพรส์ทริป',
+        lblTripType: '2. เลือกรูปแบบทริปที่ต้องการ (ทริปยอดนิยม • เซอร์ไพรส์ทริป • จัดทริปเอง)',
         modeHalf: 'ครึ่งวัน (5 ชม.)',
         modeFull: 'เต็มวัน (10 ชม.)',
-        surpriseStepHint: '💡 เลือกจำนวนผู้เดินทางและรูปแบบทริปด้านบนให้เรียบร้อย แล้วกดเซอร์ไพรส์ทริปได้เลย',
-        lblVehicleTier: 'เลือกประเภทรถพร้อมคนขับ (3 ไทป์มาตรฐาน — ปรับอัตโนมัติตามจำนวนคน หรือกดอัปเกรดขนาดรถได้)',
+        surpriseStepHint: '💡 หรือให้ระบบสุ่มจัดทริปให้อัตโนมัติ / กดไปต่อจิ๊กซอร์เลือกสถานที่ด้วยตัวเอง',
+        lblVehicleTier: 'เลือกประเภทรถพร้อมคนขับ (ปรับอัตโนมัติตามจำนวนคน หรือกดอัปเกรดขนาดรถได้)',
         libTitle: 'คลังจิ๊กซอร์สถานที่ท่องเที่ยว',
         searchPlaceholder: '🔍 ค้นหาสถานที่ เช่น ม่อนแจ่ม, ฟาร์มแกะ, ปราสาทดอกไม้, ดอยสุเทพ...',
-        sumTitle: 'สรุปความคุ้มค่า & ราคากลางมาตรฐาน',
-        priceSubCaption: 'เฉลี่ยต่อท่าน (รวมค่ารถ + ค่าเข้าชมทั้งหมด)',
+        sumTitle: 'สรุปค่าบริการรถ & ประมาณการค่าเข้าชมแยกชัดเจน',
+        priceSubCaption: 'ค่าบริการรถพร้อมคนขับสุทธิ (ไม่รวมค่าบัตรเข้าชมสถานที่)',
         statHours: 'เวลารวมทั้งวัน',
         statDrive: 'เวลาเดินทางบนรถ',
         statStops: 'จำนวนจุดเช็คอิน',
-        promoBannerLabel: '🎁 โปรโมชันเดือนธันวาคม: ลดเฉพาะค่าเช่ารถ 25%',
-        promoQuickBtn: 'กดใช้โค้ด DEC25',
-        promoPlaceholder: 'กรอกโค้ดส่วนลด เช่น DEC25',
+        promoQuickBtn: 'ใช้โค้ดแนะนำ',
+        promoPlaceholder: 'กรอกโค้ดส่วนลด',
         promoApplyBtn: 'ใช้โค้ด',
         wiseTitle: '💙 จ่ายเงินมัดจำจองคิวผ่าน Wise',
         wiseCopyId: '📋 คัดลอก ID',
@@ -1005,7 +1066,7 @@
         revTitle: 'เสียงตอบรับจากผู้เดินทางจริง (Verified Traveler Reviews)',
         footerDiscTitle: '📌 ประกาศสำคัญจาก BookWithBook.com',
         footerDiscText: 'BookWithBook.com เป็นเพียงเครื่องมือเทคโนโลยีสำหรับจัดแผนท่องเที่ยวและแสดงราคากลางมาตรฐานเท่านั้น การตกลงจ้างงาน การให้บริการเดินทาง การแวะจุดเพิ่มเติม และการชำระเงิน ขึ้นอยู่กับการตกลงระหว่างคนขับและผู้ใช้บริการโดยตรง ช่องทางรับแจ้งข้อร้องเรียนจัดทำขึ้นเพื่อรวบรวมข้อมูลนำไปพัฒนาปรับปรุงคุณภาพระบบและคอมมูนิตี้คนขับเท่านั้น มิใช่การรับผิดชอบหรือชดใช้ความเสียหายแทนคู่กรณี',
-        footerCopy: '© 2026 BookWithBook.com — Chiang Mai Jigsaw Tour Planner v6.0 (57 Attractions • 8 Zones)',
+        footerCopy: '© 2026 BookWithBook.com — Chiang Mai Jigsaw Tour Planner',
         fbTitle: '📝 แจ้งข้อเสนอแนะ / ร้องเรียนเพื่อพัฒนาปรับปรุง',
         fbNotice: 'โปรดทราบ: ช่องทางนี้จัดทำขึ้นเพื่อรับข้อมูลไปพัฒนาปรับปรุงคุณภาพการให้บริการของระบบและเครือข่ายคนขับเท่านั้น ไม่ใช่ช่องทางเรียกร้องความรับผิดชอบหรือชดใช้ค่าเสียหาย เนื่องจากการบริการเป็นการตกลงโดยตรงระหว่างคนขับและผู้ใช้บริการ',
         fbLblCat: 'หัวข้อที่ต้องการแจ้ง',
@@ -1036,8 +1097,8 @@
         btnAddDay: '+ Add Day',
         btnAutoSort: '🧭 Auto-Sort Route by Zone',
         heroTitle: 'Build Your Custom Chiang Mai Jigsaw Trip',
-        heroSub: 'Snap together any of 57 curated attractions across 8 zones. Real-time arrival clock, authentic photos, and 3-tier vehicle rates.',
-        popularLabel: 'Popular Routes:',
+        heroSub: 'Snap together curated attractions across Chiang Mai & Chiang Rai with real-time clock planning, authentic photos, and clear separation between vehicle rate and attraction tickets.',
+        popularLabel: 'Popular Routes (Uses your Step 1 guests, vehicle & ticket setup):',
         presetMonJam: '🐑 Mon Jam • Sheep Farm • Flower Castle',
         presetBuaTong: '💦 Sticky Waterfall & Angel Park',
         presetDoiSuthep: '⛰️ Doi Suthep & Hidden Forest Temple',
@@ -1045,33 +1106,32 @@
         presetMaeKampong: '☕ Mae Kampong & Hot Springs',
         presetChiangRai: '🤍 Chiang Rai 3 Iconic Landmarks',
         lblPax: '1. Guests (Max 10 pax)',
-        lblStart: 'Pickup Time & Location',
+        lblStart: 'Travel Date • Pickup Time & Location',
         locOldCity: 'Old City / Nimman',
         locAirport: 'Chiang Mai Airport (CNX)',
         locHangDong: 'Hang Dong / Mae Rim',
-        lblTicket: 'Attraction Ticket Rate',
+        lblTicket: 'Attraction Ticket Rate (Paid at Gate)',
         ticketThai: 'Thai Resident',
         ticketForeign: 'Foreigner Rate',
-        lblTripType: '2. Trip Duration & Surprise Trip',
+        lblTripType: '2. Choose Trip Style (Popular Routes • Surprise Trip • Customize)',
         modeHalf: 'Half-Day (5 hrs)',
         modeFull: 'Full-Day (10 hrs)',
-        surpriseStepHint: '💡 Select your guest count & trip duration first, then tap Surprise Trip!',
-        lblVehicleTier: 'Select Private Vehicle & Driver (3 Standard Tiers — Auto-adjusted by guests or tap to upgrade)',
+        surpriseStepHint: '💡 Or let us generate a Surprise Trip automatically / build your own jigsaw itinerary!',
+        lblVehicleTier: 'Select Private Vehicle & Driver (Auto-adjusted by guests or tap to upgrade)',
         libTitle: 'Attractions Jigsaw Library',
         searchPlaceholder: '🔍 Search places e.g. Mon Jam, Sticky Waterfall, Doi Suthep...',
-        sumTitle: 'Trip Value & Standard Rate Summary',
-        priceSubCaption: 'Average per guest (Vehicle + All Attraction Tickets)',
+        sumTitle: 'Vehicle Rate & Gate Tickets Breakdown',
+        priceSubCaption: 'Net Private Vehicle + Driver (Excludes attraction gate tickets)',
         statHours: 'Total Day Time',
         statDrive: 'Drive Time',
         statStops: 'Selected Stops',
-        promoBannerLabel: '🎁 December Promo: 25% OFF Vehicle Rental Only',
-        promoQuickBtn: 'Apply DEC25',
-        promoPlaceholder: 'Enter promo code e.g. DEC25',
+        promoQuickBtn: 'Apply Promo',
+        promoPlaceholder: 'Enter promo code',
         promoApplyBtn: 'Apply',
-        wiseTitle: '💙 Pay Booking Deposit via Wise',
+        wiseTitle: '💙 Pay Vehicle Deposit via Wise',
         wiseCopyId: '📋 Copy ID',
         wiseRefPlaceholder: 'Wise Transfer Ref / Sender Name (after paying)',
-        wiseNote: '💡 After sending your deposit via Wise, enter the transfer ref above and send your plan via WhatsApp / LINE / WeChat below.',
+        wiseNote: '💡 After sending your vehicle deposit via Wise, enter the transfer ref above and send your plan via WhatsApp / LINE / WeChat below.',
         discHeading: '⚠️ Service Scope & Disclaimer (Please Read)',
         discBody: 'This website is solely an itinerary planning and standard price estimation tool. Actual service delivery, route adjustments, extra terms, and payments are subject to direct mutual agreement between the passenger and the driver.',
         btnReport: 'Submit Feedback / Complaint for Improvement Only (No Liability)',
@@ -1079,7 +1139,7 @@
         revTitle: 'Verified Traveler Reviews',
         footerDiscTitle: '📌 Important Notice from BookWithBook.com',
         footerDiscText: 'BookWithBook.com is strictly a travel planning and standard price estimation tool. Hiring, transport execution, extra stops, and payments are agreed directly between driver and passenger. Our feedback/complaint channel exists solely for quality improvement and does not constitute legal or financial liability.',
-        footerCopy: '© 2026 BookWithBook.com — Chiang Mai Jigsaw Tour Planner v6.0 (57 Attractions • 8 Zones)',
+        footerCopy: '© 2026 BookWithBook.com — Chiang Mai Jigsaw Tour Planner',
         fbTitle: '📝 Feedback & Service Report (For Improvement Only)',
         fbNotice: 'Notice: This channel collects feedback and reports solely to improve platform and driver community standards. It does not constitute an assumption of legal or financial liability.',
         fbLblCat: 'Topic',
@@ -1110,8 +1170,8 @@
         btnAddDay: '+ 增加一天',
         btnAutoSort: '🧭 按区域自动排序路线',
         heroTitle: '像拼图一样定制您的清迈私人行程',
-        heroSub: '自由组合清迈与清莱57大精选景点，系统即时计算真实时间轴、实拍图集及三档车型标准参考报价。',
-        popularLabel: '热门路线：',
+        heroSub: '自由组合清迈与清莱精选景点，实时计算到达时间、查看实拍图，并清晰区分包车费与景点现场门票。',
+        popularLabel: '热门路线（按上方所选人数与车型即时计算）：',
         presetMonJam: '🐑 蒙占山 • 绵羊农场 • 鲜花城堡',
         presetBuaTong: '💦 粘粘瀑布 & 天使瀑布公园',
         presetDoiSuthep: '⛰️ 素贴山 & 森林秘境古寺',
@@ -1119,30 +1179,29 @@
         presetMaeKampong: '☕ 湄甘庞古村 & 温泉',
         presetChiangRai: '🤍 清莱三大地标一日游',
         lblPax: '1. 出行人数（最多10人）',
-        lblStart: '接送时间与地点',
+        lblStart: '出行日期 • 接送时间与地点',
         locOldCity: '古城 / 宁曼路市区',
         locAirport: '清迈国际机场 (CNX)',
         locHangDong: '杭东 / 湄林区',
-        lblTicket: '景点门票标准',
+        lblTicket: '景点门票标准（景区现场自付）',
         ticketThai: '泰国本地票',
         ticketForeign: '外籍游客票',
-        lblTripType: '2. 行程模式（时长）与惊喜行程',
+        lblTripType: '2. 选择行程方式（热门路线 • 惊喜行程 • 自由定制）',
         modeHalf: '半日游 (5小时)',
         modeFull: '全天游 (10小时)',
-        surpriseStepHint: '💡 请先选择上方出行人数与行程模式，再点击生成惊喜行程！',
-        lblVehicleTier: '选择带司机专车（三档标准车型 — 按人数自动匹配，也可点击升级车型）',
+        surpriseStepHint: '💡 或让系统自动生成惊喜行程 / 前往自由定制景点！',
+        lblVehicleTier: '选择带司机专车（按人数自动匹配，也可点击升级车型）',
         libTitle: '清迈景点拼图库',
         searchPlaceholder: '🔍 搜索景点名称，如 蒙占山、素贴山、粘粘瀑布...',
-        sumTitle: '行程费用与标准参考报价',
-        priceSubCaption: '人均参考价（含包车费 + 全部景点门票）',
+        sumTitle: '包车费用与景区门票明细（分开展示）',
+        priceSubCaption: '净包车含司机费用（不含景点门票）',
         statHours: '全天总时长',
         statDrive: '车程时间',
         statStops: '打卡景点数',
-        promoBannerLabel: '🎁 12月冬季特惠：仅包车费用立减25%',
-        promoQuickBtn: '使用优惠码 DEC25',
-        promoPlaceholder: '输入优惠码 如 DEC25',
+        promoQuickBtn: '使用优惠码',
+        promoPlaceholder: '输入优惠码',
         promoApplyBtn: '立即使用',
-        wiseTitle: '💙 通过 Wise 支付预订定金',
+        wiseTitle: '💙 通过 Wise 支付包车定金',
         wiseCopyId: '📋 复制 ID',
         wiseRefPlaceholder: '转账后填写 Wise 参考号 / 付款人姓名（选填）',
         wiseNote: '💡 通过 Wise 支付定金后，可填写参考号并点击下方 WhatsApp / LINE / 微信发送行程单确认预订。',
@@ -1153,7 +1212,7 @@
         revTitle: '真实游客评价 (Verified Traveler Reviews)',
         footerDiscTitle: '📌 BookWithBook.com 重要声明',
         footerDiscText: 'BookWithBook.com 仅提供行程规划与标准报价技术工具。实际用车、额外停靠及付款均由司机与乘客直接协商。意见反馈渠道仅用于收集信息以改进系统及司机社区服务品质，不构成平台承担法律或经济赔偿责任的承诺。',
-        footerCopy: '© 2026 BookWithBook.com — 清迈拼图定制行程 v6.0（57大景点 • 8大区域）',
+        footerCopy: '© 2026 BookWithBook.com — 清迈拼图定制行程',
         fbTitle: '📝 意见反馈与服务投诉（仅用于改进服务）',
         fbNotice: '请注意：本渠道仅用于收集意见以持续提升平台与司机服务品质，并不代表平台承担法律或经济赔偿责任。',
         fbLblCat: '反馈主题',
@@ -1241,6 +1300,11 @@
         state.activeDay = 0;
         state.appliedPromoCode = '';
         state.days = [[]];
+        var tmr = new Date();
+        tmr.setDate(tmr.getDate() + 1);
+        state.travelDate = tmr.toISOString().slice(0, 10);
+        var tdEl = document.getElementById('travelDate');
+        if (tdEl) tdEl.value = state.travelDate;
         document.getElementById('pickupTime').value = '08:30';
         document.getElementById('pickupLoc').selectedIndex = 0;
         document.getElementById('searchInput').value = '';
@@ -1673,7 +1737,7 @@
       if (!slotsEl) return;
       if (currentItems.length === 0) {
         var emptyMsg = lang === 'en'
-          ? 'No attractions in Day ' + (state.activeDay + 1) + ' yet — pick from the 57-place library or tap <strong>"🎲 Surprise Trip"</strong> on Home.'
+          ? 'No attractions in Day ' + (state.activeDay + 1) + ' yet — pick from the ' + CMS.attractions.length + '-place library or tap <strong>"🎲 Surprise Trip"</strong> on Home.'
           : lang === 'zh'
           ? '第 ' + (state.activeDay + 1) + ' 天暂未选择景点 — 请前往“定制行程”添加，或在首页点击 <strong>“🎲 同区惊喜随机行程”</strong>。'
           : 'ยังไม่มีสถานที่ใน Day ' + (state.activeDay + 1) + ' — กดเลือกจากคลัง ' + CMS.attractions.length + ' แห่ง หรือกดปุ่ม <strong>"🎲 เซอร์ไพรส์ทริป"</strong> ที่หน้าโฮมได้เลยครับ';
@@ -1689,6 +1753,10 @@
         var a = CMS.attractions.find(function (x) { return x.id === slot.id; });
         if (!a) return '';
         var sched = m.slotSchedules[idx] || { arriveStr: '--:--', departStr: '--:--', legDrive: a.driveMins };
+        var fee = state.ticketType === 'thai' ? a.feeThai : a.feeForeign;
+        var gateTag = fee > 0
+          ? (lang === 'en' ? (' • 🎟️ Gate ticket ฿' + fee + '/pax') : lang === 'zh' ? (' • 🎟️ 现场门票 ฿' + fee + '/人') : (' • 🎟️ ตั๋วจ่ายหน้างาน ฿' + fee + '/ท่าน'))
+          : (lang === 'en' ? ' • 🎟️ Free entry' : lang === 'zh' ? ' • 🎟️ 免门票' : ' • 🎟️ เข้าฟรี');
         var actionsHtml = readOnly ? '' : (
           '<div class="slot-actions">' +
             '<button type="button" class="icon-btn" onclick="adjustDuration(' + idx + ',-15)">-15</button>' +
@@ -1702,7 +1770,7 @@
           '<div>' +
             '<span class="clock-pill">🕒 ' + sched.arriveStr + ' – ' + sched.departStr + ' (' + driveTxt + sched.legDrive + minTxt + ')</span>' +
             '<div style="font-weight:700; font-size:0.92rem; color:var(--emerald-dark);">' + (idx + 1) + '. ' + (a.name[lang] || a.name.th) + '</div>' +
-            '<div style="font-size:0.77rem; color:var(--muted);">📍 ' + getZoneLabel(a.zone, a.zoneTh) + ' • ' + stayTxt + '<strong>' + slot.duration + minTxt + '</strong></div>' +
+            '<div style="font-size:0.77rem; color:var(--muted);">📍 ' + getZoneLabel(a.zone, a.zoneTh) + ' • ' + stayTxt + '<strong>' + slot.duration + minTxt + '</strong>' + gateTag + '</div>' +
           '</div>' +
           actionsHtml +
         '</div>';
@@ -1797,6 +1865,20 @@
       renderDaySlotsInto('daySlots', currentItems, m, false);
       renderDaySlotsInto('bookDaySlots', currentItems, m, true);
 
+      var activePromos = (CMS.promoCodes || []).filter(function (p) { return p.active; });
+      var promoBannerEl = document.getElementById('promoBannerLabel');
+      var promoQuickEl = document.getElementById('promoQuickBtn');
+      if (activePromos.length > 0 && promoBannerEl && promoQuickEl) {
+        var fp = activePromos[0];
+        promoBannerEl.textContent = '🎁 ' + ((fp.label && (fp.label[lang] || fp.label.th)) || (fp.code + ' (-' + fp.discountPercent + '%)'));
+        promoQuickEl.style.display = 'inline-block';
+        promoQuickEl.textContent = lang === 'en' ? ('Apply ' + fp.code) : lang === 'zh' ? ('使用 ' + fp.code) : ('ใช้โค้ด ' + fp.code);
+        promoQuickEl.setAttribute('onclick', "quickApplyPromo('" + fp.code + "')");
+      } else if (promoBannerEl && promoQuickEl) {
+        promoBannerEl.textContent = lang === 'en' ? '🎁 Have a promo code? Enter below' : lang === 'zh' ? '🎁 有优惠码？请在下方输入' : '🎁 มีโค้ดส่วนลด? กรอกใช้งานด้านล่างได้เลย';
+        promoQuickEl.style.display = 'none';
+      }
+
       var promoStatusEl = document.getElementById('promoAppliedStatus');
       if (m.promo) {
         promoStatusEl.style.display = 'block';
@@ -1809,16 +1891,27 @@
         promoStatusEl.style.display = 'none';
       }
 
-      var allDaysTotal = 0;
-      state.days.forEach(function (d) { allDaysTotal += calculateDayMetrics(d).grandTotal; });
-      var perPax = Math.round(allDaysTotal / state.pax);
+      var allDaysCarTotal = 0;
+      var allDaysTicketTotal = 0;
+      state.days.forEach(function (d) {
+        var dm = calculateDayMetrics(d);
+        allDaysCarTotal += dm.carTotal;
+        allDaysTicketTotal += dm.ticketTotal;
+      });
+      var carPerPax = Math.round(allDaysCarTotal / state.pax);
+      var ticketPerPax = Math.round(allDaysTicketTotal / state.pax);
 
       var paxUnit = lang === 'en' ? ' / pax' : lang === 'zh' ? ' / 人' : ' / ท่าน';
       var hrUnit = lang === 'en' ? ' hrs' : lang === 'zh' ? ' 小时' : ' ชม.';
       var minUnit = lang === 'en' ? ' min' : lang === 'zh' ? ' 分钟' : ' นาที';
       var stopUnit = lang === 'en' ? ' stops' : lang === 'zh' ? ' 个景点' : ' จุด';
 
-      document.getElementById('perPersonPrice').textContent = '฿' + perPax.toLocaleString() + paxUnit;
+      document.getElementById('perPersonPrice').textContent = '฿' + allDaysCarTotal.toLocaleString();
+      document.getElementById('priceSubCaption').textContent = lang === 'en'
+        ? ('Net Private Vehicle + Driver (~฿' + carPerPax.toLocaleString() + paxUnit + ' • Excludes gate tickets)')
+        : lang === 'zh'
+        ? ('净包车含司机费用（约 ฿' + carPerPax.toLocaleString() + paxUnit + ' • 不含景点门票）')
+        : ('ค่ารถพร้อมคนขับสุทธิ (เฉลี่ย ~฿' + carPerPax.toLocaleString() + paxUnit + ' • ไม่รวมค่าตั๋วเข้าชมหน้างาน)');
       document.getElementById('statTotalHours').textContent = m.totalHours + hrUnit;
       document.getElementById('statDriveMins').textContent = m.driveMins + minUnit;
       document.getElementById('statStops').textContent = m.stops + stopUnit;
@@ -1827,16 +1920,22 @@
         ? (lang === 'en' ? 'Half-Day 5h' : lang === 'zh' ? '半日5小时' : 'ครึ่งวัน 5 ชม.')
         : (lang === 'en' ? 'Full-Day 10h' : lang === 'zh' ? '全天10小时' : 'เต็มวัน 10 ชม.');
 
+      var secVehicleLbl = lang === 'en'
+        ? '🚗 1. Vehicle & Driver Fee (Pay to Driver / Wise)'
+        : lang === 'zh'
+        ? '🚗 1. 包车与司机费用（支付给司机 / Wise 定金）'
+        : '🚗 1. ค่าบริการรถพร้อมคนขับ (จ่ายให้คนขับ / มัดจำผ่าน Wise)';
       var bdRows = [
-        '<div class="bd-row"><span>1. ' + getVehicleDisplayName() + ' (' + durShort + ')</span><span>฿' + m.anchorCarBase.toLocaleString() + '</span></div>'
+        '<div class="bd-section-lbl">' + secVehicleLbl + '</div>',
+        '<div class="bd-row"><span>• ' + getVehicleDisplayName() + ' (' + durShort + ')</span><span>฿' + m.anchorCarBase.toLocaleString() + '</span></div>'
       ];
       if (m.promo && m.carDiscount > 0) {
         var discLbl = lang === 'en'
-          ? '2. Promo ' + m.promo.code + ' (-' + m.promo.discountPercent + '% vehicle only)'
+          ? '• Promo ' + m.promo.code + ' (-' + m.promo.discountPercent + '% vehicle only)'
           : lang === 'zh'
-          ? '2. 优惠码 ' + m.promo.code + '（仅包车减 ' + m.promo.discountPercent + '%）'
-          : '2. ส่วนลดโค้ด ' + m.promo.code + ' (-' + m.promo.discountPercent + '% เฉพาะค่ารถ)';
-        var netLbl = lang === 'en' ? '   ↳ Net Vehicle Rate' : lang === 'zh' ? '   ↳ 折后包车净价' : '   ↳ ค่ารถสุทธิหลังหักส่วนลด';
+          ? '• 优惠码 ' + m.promo.code + '（仅包车减 ' + m.promo.discountPercent + '%）'
+          : '• ส่วนลดโค้ด ' + m.promo.code + ' (-' + m.promo.discountPercent + '% เฉพาะค่ารถ)';
+        var netLbl = lang === 'en' ? '   ↳ Net Vehicle Base' : lang === 'zh' ? '   ↳ 折后包车净价' : '   ↳ ค่ารถสุทธิหลังหักส่วนลด';
         bdRows.push('<div class="bd-row discount"><span>' + discLbl + '</span><span>-฿' + m.carDiscount.toLocaleString() + '</span></div>');
         bdRows.push('<div class="bd-row"><span>' + netLbl + '</span><span>฿' + m.netCarBase.toLocaleString() + '</span></div>');
       }
@@ -1851,27 +1950,38 @@
           : '• ค่าล่วงเวลา OT (' + m.otHours + ' ชม. × ฿' + CMS.pricing.overtimePerHour + ')';
         bdRows.push('<div class="bd-row surcharge"><span>' + otLbl + '</span><span>+฿' + m.otFee.toLocaleString() + '</span></div>');
       }
-      var ticketLbl = lang === 'en'
-        ? '• Est. Attraction Tickets (' + state.pax + ' pax • ' + (state.ticketType === 'thai' ? 'Thai' : 'Foreign') + ')'
+      var carTotalLbl = lang === 'en'
+        ? 'Net Vehicle Total (' + state.days.length + ' day' + (state.days.length > 1 ? 's' : '') + ')'
         : lang === 'zh'
-        ? '• 景点门票总计（' + state.pax + '人 • ' + (state.ticketType === 'thai' ? '本地票' : '外籍票') + '）'
-        : '• ค่าบัตรเข้าชมสถานที่รวม (' + state.pax + ' ท่าน • ' + (state.ticketType === 'thai' ? 'เรตไทย' : 'ต่างชาติ') + ')';
-      var grandLbl = lang === 'en'
-        ? 'Grand Total (' + state.days.length + ' day' + (state.days.length > 1 ? 's' : '') + ' • ' + state.pax + ' pax)'
-        : lang === 'zh'
-        ? '预估总计（' + state.days.length + '天 • ' + state.pax + '人）'
-        : 'ยอดรวมทั้งหมด (' + state.days.length + ' วัน • ' + state.pax + ' ท่าน)';
-      bdRows.push('<div class="bd-row"><span>' + ticketLbl + '</span><span>฿' + m.ticketTotal.toLocaleString() + '</span></div>');
-      bdRows.push('<div class="bd-row total"><span>' + grandLbl + '</span><span>฿' + allDaysTotal.toLocaleString() + '</span></div>');
+        ? '包车费用合计（' + state.days.length + '天）'
+        : 'รวมค่าบริการรถสุทธิ (' + state.days.length + ' วัน)';
+      bdRows.push('<div class="bd-row total"><span>' + carTotalLbl + '</span><span>฿' + allDaysCarTotal.toLocaleString() + '</span></div>');
       document.getElementById('breakdownBox').innerHTML = bdRows.join('');
 
-      document.getElementById('btnCopyLabel').textContent = lang === 'en'
-        ? ('Copy Full Trip Plan (Total: ฿' + allDaysTotal.toLocaleString() + ')')
-        : lang === 'zh'
-        ? ('复制完整行程单（总计: ฿' + allDaysTotal.toLocaleString() + '）')
-        : ('คัดลอกแผนทริปทั้งหมด (รวมสุทธิ: ฿' + allDaysTotal.toLocaleString() + ')');
+      var tgTitleEl = document.getElementById('ticketGateTitle');
+      var tgTotalEl = document.getElementById('ticketGateTotal');
+      var tgNoteEl = document.getElementById('ticketGateNote');
+      if (tgTitleEl && tgTotalEl && tgNoteEl) {
+        tgTitleEl.textContent = lang === 'en'
+          ? ('🎟️ 2. Est. Gate Tickets (' + state.pax + ' pax • ' + (state.ticketType === 'thai' ? 'Thai' : 'Foreign') + ')')
+          : lang === 'zh'
+          ? ('🎟️ 2. 景区门票预估（' + state.pax + '人 • ' + (state.ticketType === 'thai' ? '本地票' : '外籍票') + '）')
+          : ('🎟️ 2. ประมาณการค่าบัตรเข้าชม (' + state.pax + ' ท่าน • ' + (state.ticketType === 'thai' ? 'เรตไทย' : 'ต่างชาติ') + ')');
+        tgTotalEl.textContent = '฿' + allDaysTicketTotal.toLocaleString();
+        tgNoteEl.textContent = lang === 'en'
+          ? ('Guest pays directly at attraction ticket booths (~฿' + ticketPerPax.toLocaleString() + '/pax). Not included in vehicle rate or deposit.')
+          : lang === 'zh'
+          ? ('游客在景区售票处自行购买支付（约 ฿' + ticketPerPax.toLocaleString() + '/人），不包含在包车费与定金内。')
+          : ('ลูกค้าจ่ายเองหน้างาน ณ จุดขายบัตรสถานที่ (เฉลี่ย ~฿' + ticketPerPax.toLocaleString() + '/ท่าน) ไม่รวมในค่ารถและไม่คิดมัดจำ');
+      }
 
-      renderWiseBox(allDaysTotal);
+      document.getElementById('btnCopyLabel').textContent = lang === 'en'
+        ? ('Copy Full Trip Plan (Vehicle: ฿' + allDaysCarTotal.toLocaleString() + ')')
+        : lang === 'zh'
+        ? ('复制完整行程单（包车费: ฿' + allDaysCarTotal.toLocaleString() + '）')
+        : ('คัดลอกแผนทริปทั้งหมด (ค่ารถ: ฿' + allDaysCarTotal.toLocaleString() + ')');
+
+      renderWiseBox(allDaysCarTotal);
 
       if (activeDriver) {
         var shortName = activeDriver.name.split(' ')[0];
@@ -1950,16 +2060,16 @@
           : (info.cfg.value + '% ' + (lang === 'en' ? 'Deposit' : lang === 'zh' ? '定金' : 'มัดจำ'));
       }
       document.getElementById('wiseDepositLbl').textContent = lang === 'en'
-        ? 'Deposit Due Now:'
+        ? 'Vehicle Deposit Now:'
         : lang === 'zh'
-        ? '需付定金:'
-        : 'ยอดมัดจำตอนนี้:';
+        ? '需付包车定金:'
+        : 'ยอดมัดจำค่ารถตอนนี้:';
       document.getElementById('wiseDepositAmount').textContent = '฿' + info.deposit.toLocaleString();
       document.getElementById('wiseBalanceText').textContent = (lang === 'en'
-        ? 'Balance on trip day: ฿'
+        ? 'Balance to driver on trip day: ฿'
         : lang === 'zh'
-        ? '行程当天尾款: ฿'
-        : 'คงเหลือจ่ายวันเดินทาง: ฿') + info.balance.toLocaleString();
+        ? '行程当天付司机尾款: ฿'
+        : 'คงเหลือจ่ายคนขับวันเดินทาง: ฿') + info.balance.toLocaleString();
       document.getElementById('wiseIdDisplay').textContent = 'Wise ID: ' + formatWiseDisplayId(info.cfg.rawId);
       document.getElementById('btnWisePayLabel').textContent = lang === 'en'
         ? ('Pay ฿' + info.deposit.toLocaleString() + ' Deposit via Wise')
@@ -1998,26 +2108,35 @@
     }
 
     function buildBookingText() {
-      var allDaysTotal = 0;
+      var allDaysCarTotal = 0;
+      var allDaysTicketTotal = 0;
+      var travelDateEl = document.getElementById('travelDate');
+      var travelDateStr = travelDateEl && travelDateEl.value ? travelDateEl.value : '-';
       var lines = [
         '🧩 BOOKWITHBOOK.COM — CHIANG MAI JIGSAW TOUR',
         activeDriver ? ('🚘 Driver: ' + activeDriver.name + ' (' + activeDriver.plate + ')') : '🌐 BookWithBook.com',
+        '📅 Travel Date: ' + travelDateStr,
         '👥 Guests: ' + state.pax + ' | Vehicle: ' + getVehicleDisplayName(),
         '🕒 Pickup: ' + document.getElementById('pickupTime').value + ' @ ' + document.getElementById('pickupLoc').value,
-        '🎟️ Ticket Rate: ' + (state.ticketType === 'thai' ? 'Thai Resident' : 'Foreigner'),
+        '🎟️ Ticket Rate: ' + (state.ticketType === 'thai' ? 'Thai Resident' : 'Foreigner') + ' (Guest pays directly at gate)',
         state.appliedPromoCode ? ('🎁 Promo Code: ' + state.appliedPromoCode + ' (Vehicle discount)') : null,
         '--------------------------------'
       ].filter(Boolean);
 
       state.days.forEach(function (d, idx) {
         var dm = calculateDayMetrics(d);
-        allDaysTotal += dm.grandTotal;
-        lines.push('📅 Day ' + (idx + 1) + ' (' + dm.startClockStr + '–' + dm.endClockStr + ' | ' + dm.totalHours + 'h | ฿' + dm.grandTotal.toLocaleString() + '):');
+        allDaysCarTotal += dm.carTotal;
+        allDaysTicketTotal += dm.ticketTotal;
+        lines.push('📅 Day ' + (idx + 1) + ' (' + dm.startClockStr + '–' + dm.endClockStr + ' | ' + dm.totalHours + 'h | Vehicle: ฿' + dm.carTotal.toLocaleString() + '):');
         if (d.length === 0) lines.push('   - (No stops selected)');
         d.forEach(function (s, i) {
           var a = CMS.attractions.find(function (x) { return x.id === s.id; });
           var sc = dm.slotSchedules[i];
-          if (a) lines.push('   ' + (i + 1) + '. [' + (sc ? sc.arriveStr + '-' + sc.departStr : '') + '] ' + a.name.th + ' / ' + a.name.en + ' (' + s.duration + ' min)');
+          if (a) {
+            var fee = state.ticketType === 'thai' ? a.feeThai : a.feeForeign;
+            var feeNote = fee > 0 ? (' [Gate ticket: ฿' + fee + '/pax]') : ' [Free entry]';
+            lines.push('   ' + (i + 1) + '. [' + (sc ? sc.arriveStr + '-' + sc.departStr : '') + '] ' + a.name.th + ' / ' + a.name.en + ' (' + s.duration + ' min)' + feeNote);
+          }
         });
         if (dm.carDiscount > 0) lines.push('   • Promo ' + dm.promo.code + ' (-' + dm.promo.discountPercent + '%): -฿' + dm.carDiscount.toLocaleString());
         if (dm.zoneFee > 0) lines.push('   • ' + dm.zoneFeeReason + ': +฿' + dm.zoneFee.toLocaleString());
@@ -2025,10 +2144,11 @@
       });
 
       lines.push('--------------------------------');
-      lines.push('💰 Est. Total: ฿' + allDaysTotal.toLocaleString() + ' (~฿' + Math.round(allDaysTotal / state.pax).toLocaleString() + '/pax)');
-      var wiseInfo = computeWiseDeposit(allDaysTotal);
+      lines.push('🚗 Vehicle Total (Pay to driver): ฿' + allDaysCarTotal.toLocaleString() + ' (~฿' + Math.round(allDaysCarTotal / state.pax).toLocaleString() + '/pax)');
+      lines.push('🎟️ Est. Attraction Tickets (Guest pays at gate): ฿' + allDaysTicketTotal.toLocaleString() + ' (~฿' + Math.round(allDaysTicketTotal / state.pax).toLocaleString() + '/pax)');
+      var wiseInfo = computeWiseDeposit(allDaysCarTotal);
       if (wiseInfo.cfg.enabled && wiseInfo.deposit > 0) {
-        lines.push('💙 Wise Deposit: ฿' + wiseInfo.deposit.toLocaleString() + ' (Balance on trip day: ฿' + wiseInfo.balance.toLocaleString() + ')');
+        lines.push('💙 Wise Deposit (Vehicle): ฿' + wiseInfo.deposit.toLocaleString() + ' | Balance to driver on trip day: ฿' + wiseInfo.balance.toLocaleString());
         lines.push('🔗 Wise ID: ' + formatWiseDisplayId(wiseInfo.cfg.rawId));
         var refEl = document.getElementById('wiseTransferRef');
         var wiseRef = refEl ? refEl.value.trim() : '';
