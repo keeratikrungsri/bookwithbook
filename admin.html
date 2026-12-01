@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS v6.0 Full Production — BookWithBook.com</title>
+  <script src="cms-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt', sans-serif; background: #F6F4EF; color: #1C2522; margin: 0; padding: 20px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid #E2DFD7; border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    h1, h2 { color: #063A2C; margin-top: 0; }
+    input, select, textarea {
+      padding: 8px 12px; border: 1px solid #D1D5DB; border-radius: 9px;
+      font-family: inherit; width: 100%; box-sizing: border-box; font-size: 0.88rem;
+    }
+    label { display: block; font-size: 0.8rem; font-weight: 700; color: #4B5563; margin-bottom: 4px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .btn {
+      background: #065F46; color: #fff; border: none; padding: 10px 16px; border-radius: 10px;
+      font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.88rem;
+    }
+    .btn-amber { background: #D97706; color: #fff; }
+    .btn-red { background: #DC2626; color: #fff; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 10px 16px; border-radius: 11px; border: 1px solid #E2DFD7;
+      background: #fff; font-weight: 700; cursor: pointer; font-family: inherit; color: #063A2C;
+    }
+    .tab-btn.active { background: #063A2C; color: #FBBF24; border-color: #063A2C; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.85rem; }
+    th, td { border-bottom: 1px solid #E5E7EB; padding: 9px 8px; text-align: left; vertical-align: top; }
+    th { background: #E6F4EF; color: #063A2C; }
+    .thumb-mini { width: 54px; height: 40px; object-fit: cover; border-radius: 6px; margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="loginBox" style="max-width:400px; margin-top:80px;">
+    <div class="card">
+      <h2>🔐 BookWithBook Admin CMS v6.0</h2>
+      <p style="font-size:0.88rem; color:#57605C;">กรอกรหัส PIN เพื่อจัดการระบบหลังบ้านทั้งหมด (ค่าเริ่มต้น: 2026)</p>
+      <input type="password" id="pinInput" placeholder="PIN (2026)" style="margin-bottom:12px;" />
+      <button class="btn" style="width:100%;" onclick="checkPin()">เข้าสู่ระบบหลังบ้าน</button>
+    </div>
+  </div>
+
+  <div class="wrap" id="adminPanel" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+      <h1>🧩 BookWithBook.com — Admin CMS v6.0 (Full System)</h1>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="index.html" target="_blank" class="btn" style="text-decoration:none; background:#1C2522;">🌐 เปิดหน้าเว็บหลัก (57 จุด)</a>
+        <button class="btn btn-amber" onclick="exportConfig()">💾 Export cms-config.js (พร้อมดีพลอย)</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('tabDrivers', this)">🚘 1. คนขับ & ลิงก์ QR (?d=slug)</button>
+      <button class="tab-btn" onclick="openTab('tabPricing', this)">💰 2. ราคารถ 3 ไทป์ & อัปราคา (+20%)</button>
+      <button class="tab-btn" onclick="openTab('tabPromos', this)">🎁 3. โค้ดส่วนลด (-25% เฉพาะค่ารถ)</button>
+      <button class="tab-btn" onclick="openTab('tabSpots', this)">🧩 4. คลังสถานที่ (57 จุด) & รูปภาพ</button>
+      <button class="tab-btn" onclick="openTab('tabReviews', this)">⭐ 5. รีวิวลูกค้า</button>
+    </div>
+
+    <!-- TAB 1: DRIVERS -->
+    <div id="tabDrivers" class="tab-pane active">
+      <div class="card">
+        <h2>🚘 จัดการสมาชิกคนขับ & ลิงก์ QR ส่วนตัว (?d=slug)</h2>
+        <div class="grid-3" style="margin-top:10px;">
+          <div><label>รหัสลิงก์ภาษาอังกฤษ (Slug)</label><input id="dSlug" placeholder="เช่น somchai" /></div>
+          <div><label>ชื่อคนขับ (ชื่อเล่น)</label><input id="dName" placeholder="เช่น พี่สมชาย (Somchai)" /></div>
+          <div><label>รุ่นรถ & จำนวนที่นั่ง</label><input id="dCar" placeholder="เช่น Toyota Fortuner (SUV 5-6 ที่นั่ง)" /></div>
+          <div><label>ทะเบียนรถ</label><input id="dPlate" placeholder="เช่น ขก 8899 เชียงใหม่" /></div>
+          <div><label>เบอร์ WhatsApp (ขึ้นต้น 66)</label><input id="dWa" placeholder="เช่น 66812345678" /></div>
+          <div><label>LINE ID / URL</label><input id="dLine" placeholder="เช่น @007ehjdu หรือ line_id" /></div>
+          <div><label>WeChat ID</label><input id="dWechat" placeholder="เช่น somchai_cnx" /></div>
+          <div><label>ภาษาที่สื่อสารได้</label><input id="dLang" value="ไทย / English" /></div>
+        </div>
+        <button class="btn" style="margin-top:12px;" onclick="addDriver()">+ บันทึกและสร้างลิงก์คนขับ</button>
+
+        <table>
+          <thead>
+            <tr><th>Slug</th><th>ชื่อคนขับ</th><th>รถ & ทะเบียน</th><th>WhatsApp / LINE / WeChat</th><th>จัดการ</th></tr>
+          </thead>
+          <tbody id="driverTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: PRICING & ANCHOR MARKUP -->
+    <div id="tabPricing" class="tab-pane">
+      <div class="card">
+        <h2>💰 ตั้งค่าโครงสร้างราคารถ 3 ไทป์ & อัปราคาหลอก (+20%)</h2>
+        <p style="font-size:0.84rem; color:#57605C;">ระบบจะนำราคาตั้งต้นมาบวก <strong>Anchor Markup (+20%)</strong> เป็นราคาหน้าเว็บ และเมื่อลูกค้าใส่โค้ดส่วนลด <strong>-25%</strong> จะลดเฉพาะค่าเช่ารถกลับมาใกล้เคียงราคาจริง</p>
+        <div class="grid-4" style="margin-top:12px;">
+          <div><label>1. รถส่วนตัว (1–4 ที่นั่ง)</label><input type="number" id="pSedan" /></div>
+          <div><label>2. รถ SUV (5–6 ที่นั่ง)</label><input type="number" id="pSuv" /></div>
+          <div><label>3. รถตู้ VIP (7–10 ที่นั่ง)</label><input type="number" id="pVan" /></div>
+          <div><label>อัปราคาหลอกหน้าเว็บ (%)</label><input type="number" id="pAnchor" /></div>
+        </div>
+        <div class="grid-4" style="margin-top:12px;">
+          <div><label>ตัวคูณครึ่งวัน (0.65 = 65%)</label><input type="number" step="0.05" id="pHalf" /></div>
+          <div><label>ค่าล่วงเวลา OT (บาท/ชม.)</label><input type="number" id="pOt" /></div>
+          <div><label>ค่าข้ามโซนคนละทิศ (บาท)</label><input type="number" id="pNear" /></div>
+          <div><label>ค่าโซนไกล อินทนนท์/เชียงราย</label><input type="number" id="pFar" /></div>
+        </div>
+        <button class="btn" style="margin-top:14px;" onclick="savePricing()">💾 บันทึกโครงสร้างราคา</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: PROMO CODES -->
+    <div id="tabPromos" class="tab-pane">
+      <div class="card">
+        <h2>🎁 จัดการโค้ดส่วนลด (ลดเฉพาะค่าเช่ารถเท่านั้น)</h2>
+        <div class="grid-3" style="margin-top:10px;">
+          <div><label>รหัสโค้ดส่วนลด (ตัวพิมพ์ใหญ่)</label><input id="prCode" placeholder="เช่น DEC25" /></div>
+          <div><label>ส่วนลดเฉพาะค่ารถ (%)</label><input type="number" id="prPct" value="25" /></div>
+          <div><label>ข้อความโปรโมชัน (ไทย)</label><input id="prLabelTh" placeholder="โปรโมชันเดือนธันวาคม: ลดเฉพาะค่ารถ 25%" /></div>
+        </div>
+        <button class="btn" style="margin-top:12px;" onclick="addPromo()">+ เพิ่มโค้ดส่วนลด</button>
+
+        <table>
+          <thead>
+            <tr><th>โค้ดส่วนลด</th><th>ส่วนลดค่ารถ</th><th>คำอธิบาย</th><th>สถานะ / จัดการ</th></tr>
+          </thead>
+          <tbody id="promoTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: ATTRACTIONS & PHOTO UPLOADER -->
+    <div id="tabSpots" class="tab-pane">
+      <div class="card">
+        <h2>🧩 เพิ่ม / แก้ไขสถานที่ท่องเที่ยว & อัปโหลดรูปจริง</h2>
+        <div class="grid-3">
+          <div><label>ID ภาษาอังกฤษ (ห้ามซ้ำ)</label><input id="sId" placeholder="เช่น new-cafe-cnx" /></div>
+          <div>
+            <label>โซนพื้นที่ (Zone)</label>
+            <select id="sZone">
+              <option value="Doi Suthep & Old City|ดอยสุเทพ & ตัวเมือง">ดอยสุเทพ & ตัวเมือง</option>
+              <option value="Mae Rim & Samoeng|แม่ริม & สะเมิง">แม่ริม & สะเมิง</option>
+              <option value="Mae Taeng & Chiang Dao|แม่แตง & เชียงดาว">แม่แตง & เชียงดาว</option>
+              <option value="Doi Inthanon & Chom Thong|ดอยอินทนนท์ & จอมทอง">ดอยอินทนนท์ & จอมทอง</option>
+              <option value="Mae On & San Kamphaeng|แม่ออน & สันกำแพง">แม่ออน & สันกำแพง</option>
+              <option value="Hang Dong & South|หางดง & โซนใต้">หางดง & โซนใต้</option>
+              <option value="Nimman & City Lifestyle|นิมมาน & ไลฟ์สไตล์ในเมือง">นิมมาน & ไลฟ์สไตล์ในเมือง</option>
+              <option value="Chiang Rai Day Trip|เชียงราย (ไป-กลับ 1 วัน)">เชียงราย (ไป-กลับ 1 วัน)</option>
+            </select>
+          </div>
+          <div><label>เวลาเที่ยว (นาที) / เวลาขับรถ (นาที)</label>
+            <div class="grid-2"><input type="number" id="sDur" value="60" /><input type="number" id="sDrv" value="35" /></div>
+          </div>
+          <div><label>ชื่อสถานที่ (ไทย)</label><input id="sNameTh" placeholder="ชื่อภาษาไทย" /></div>
+          <div><label>ชื่อสถานที่ (English)</label><input id="sNameEn" placeholder="English Name" /></div>
+          <div><label>ชื่อสถานที่ (中文)</label><input id="sNameZh" placeholder="中文名称" /></div>
+          <div><label>ค่าเข้าชม (ไทย / ต่างชาติ)</label>
+            <div class="grid-2"><input type="number" id="sFeeTh" value="0" /><input type="number" id="sFeeEn" value="0" /></div>
+          </div>
+          <div><label>เกร็ดน่ารู้ "รู้หรือไม่?" (ไทย)</label><input id="sFactTh" placeholder="รู้หรือไม่? ..." /></div>
+          <div><label>อัปโหลดรูปภาพจริง (ย่อขนาดอัตโนมัติ)</label><input type="file" id="sPhotoFile" accept="image/*" multiple onchange="handlePhotoUpload(event)" /></div>
+        </div>
+        <div id="uploadedPreview" style="margin-top:8px;"></div>
+        <button class="btn" style="margin-top:12px;" onclick="saveAttraction()">💾 บันทึกสถานที่ลงคลัง</button>
+
+        <h3 style="margin-top:20px; color:#063A2C;">รายการสถานที่ทั้งหมดในระบบ (<span id="totalSpotCnt">0</span> จุด)</h3>
+        <table>
+          <thead><tr><th>ID</th><th>โซน</th><th>ชื่อสถานที่</th><th>เวลา/ค่าเข้า</th><th>จัดการ</th></tr></thead>
+          <tbody id="spotTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 5: REVIEWS -->
+    <div id="tabReviews" class="tab-pane">
+      <div class="card">
+        <h2>⭐ จัดการรีวิวลูกค้าจริง</h2>
+        <div class="grid-3">
+          <div><label>ชื่อผู้รีวิว</label><input id="rName" placeholder="เช่น คุณกานต์ (กรุงเทพฯ)" /></div>
+          <div><label>คะแนนดาว (1-5)</label><input type="number" id="rRating" value="5" min="1" max="5" /></div>
+          <div><label>ข้อความรีวิว</label><input id="rText" placeholder="รถสะอาด คนขับสุภาพมากครับ..." /></div>
+        </div>
+        <button class="btn" style="margin-top:12px;" onclick="addReview()">+ เพิ่มรีวิว</button>
+        <table>
+          <thead><tr><th>ชื่อผู้รีวิว</th><th>ดาว</th><th>ข้อความ</th><th>ลบ</th></tr></thead>
+          <tbody id="reviewTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let CMS = JSON.parse(JSON.stringify(window.DEFAULT_CMS_CONFIG));
+    try {
+      const saved = localStorage.getItem('jigsaw_cms_override_v60');
+      if (saved) CMS = Object.assign(CMS, JSON.parse(saved));
+    } catch (e) {}
+
+    let tempUploadedPhotos = [];
+
+    function checkPin() {
+      if (document.getElementById('pinInput').value === '2026') {
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        renderAllAdmin();
+      } else {
+        alert('รหัส PIN ไม่ถูกต้อง');
+      }
+    }
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function saveLocal() {
+      localStorage.setItem('jigsaw_cms_override_v60', JSON.stringify(CMS));
+    }
+
+    // Drivers
+    function addDriver() {
+      const slug = document.getElementById('dSlug').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      const name = document.getElementById('dName').value.trim();
+      if (!slug || !name) return alert('กรุณากรอก Slug และชื่อคนขับ');
+      CMS.drivers[slug] = {
+        id: slug,
+        name,
+        carModel: document.getElementById('dCar').value.trim() || 'Private Car',
+        plate: document.getElementById('dPlate').value.trim() || '-',
+        languages: document.getElementById('dLang').value.trim() || 'ไทย / English',
+        whatsapp: document.getElementById('dWa').value.trim() || '66812345678',
+        lineId: document.getElementById('dLine').value.trim() || CMS.brand.lineOA,
+        wechat: document.getElementById('dWechat').value.trim() || '',
+        active: true
+      };
+      saveLocal();
+      renderDrivers();
+    }
+    function toggleDriver(slug) { CMS.drivers[slug].active = !CMS.drivers[slug].active; saveLocal(); renderDrivers(); }
+    function copyDriverLink(slug) {
+      const url = `https://bookwithbook.com/?d=${slug}`;
+      navigator.clipboard.writeText(url);
+      alert('คัดลอกลิงก์แล้ว: ' + url);
+    }
+    function renderDrivers() {
+      document.getElementById('driverTableBody').innerHTML = Object.values(CMS.drivers).map(d => `
+        <tr>
+          <td><strong>${d.id}</strong></td>
+          <td>${d.name}</td>
+          <td>${d.carModel}<br><small>${d.plate}</small></td>
+          <td>WA: ${d.whatsapp}<br>LINE: ${d.lineId || '-'}<br>WC: ${d.wechat || '-'}</td>
+          <td>
+            <button class="btn" style="padding:4px 9px; font-size:0.76rem;" onclick="copyDriverLink('${d.id}')">📋 ลิงก์</button>
+            <button class="btn" style="padding:4px 9px; font-size:0.76rem; background:${d.active ? '#16A34A' : '#DC2626'};" onclick="toggleDriver('${d.id}')">${d.active ? 'ใช้งานอยู่' : 'ระงับ'}</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Pricing
+    function loadPricingForm() {
+      document.getElementById('pSedan').value = CMS.pricing.sedanBase;
+      document.getElementById('pSuv').value = CMS.pricing.suvBase;
+      document.getElementById('pVan').value = CMS.pricing.vanBase;
+      document.getElementById('pAnchor').value = (CMS.pricing.anchorMarkupPercent !== undefined && CMS.pricing.anchorMarkupPercent !== null) ? CMS.pricing.anchorMarkupPercent : 20;
+      document.getElementById('pHalf').value = CMS.pricing.halfDayMultiplier;
+      document.getElementById('pOt').value = CMS.pricing.overtimePerHour;
+      document.getElementById('pNear').value = CMS.pricing.crossZoneNear;
+      document.getElementById('pFar').value = CMS.pricing.crossZoneFar;
+    }
+    function savePricing() {
+      CMS.pricing.sedanBase = Number(document.getElementById('pSedan').value) || 2200;
+      CMS.pricing.suvBase = Number(document.getElementById('pSuv').value) || 2700;
+      CMS.pricing.vanBase = Number(document.getElementById('pVan').value) || 3200;
+      CMS.pricing.anchorMarkupPercent = Number(document.getElementById('pAnchor').value) || 0;
+      CMS.pricing.halfDayMultiplier = Number(document.getElementById('pHalf').value) || 0.65;
+      CMS.pricing.overtimePerHour = Number(document.getElementById('pOt').value) || 350;
+      CMS.pricing.crossZoneNear = Number(document.getElementById('pNear').value) || 800;
+      CMS.pricing.crossZoneFar = Number(document.getElementById('pFar').value) || 1000;
+      saveLocal();
+      alert('บันทึกโครงสร้างราคาและ Anchor Markup เรียบร้อย!');
+    }
+
+    // Promos
+    function addPromo() {
+      const code = document.getElementById('prCode').value.trim().toUpperCase();
+      const pct = Number(document.getElementById('prPct').value) || 25;
+      const lbl = document.getElementById('prLabelTh').value.trim() || `โค้ดส่วนลด ${code}: ลดเฉพาะค่ารถ ${pct}%`;
+      if (!code) return alert('กรุณากรอกรหัสโค้ดส่วนลด');
+      CMS.promoCodes = CMS.promoCodes || [];
+      CMS.promoCodes.push({
+        code, discountPercent: pct, applyTo: 'vehicle_only', active: true,
+        label: { th: lbl, en: `${code}: ${pct}% OFF Vehicle Only`, zh: `${code}: 仅包车立减${pct}%` }
+      });
+      saveLocal();
+      renderPromos();
+    }
+    function togglePromo(idx) { CMS.promoCodes[idx].active = !CMS.promoCodes[idx].active; saveLocal(); renderPromos(); }
+    function deletePromo(idx) { CMS.promoCodes.splice(idx, 1); saveLocal(); renderPromos(); }
+    function renderPromos() {
+      document.getElementById('promoTableBody').innerHTML = (CMS.promoCodes || []).map((p, idx) => `
+        <tr>
+          <td><strong>${p.code}</strong></td>
+          <td>-${p.discountPercent}% (เฉพาะค่ารถ)</td>
+          <td>${(p.label && p.label.th) ? p.label.th : ''}</td>
+          <td>
+            <button class="btn" style="padding:4px 9px; font-size:0.76rem; background:${p.active ? '#16A34A' : '#6B7280'};" onclick="togglePromo(${idx})">${p.active ? 'เปิดใช้งาน' : 'ปิดอยู่'}</button>
+            <button class="btn btn-red" style="padding:4px 9px; font-size:0.76rem;" onclick="deletePromo(${idx})">ลบ</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Attractions & Photo Resize
+    function handlePhotoUpload(e) {
+      const files = Array.from(e.target.files || []);
+      tempUploadedPhotos = [];
+      const preview = document.getElementById('uploadedPreview');
+      preview.innerHTML = '';
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 800;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            tempUploadedPhotos.push(dataUrl);
+            preview.innerHTML += `<img src="${dataUrl}" class="thumb-mini" />`;
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function saveAttraction() {
+      const id = document.getElementById('sId').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      const th = document.getElementById('sNameTh').value.trim();
+      if (!id || !th) return alert('กรุณากรอก ID และชื่อสถานที่ภาษาไทย');
+      const [zone, zoneTh] = document.getElementById('sZone').value.split('|');
+      const existingIdx = CMS.attractions.findIndex(a => a.id === id);
+      const photos = tempUploadedPhotos.length > 0
+        ? tempUploadedPhotos
+        : (existingIdx >= 0 ? CMS.attractions[existingIdx].photos : ["https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80"]);
+      const obj = {
+        id, zone, zoneTh,
+        name: { th, en: document.getElementById('sNameEn').value.trim() || th, zh: document.getElementById('sNameZh').value.trim() || th },
+        duration: Number(document.getElementById('sDur').value) || 60,
+        driveMins: Number(document.getElementById('sDrv').value) || 35,
+        feeThai: Number(document.getElementById('sFeeTh').value) || 0,
+        feeForeign: Number(document.getElementById('sFeeEn').value) || 0,
+        ethical: false,
+        farZone: (zone.includes('Inthanon') || zone.includes('Chiang Rai')),
+        fact: { th: document.getElementById('sFactTh').value.trim() || th, en: th, zh: th },
+        photos
+      };
+      if (existingIdx >= 0) CMS.attractions[existingIdx] = obj;
+      else CMS.attractions.unshift(obj);
+      tempUploadedPhotos = [];
+      saveLocal();
+      renderSpots();
+      alert('บันทึกสถานที่เรียบร้อย!');
+    }
+
+    function deleteSpot(idx) {
+      if (!confirm('ลบสถานที่นี้ออกจากคลัง?')) return;
+      CMS.attractions.splice(idx, 1);
+      saveLocal();
+      renderSpots();
+    }
+
+    function renderSpots() {
+      document.getElementById('totalSpotCnt').textContent = CMS.attractions.length;
+      document.getElementById('spotTableBody').innerHTML = CMS.attractions.map((s, idx) => `
+        <tr>
+          <td><code>${s.id}</code></td>
+          <td>${s.zoneTh}</td>
+          <td><strong>${s.name.th}</strong><br><small>${s.name.en}</small></td>
+          <td>${s.duration} นาที | ฿${s.feeThai}/฿${s.feeForeign}</td>
+          <td><button class="btn btn-red" style="padding:4px 8px; font-size:0.75rem;" onclick="deleteSpot(${idx})">ลบ</button></td>
+        </tr>
+      `).join('');
+    }
+
+    // Reviews
+    function addReview() {
+      const name = document.getElementById('rName').value.trim();
+      const text = document.getElementById('rText').value.trim();
+      if (!name || !text) return alert('กรุณากรอกชื่อและข้อความรีวิว');
+      CMS.reviews.unshift({ name, rating: Number(document.getElementById('rRating').value) || 5, text });
+      saveLocal();
+      renderReviewsAdmin();
+    }
+    function deleteReview(idx) { CMS.reviews.splice(idx, 1); saveLocal(); renderReviewsAdmin(); }
+    function renderReviewsAdmin() {
+      document.getElementById('reviewTableBody').innerHTML = (CMS.reviews || []).map((r, idx) => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td>${'★'.repeat(r.rating)}</td>
+          <td>${r.text}</td>
+          <td><button class="btn btn-red" style="padding:4px 8px; font-size:0.75rem;" onclick="deleteReview(${idx})">ลบ</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAllAdmin() {
+      renderDrivers();
+      loadPricingForm();
+      renderPromos();
+      renderSpots();
+      renderReviewsAdmin();
+    }
+
+    function exportConfig() {
+      const content = `window.DEFAULT_CMS_CONFIG = ${JSON.stringify(CMS, null, 2)};\n`;
+      const blob = new Blob([content], { type: 'application/javascript' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cms-config.js';
+      a.click();
+    }
+  </script>
+</body>
+</html>
