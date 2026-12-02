@@ -187,7 +187,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "培山苗族村与高山花园"
       },
       "duration": 60,
-      "driveMins": 50,
+      "driveMins": 52,
       "feeThai": 10,
       "feeForeign": 10,
       "ethical": false,
@@ -243,7 +243,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "契迪龙寺（大佛塔寺）"
       },
       "duration": 50,
-      "driveMins": 15,
+      "driveMins": 10,
       "feeThai": 0,
       "feeForeign": 50,
       "ethical": false,
@@ -271,9 +271,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "帕辛寺（清迈古城核心名刹）"
       },
       "duration": 45,
-      "driveMins": 15,
+      "driveMins": 12,
       "feeThai": 0,
-      "feeForeign": 20,
+      "feeForeign": 50,
       "ethical": false,
       "farZone": false,
       "fact": {
@@ -298,7 +298,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "清曼寺（清迈最古老寺庙）"
       },
       "duration": 45,
-      "driveMins": 15,
+      "driveMins": 12,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -354,7 +354,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "蒙占山观景台与高山果园"
       },
       "duration": 75,
-      "driveMins": 55,
+      "driveMins": 60,
       "feeThai": 40,
       "feeForeign": 40,
       "ethical": false,
@@ -380,7 +380,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "蒙占山绵羊与羊驼牧场"
       },
       "duration": 60,
-      "driveMins": 50,
+      "driveMins": 55,
       "feeThai": 100,
       "feeForeign": 100,
       "ethical": false,
@@ -407,7 +407,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "蒙占山鲜花城堡"
       },
       "duration": 60,
-      "driveMins": 50,
+      "driveMins": 58,
       "feeThai": 120,
       "feeForeign": 200,
       "ethical": false,
@@ -434,9 +434,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "诗丽吉王后植物园与天空步道"
       },
       "duration": 90,
-      "driveMins": 45,
+      "driveMins": 48,
       "feeThai": 40,
-      "feeForeign": 100,
+      "feeForeign": 150,
       "ethical": false,
       "farZone": false,
       "fact": {
@@ -490,9 +490,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "蓬央丛林过山车与高空滑索"
       },
       "duration": 90,
-      "driveMins": 50,
-      "feeThai": 150,
-      "feeForeign": 150,
+      "driveMins": 52,
+      "feeThai": 240,
+      "feeForeign": 240,
       "ethical": false,
       "farZone": false,
       "fact": {
@@ -516,8 +516,8 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "我爱花农场（湄林花海）"
       },
       "duration": 60,
-      "driveMins": 35,
-      "feeThai": 100,
+      "driveMins": 32,
+      "feeThai": 120,
       "feeForeign": 120,
       "ethical": false,
       "farZone": false,
@@ -544,7 +544,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "Fleur玫瑰花园森系餐厅"
       },
       "duration": 75,
-      "driveMins": 35,
+      "driveMins": 36,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -625,7 +625,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "粘粘瀑布（七彩瀑布）"
       },
       "duration": 90,
-      "driveMins": 65,
+      "driveMins": 68,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -653,8 +653,8 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "天使之境瀑布花园"
       },
       "duration": 75,
-      "driveMins": 50,
-      "feeThai": 80,
+      "driveMins": 55,
+      "feeThai": 60,
       "feeForeign": 80,
       "ethical": false,
       "farZone": false,
@@ -679,7 +679,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "道德大象保护营（绝不骑象）"
       },
       "duration": 180,
-      "driveMins": 60,
+      "driveMins": 72,
       "feeThai": 1500,
       "feeForeign": 2500,
       "ethical": true,
@@ -706,7 +706,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "湄额水库与水上木屋"
       },
       "duration": 120,
-      "driveMins": 55,
+      "driveMins": 65,
       "feeThai": 20,
       "feeForeign": 100,
       "ethical": false,
@@ -732,7 +732,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "班顿寺（蓝顶兰纳宏伟佛寺）"
       },
       "duration": 60,
-      "driveMins": 55,
+      "driveMins": 60,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -760,7 +760,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "清道溶洞与山脚古刹"
       },
       "duration": 75,
-      "driveMins": 80,
+      "driveMins": 90,
       "feeThai": 20,
       "feeForeign": 40,
       "ethical": false,
@@ -788,7 +788,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "那劳迈村（清道山绝美露台）"
       },
       "duration": 75,
-      "driveMins": 95,
+      "driveMins": 105,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -815,7 +815,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "德叔高山梯田茶园"
       },
       "duration": 60,
-      "driveMins": 65,
+      "driveMins": 78,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -842,7 +842,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "茵他侬山顶（泰国最高峰2565米）"
       },
       "duration": 60,
-      "driveMins": 110,
+      "driveMins": 115,
       "feeThai": 60,
       "feeForeign": 300,
       "ethical": false,
@@ -870,8 +870,8 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "国王王后双塔与高山花园"
       },
       "duration": 75,
-      "driveMins": 20,
-      "feeThai": 100,
+      "driveMins": 105,
+      "feeThai": 50,
       "feeForeign": 100,
       "ethical": false,
       "farZone": true,
@@ -898,9 +898,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "邱แม่ปาน云海高山步道"
       },
       "duration": 150,
-      "driveMins": 15,
-      "feeThai": 200,
-      "feeForeign": 200,
+      "driveMins": 108,
+      "feeThai": 100,
+      "feeForeign": 100,
       "ethical": false,
       "farZone": true,
       "fact": {
@@ -926,7 +926,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "昂卡原始苔藓云雾林木栈道"
       },
       "duration": 45,
-      "driveMins": 5,
+      "driveMins": 114,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -954,7 +954,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "瓦吉拉坦彩虹瀑布"
       },
       "duration": 50,
-      "driveMins": 30,
+      "driveMins": 85,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -982,7 +982,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "湄康銮梯田村与克伦族现烘咖啡"
       },
       "duration": 60,
-      "driveMins": 20,
+      "driveMins": 90,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -1064,7 +1064,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "邱芬山脊观景台"
       },
       "duration": 45,
-      "driveMins": 20,
+      "driveMins": 82,
       "feeThai": 20,
       "feeForeign": 20,
       "ethical": false,
@@ -1091,7 +1091,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "湄康蓬七级森林瀑布"
       },
       "duration": 45,
-      "driveMins": 10,
+      "driveMins": 72,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -1118,7 +1118,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "巨树树屋高空咖啡馆"
       },
       "duration": 75,
-      "driveMins": 25,
+      "driveMins": 70,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -1144,7 +1144,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "山甘烹天然温泉"
       },
       "duration": 60,
-      "driveMins": 35,
+      "driveMins": 48,
       "feeThai": 40,
       "feeForeign": 100,
       "ethical": false,
@@ -1172,7 +1172,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "湄昂钟乳石溶洞"
       },
       "duration": 50,
-      "driveMins": 40,
+      "driveMins": 45,
       "feeThai": 20,
       "feeForeign": 30,
       "ethical": false,
@@ -1198,7 +1198,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "博桑纸伞手工艺村"
       },
       "duration": 50,
-      "driveMins": 25,
+      "driveMins": 22,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -1225,7 +1225,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "清迈夜间动物园"
       },
       "duration": 150,
-      "driveMins": 30,
+      "driveMins": 28,
       "feeThai": 300,
       "feeForeign": 1200,
       "ethical": false,
@@ -1308,9 +1308,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "杭东大峡谷水上乐园"
       },
       "duration": 120,
-      "driveMins": 30,
-      "feeThai": 150,
-      "feeForeign": 650,
+      "driveMins": 35,
+      "feeThai": 650,
+      "feeForeign": 1000,
       "ethical": false,
       "farZone": false,
       "fact": {
@@ -1335,7 +1335,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "班塔崴兰纳木雕手工艺村"
       },
       "duration": 60,
-      "driveMins": 30,
+      "driveMins": 32,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -1362,7 +1362,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "奥布坎国家公园（峡谷奇石）"
       },
       "duration": 60,
-      "driveMins": 40,
+      "driveMins": 45,
       "feeThai": 20,
       "feeForeign": 100,
       "ethical": false,
@@ -1446,7 +1446,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "瓦洛洛市场（清迈百年老市集与花街）"
       },
       "duration": 60,
-      "driveMins": 15,
+      "driveMins": 12,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -1502,7 +1502,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "湄卡运河日式风情步行街"
       },
       "duration": 60,
-      "driveMins": 15,
+      "driveMins": 12,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -1530,9 +1530,9 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "清莱白庙（灵光寺）"
       },
       "duration": 75,
-      "driveMins": 180,
+      "driveMins": 165,
       "feeThai": 0,
-      "feeForeign": 100,
+      "feeForeign": 200,
       "ethical": false,
       "farZone": true,
       "fact": {
@@ -1558,7 +1558,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "清莱蓝庙（舞虎寺）"
       },
       "duration": 50,
-      "driveMins": 20,
+      "driveMins": 185,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -1586,7 +1586,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "黑屋博物馆（泰国国家艺术家作品）"
       },
       "duration": 60,
-      "driveMins": 20,
+      "driveMins": 195,
       "feeThai": 80,
       "feeForeign": 80,
       "ethical": false,
@@ -1612,7 +1612,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "湄卡赞温泉驿站（清莱沿途）"
       },
       "duration": 30,
-      "driveMins": 95,
+      "driveMins": 90,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -1640,7 +1640,7 @@ window.DEFAULT_CMS_CONFIG = {
         "zh": "清莱辛哈公园（茶园与花海农场）"
       },
       "duration": 75,
-      "driveMins": 25,
+      "driveMins": 172,
       "feeThai": 0,
       "feeForeign": 0,
       "ethical": false,
@@ -1674,5 +1674,237 @@ window.DEFAULT_CMS_CONFIG = {
       "rating": 5,
       "text": "中文界面很方便，57个清迈景点任选，5-6人选SUV非常宽敞舒适！"
     }
+  ]
+};
+
+window.OLD_CITY_COORDS = [18.7883, 98.9853];
+window.SPOT_COORDS = {
+  "wat-chedi-luang": [
+    18.787,
+    98.9866
+  ],
+  "wat-phra-singh": [
+    18.7885,
+    98.9815
+  ],
+  "wat-chiang-man": [
+    18.7938,
+    98.9891
+  ],
+  "wat-suan-dok": [
+    18.7882,
+    98.9677
+  ],
+  "wat-umong": [
+    18.7834,
+    98.9512
+  ],
+  "wat-pha-lat": [
+    18.7995,
+    98.9347
+  ],
+  "doi-suthep": [
+    18.8049,
+    98.9216
+  ],
+  "bhuping-palace": [
+    18.8056,
+    98.8981
+  ],
+  "doi-pui-hmong": [
+    18.8147,
+    98.8878
+  ],
+  "dara-pirom-palace": [
+    18.9163,
+    98.9439
+  ],
+  "i-love-flower-farm": [
+    18.8965,
+    98.9585
+  ],
+  "bai-orchid-butterfly": [
+    18.9195,
+    98.9261
+  ],
+  "fleur-cafe-eatery": [
+    18.9125,
+    98.9102
+  ],
+  "mae-sa-waterfall": [
+    18.9061,
+    98.8967
+  ],
+  "botanic-garden": [
+    18.8982,
+    98.8617
+  ],
+  "pong-yang-jungle": [
+    18.9129,
+    98.8398
+  ],
+  "mon-jam-sheep-farm": [
+    18.9218,
+    98.8315
+  ],
+  "mon-jam-flower-castle": [
+    18.9285,
+    98.8268
+  ],
+  "mon-jam": [
+    18.9357,
+    98.8226
+  ],
+  "dantevada": [
+    19.1248,
+    98.9438
+  ],
+  "wat-ban-den": [
+    19.1528,
+    98.9522
+  ],
+  "mae-ngad-dam": [
+    19.1614,
+    99.0419
+  ],
+  "buatong-waterfall": [
+    19.0694,
+    99.0793
+  ],
+  "ethical-elephant": [
+    19.1981,
+    98.8644
+  ],
+  "hinkong-tea-plantation": [
+    19.1856,
+    98.8388
+  ],
+  "chiang-dao-cave": [
+    19.3937,
+    98.9282
+  ],
+  "ban-na-lao-mai": [
+    19.3736,
+    98.8559
+  ],
+  "wat-phra-that-si-chom-thong": [
+    18.4167,
+    98.6789
+  ],
+  "wachirathan": [
+    18.5417,
+    98.5993
+  ],
+  "mae-klang-luang": [
+    18.5387,
+    98.5522
+  ],
+  "twin-royal-pagodas": [
+    18.5536,
+    98.4803
+  ],
+  "kew-mae-pan": [
+    18.5567,
+    98.4819
+  ],
+  "ang-ka-nature-trail": [
+    18.5871,
+    98.4859
+  ],
+  "doi-inthanon-summit": [
+    18.588,
+    98.4867
+  ],
+  "bo-sang-umbrella": [
+    18.7689,
+    99.0853
+  ],
+  "muang-on-cave": [
+    18.7863,
+    99.2378
+  ],
+  "san-kamphaeng-hotspring": [
+    18.8147,
+    99.2286
+  ],
+  "mae-kampong": [
+    18.8655,
+    99.3511
+  ],
+  "the-giant-chiangmai": [
+    18.8878,
+    99.3278
+  ],
+  "mae-kampong-waterfall": [
+    18.8673,
+    99.3589
+  ],
+  "kew-fin": [
+    18.8594,
+    99.3739
+  ],
+  "wat-phra-that-doi-kham": [
+    18.7592,
+    98.9183
+  ],
+  "royal-park-rajapruek": [
+    18.7495,
+    98.9261
+  ],
+  "night-safari": [
+    18.7422,
+    98.9175
+  ],
+  "baan-tawai": [
+    18.6869,
+    98.9472
+  ],
+  "grand-canyon-hang-dong": [
+    18.6967,
+    98.8936
+  ],
+  "ob-khan-national-park": [
+    18.7244,
+    98.8031
+  ],
+  "tha-pae-gate": [
+    18.7878,
+    98.9933
+  ],
+  "klong-mae-kha": [
+    18.7797,
+    98.9997
+  ],
+  "warorot-market": [
+    18.7902,
+    99.0008
+  ],
+  "jing-jai-market": [
+    18.8058,
+    98.9942
+  ],
+  "one-nimman": [
+    18.8003,
+    98.9678
+  ],
+  "mae-khachan-hotspring": [
+    19.1157,
+    99.4557
+  ],
+  "chiang-rai-white-temple": [
+    19.8241,
+    99.7629
+  ],
+  "singha-park-chiang-rai": [
+    19.8519,
+    99.744
+  ],
+  "chiang-rai-blue-temple": [
+    19.9234,
+    99.8414
+  ],
+  "baan-dam-museum": [
+    19.9919,
+    99.8608
   ]
 };

@@ -3,6 +3,7 @@ import type { D1Migration } from "@cloudflare/vitest-plugin";
 import { applyD1Migrations, env, SELF } from "cloudflare:test";
 import { beforeAll, describe, expect, it } from "vitest";
 import { calculateDayEstimate, DRIVE_TIME_BUFFER_MULT } from "../src/pricing";
+import { estimateHopBaseMins, SPOT_COORDS } from "../src/geo";
 import type { AttractionRecord, PricingConfig } from "../src/types";
 
 interface TestEnv extends Env {
@@ -305,5 +306,27 @@ describe("BookWithBook Worker API", () => {
     expect(boot.headers.get("Cache-Control")).toContain("no-store");
     const data = (await boot.json()) as { promoCodes: unknown[] };
     expect(data.promoCodes).toEqual([]);
+  });
+
+  it("Has real-map GPS coordinates and updated ticket fees for all 57 seeded attractions", async () => {
+    const boot = await SELF.fetch("https://example.com/api/bootstrap");
+    expect(boot.status).toBe(200);
+    const data = (await boot.json()) as {
+      attractions: Array<{ id: string; driveMins: number; feeThai: number; feeForeign: number }>;
+    };
+    expect(data.attractions.length).toBe(57);
+    for (const a of data.attractions) {
+      expect(SPOT_COORDS[a.id]).toBeDefined();
+    }
+    const whiteTemple = data.attractions.find((a) => a.id === "chiang-rai-white-temple");
+    const blueTemple = data.attractions.find((a) => a.id === "chiang-rai-blue-temple");
+    const grandCanyon = data.attractions.find((a) => a.id === "grand-canyon-hang-dong");
+    expect(whiteTemple?.feeForeign).toBe(200);
+    expect(blueTemple?.driveMins).toBe(185);
+    expect(grandCanyon?.feeThai).toBe(650);
+    expect(grandCanyon?.feeForeign).toBe(1000);
+    const hopWhiteToBlue = estimateHopBaseMins("chiang-rai-white-temple", "chiang-rai-blue-temple", 185);
+    expect(hopWhiteToBlue).toBeGreaterThanOrEqual(20);
+    expect(hopWhiteToBlue).toBeLessThanOrEqual(45);
   });
 });

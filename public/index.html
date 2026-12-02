@@ -11,7 +11,7 @@
   <meta property="og:description" content="วางแผนทริปเที่ยวเชียงใหม่ส่วนตัว คำนวณเวลาจริง ราคารถ 3 ระดับ แยกค่าตั๋วหน้างานชัดเจน และจ่ายมัดจำผ่าน Wise" />
   <meta property="og:image" content="https://bookwithbook.com/assets/hero-chiangmai.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23063A2C'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-size='36'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E" />
-  <script src="cms-config.js?v=62"></script>
+  <script src="cms-config.js?v=63"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -639,11 +639,11 @@
           <div class="presets-box">
             <div class="presets-title"><span>🔥</span> <span data-i18n="popularLabel">ทริปยอดนิยม (เลือกเส้นทางแนะนำตามค่าที่ตั้งไว้ด้านบน):</span></div>
             <div class="presets-bar">
-              <button type="button" class="preset-chip" data-i18n="presetMonJam" onclick="applyPreset(['mon-jam','mon-jam-sheep-farm','mon-jam-flower-castle'])">🐑 ม่อนแจ่ม • ฟาร์มแกะ • ปราสาทดอกไม้</button>
-              <button type="button" class="preset-chip" data-i18n="presetBuaTong" onclick="applyPreset(['buatong-waterfall','dantevada'])">💦 น้ำตกบัวตอง &amp; แดนเทวดา</button>
-              <button type="button" class="preset-chip" data-i18n="presetDoiSuthep" onclick="applyPreset(['doi-suthep','wat-pha-lat','wat-umong'])">⛰️ ดอยสุเทพ &amp; วัดลับกลางป่า</button>
-              <button type="button" class="preset-chip" data-i18n="presetInthanon" onclick="applyPreset(['doi-inthanon-summit','twin-royal-pagodas','wachirathan'])">🏔️ ดอยอินทนนท์ Full Day</button>
-              <button type="button" class="preset-chip" data-i18n="presetMaeKampong" onclick="applyPreset(['mae-kampong','san-kamphaeng-hotspring'])">☕ แม่กำปอง &amp; น้ำพุร้อน</button>
+              <button type="button" class="preset-chip" data-i18n="presetMonJam" onclick="applyPreset(['mon-jam-sheep-farm','mon-jam-flower-castle','mon-jam'])">🐑 ม่อนแจ่ม • ฟาร์มแกะ • ปราสาทดอกไม้</button>
+              <button type="button" class="preset-chip" data-i18n="presetBuaTong" onclick="applyPreset(['dantevada','buatong-waterfall'])">💦 น้ำตกบัวตอง &amp; แดนเทวดา</button>
+              <button type="button" class="preset-chip" data-i18n="presetDoiSuthep" onclick="applyPreset(['wat-umong','wat-pha-lat','doi-suthep'])">⛰️ ดอยสุเทพ &amp; วัดลับกลางป่า</button>
+              <button type="button" class="preset-chip" data-i18n="presetInthanon" onclick="applyPreset(['wachirathan','twin-royal-pagodas','doi-inthanon-summit'])">🏔️ ดอยอินทนนท์ Full Day</button>
+              <button type="button" class="preset-chip" data-i18n="presetMaeKampong" onclick="applyPreset(['san-kamphaeng-hotspring','mae-kampong'])">☕ แม่กำปอง &amp; น้ำพุร้อน</button>
               <button type="button" class="preset-chip" data-i18n="presetChiangRai" onclick="applyPreset(['chiang-rai-white-temple','chiang-rai-blue-temple','baan-dam-museum'])">🤍 เชียงราย 3 แลนด์มาร์กดัง</button>
             </div>
           </div>
@@ -732,6 +732,8 @@
               </div>
               <div class="ticket-gate-note" id="ticketGateNote">* ไม่รวมในค่ารถและไม่นำมาคิดเงินมัดจำ — ชำระเอง ณ จุดขายบัตรหน้าสถานที่</div>
             </div>
+
+            <div class="estimate-remark-box" data-i18n="estimateRemark" style="background:rgba(251,191,36,0.14); border:1px solid rgba(251,191,36,0.42); color:#FEF3C7; border-radius:11px; padding:8px 11px; margin-bottom:10px; font-size:0.75rem; line-height:1.48; font-weight:500;">📌 หมายเหตุสำคัญ: ราคาค่ารถและค่าบัตรเข้าชมทั้งหมดเป็น "ราคาประมาณการเบื้องต้น" ทั้งนี้ โปรดตรวจสอบความเหมาะสมของแผน เส้นทาง และราคากับคนขับอีกครั้งก่อนเดินทาง เนื่องจากบางแผนอาจมีการปรับเปลี่ยนในแต่ละเทศกาลหรือฤดูกาล</div>
 
             <div class="wise-box" id="wiseDepositBox" style="display:none;">
               <div class="wise-top">
@@ -1166,6 +1168,7 @@
         airportLbl: '✈️ ต้องการบริการรับ-ส่งสนามบินเชียงใหม่ (CNX) ด้วย',
         pdpaConsentLbl: '📩 ยินยอมรับแผนทริป ส่วนลดพิเศษ และข่าวสารท่องเที่ยวเชียงใหม่ (PDPA)',
         btnSaveLead: 'ยังไม่จองตอนนี้ — บันทึกแผนทริปไว้ดูภายหลัง',
+        estimateRemark: '📌 หมายเหตุสำคัญ: ราคาค่ารถและค่าบัตรเข้าชมทั้งหมดเป็น "ราคาประมาณการเบื้องต้น" ทั้งนี้ โปรดตรวจสอบความเหมาะสมของแผน เส้นทาง และราคากับคนขับอีกครั้งก่อนเดินทาง เนื่องจากบางแผนอาจมีการปรับเปลี่ยนในแต่ละเทศกาลหรือฤดูกาล',
         custNotePh: 'ชื่อโรงแรมจุดรับ / จำนวนกระเป๋า / หมายเหตุ (ถ้ามี)',
         discHeading: '⚠️ ข้อตกลงและขอบเขตการให้บริการ (โปรดอ่านก่อนจอง)',
         discBody: 'เว็บไซต์นี้เป็นเพียงเครื่องมือช่วยจัดแผนการเดินทางและคำนวณราคากลางเบื้องต้นเท่านั้น การให้บริการจริง การปรับเปลี่ยนเส้นทาง เงื่อนไขเพิ่มเติม และการชำระเงิน ขึ้นอยู่กับการตกลงกันโดยตรงระหว่างผู้โดยสารและคนขับ',
@@ -1254,6 +1257,7 @@
         airportLbl: '✈️ Also need Chiang Mai Airport (CNX) pickup/drop-off',
         pdpaConsentLbl: '📩 Agree to receive trip plan updates & special promo offers (PDPA)',
         btnSaveLead: 'Save Trip Plan for Later (No Obligation)',
+        estimateRemark: '📌 Important Note: All vehicle rates and attraction ticket fees are "initial estimates". Please confirm itinerary feasibility, timing, and pricing directly with your driver before travel, as routes may change during seasonal festivals or holidays.',
         custNotePh: 'Hotel name / luggage / special notes (optional)',
         discHeading: '⚠️ Service Scope & Disclaimer (Please Read)',
         discBody: 'This website is solely an itinerary planning and standard price estimation tool. Actual service delivery, route adjustments, extra terms, and payments are subject to direct mutual agreement between the passenger and the driver.',
@@ -1342,6 +1346,7 @@
         airportLbl: '✈️ 需要清迈国际机场 (CNX) 接送机服务',
         pdpaConsentLbl: '📩 同意接收行程更新及清迈包车专属优惠活动通知 (PDPA)',
         btnSaveLead: '暂不立即下单 — 保存行程单稍后查看',
+        estimateRemark: '📌 重要提示：页面所显示的包车费及景点门票均为“初步预估价格”。出行前请与司机再次确认路线可行性、时间及最终报价，部分行程可能会因泰国节日庆典或旅游旺季而调整。',
         custNotePh: '接送酒店名称 / 行李件数 / 备注（选填）',
         discHeading: '⚠️ 服务范围与免责声明（预订前请阅读）',
         discBody: '本网站仅为行程规划与标准参考报价工具。实际用车服务、路线调整、附加条款及费用支付均由乘客与司机直接协商确定。',
@@ -1461,25 +1466,55 @@
       CMS.attractions.forEach(function (a) {
         if (zones.indexOf(a.zone) === -1) zones.push(a.zone);
       });
-      var chosenZone = (state.activeZone && state.activeZone !== 'ALL')
-        ? state.activeZone
-        : zones[Math.floor(Math.random() * zones.length)];
 
-      var zonePool = CMS.attractions.filter(function (a) { return a.zone === chosenZone; }).sort(function () { return Math.random() - 0.5; });
-      var limitMins = state.tripType === 'half' ? 270 : 540;
-      var accMins = calcBufferedReturnDrive();
+      var chosenZone = '';
+      if (state.activeZone && state.activeZone !== 'ALL') {
+        chosenZone = state.activeZone;
+      } else {
+        var premiumFarZones = ['Doi Inthanon & Chom Thong', 'Chiang Rai Day Trip'].filter(function (z) { return zones.indexOf(z) !== -1; });
+        var outerHighlandZones = ['Mae Taeng & Chiang Dao', 'Mae On & San Kamphaeng', 'Mae Rim & Samoeng'].filter(function (z) { return zones.indexOf(z) !== -1; });
+        var nearZones = ['Doi Suthep & Old City', 'Hang Dong & South', 'Nimman & City Lifestyle'].filter(function (z) { return zones.indexOf(z) !== -1; });
+
+        var roll = Math.random();
+        if (state.tripType === 'half') {
+          if (roll < 0.7 && outerHighlandZones.length > 0) {
+            chosenZone = outerHighlandZones[Math.floor(Math.random() * outerHighlandZones.length)];
+          } else if (nearZones.length > 0) {
+            chosenZone = nearZones[Math.floor(Math.random() * nearZones.length)];
+          }
+        } else {
+          // 70% profitable / outer & far routes (40% +฿1,000 far zone + 30% outer mountain), 30% near/normal routes
+          if (roll < 0.4 && premiumFarZones.length > 0) {
+            chosenZone = premiumFarZones[Math.floor(Math.random() * premiumFarZones.length)];
+          } else if (roll < 0.7 && outerHighlandZones.length > 0) {
+            chosenZone = outerHighlandZones[Math.floor(Math.random() * outerHighlandZones.length)];
+          } else if (nearZones.length > 0) {
+            chosenZone = nearZones[Math.floor(Math.random() * nearZones.length)];
+          }
+        }
+        if (!chosenZone) {
+          chosenZone = zones[Math.floor(Math.random() * zones.length)];
+        }
+      }
+
+      var zonePool = CMS.attractions
+        .filter(function (a) { return a.zone === chosenZone; })
+        .sort(function () { return Math.random() - 0.5; });
+      var limitMins = (state.tripType === 'half' ? CMS.pricing.includedHoursHalfDay : CMS.pricing.includedHoursFullDay) * 60;
+      var maxStops = state.tripType === 'half' ? 3 : 4;
       var picked = [];
 
       for (var i = 0; i < zonePool.length; i++) {
         var spot = zonePool[i];
-        if (picked.length >= 3) break;
-        var legDrive = calcBufferedLegDrive(spot.driveMins, picked.length === 0);
-        if (accMins + spot.duration + legDrive <= limitMins || picked.length === 0) {
-          picked.push({ id: spot.id, duration: spot.duration });
-          accMins += spot.duration + legDrive;
+        if (picked.length >= maxStops) break;
+        var candidate = sortDayItemsByRealMap(picked.concat([{ id: spot.id, duration: spot.duration }]));
+        var testMetrics = calculateDayMetrics(candidate);
+        if (picked.length === 0 || (testMetrics.totalHours * 60) <= limitMins) {
+          picked = candidate;
         }
       }
 
+      picked = sortDayItemsByRealMap(picked);
       state.bookingMode = 'surprise';
       state.days[state.activeDay] = picked;
       saveState();
@@ -1487,10 +1522,10 @@
       var firstFound = picked[0] ? CMS.attractions.find(function (x) { return x.id === picked[0].id; }) : null;
       var zLabel = getZoneLabel(chosenZone, firstFound ? firstFound.zoneTh : chosenZone);
       var msg = state.lang === 'en'
-        ? '🎲 Surprise trip ready in "' + zLabel + '" (' + picked.length + ' stops) for ' + state.pax + ' pax!'
+        ? '🎲 Surprise trip ready in "' + zLabel + '" (' + picked.length + ' stops, map-ordered) for ' + state.pax + ' pax!'
         : state.lang === 'zh'
-        ? '🎲 已为 ' + state.pax + ' 位游客生成“' + zLabel + '”惊喜行程（' + picked.length + '个景点）！'
-        : '🎲 เซอร์ไพรส์ทริปโซน "' + zLabel + '" (' + picked.length + ' จุด) สำหรับ ' + state.pax + ' ท่านเรียบร้อย!';
+        ? '🎲 已按真实地图顺路为您生成“' + zLabel + '”惊喜行程（' + picked.length + '个景点，' + state.pax + '人）！'
+        : '🎲 เซอร์ไพรส์ทริปโซน "' + zLabel + '" (' + picked.length + ' จุด เรียงตามแผนที่จริง) สำหรับ ' + state.pax + ' ท่านเรียบร้อย!';
       showToast(msg);
       if (goToBook) switchTab('book');
     }
@@ -1500,23 +1535,10 @@
       if (arr.length < 2) {
         return showToast(state.lang === 'en' ? 'Add at least 2 stops to sort route' : state.lang === 'zh' ? '请至少选择2个景点再排序' : 'เลือกอย่างน้อย 2 สถานที่เพื่อเรียงเส้นทางครับ');
       }
-      var zoneOrder = [];
-      CMS.attractions.forEach(function (a) {
-        if (zoneOrder.indexOf(a.zone) === -1) zoneOrder.push(a.zone);
-      });
-      arr.sort(function (a, b) {
-        var objA = CMS.attractions.find(function (x) { return x.id === a.id; });
-        var objB = CMS.attractions.find(function (x) { return x.id === b.id; });
-        var zA = objA ? zoneOrder.indexOf(objA.zone) : 99;
-        var zB = objB ? zoneOrder.indexOf(objB.zone) : 99;
-        if (zA !== zB) return zA - zB;
-        var dA = (objA && objA.driveMins) ? objA.driveMins : 0;
-        var dB = (objB && objB.driveMins) ? objB.driveMins : 0;
-        return dA - dB;
-      });
+      state.days[state.activeDay] = sortDayItemsByRealMap(arr);
       saveState();
       renderAll();
-      showToast(state.lang === 'en' ? '🧭 Route sorted by zone!' : state.lang === 'zh' ? '🧭 已按区域智能排序路线！' : '🧭 เรียงลำดับเส้นทางตามโซนให้เรียบร้อยแล้ว!');
+      showToast(state.lang === 'en' ? '🧭 Route sorted by real map!' : state.lang === 'zh' ? '🧭 已按真实地图顺路智能排序！' : '🧭 เรียงลำดับเส้นทางตามแผนที่จริงเรียบร้อยแล้ว!');
     }
 
     function applyPreset(ids) {
@@ -1807,13 +1829,67 @@
 
     var DRIVE_BUFFER_MULT = 1.4; // +40% buffer for real-world traffic & en-route stops
 
-    function calcBufferedLegDrive(rawDriveMins, isFirstLeg) {
-      var baseLegDrive = isFirstLeg ? rawDriveMins : Math.round(rawDriveMins * 0.75);
+    function haversineKm(c1, c2) {
+      if (!c1 || !c2) return 0;
+      var R = 6371;
+      var rad = Math.PI / 180;
+      var dLat = (c2[0] - c1[0]) * rad;
+      var dLon = (c2[1] - c1[1]) * rad;
+      var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(c1[0] * rad) * Math.cos(c2[0] * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return 2 * R * Math.asin(Math.sqrt(x));
+    }
+
+    function estimateHopBaseMins(prevId, currId, fallbackDriveMins) {
+      var coords = window.SPOT_COORDS || {};
+      var c1 = prevId ? coords[prevId] : null;
+      var c2 = currId ? coords[currId] : null;
+      if (!c1 || !c2) return Math.round((fallbackDriveMins || 30) * 0.75);
+      var km = haversineKm(c1, c2);
+      return Math.max(15, Math.round(km <= 40 ? (km * 1.8 + 12) : (km * 1.15 + 38)));
+    }
+
+    function estimateReturnBaseMins(lastDriveMins) {
+      var raw = lastDriveMins > 0 ? lastDriveMins : 35;
+      return Math.max(35, Math.min(raw, 95));
+    }
+
+    function sortDayItemsByRealMap(items) {
+      if (!Array.isArray(items) || items.length < 2) return items ? items.slice() : [];
+      var coords = window.SPOT_COORDS || {};
+      var curCoord = window.OLD_CITY_COORDS || [18.7883, 98.9853];
+      var remaining = items.slice();
+      var ordered = [];
+      while (remaining.length > 0) {
+        var bestIdx = 0;
+        var bestScore = Infinity;
+        for (var i = 0; i < remaining.length; i++) {
+          var item = remaining[i];
+          var c = coords[item.id];
+          var a = CMS.attractions.find(function (x) { return x.id === item.id; });
+          var distKm = c ? haversineKm(curCoord, c) : ((a && a.driveMins ? a.driveMins : 40) * 0.7);
+          var score = distKm * 1000 + (a && a.driveMins ? a.driveMins : 0);
+          if (score < bestScore) {
+            bestScore = score;
+            bestIdx = i;
+          }
+        }
+        var chosen = remaining.splice(bestIdx, 1)[0];
+        ordered.push(chosen);
+        if (coords[chosen.id]) curCoord = coords[chosen.id];
+      }
+      return ordered;
+    }
+
+    function calcBufferedLegDrive(prevId, currSpot) {
+      var baseLegDrive = prevId
+        ? estimateHopBaseMins(prevId, currSpot.id, currSpot.driveMins)
+        : currSpot.driveMins;
       return Math.round(baseLegDrive * DRIVE_BUFFER_MULT);
     }
 
-    function calcBufferedReturnDrive() {
-      return Math.round(35 * DRIVE_BUFFER_MULT);
+    function calcBufferedReturnDrive(lastDriveMins) {
+      return Math.round(estimateReturnBaseMins(lastDriveMins) * DRIVE_BUFFER_MULT);
     }
 
     function calculateDayMetrics(dayItems) {
@@ -1821,11 +1897,13 @@
       var startClockMins = parsePickupMins();
       var cursorMins = startClockMins;
       var slotSchedules = [];
+      var prevSpotId = '';
+      var lastDriveMins = 0;
 
-      dayItems.forEach(function (slot, idx) {
+      dayItems.forEach(function (slot) {
         var a = CMS.attractions.find(function (x) { return x.id === slot.id; });
         if (!a) return;
-        var legDrive = calcBufferedLegDrive(a.driveMins, idx === 0);
+        var legDrive = calcBufferedLegDrive(prevSpotId, a);
         cursorMins += legDrive;
         var arriveStr = formatMinsToClock(cursorMins);
         cursorMins += slot.duration;
@@ -1834,12 +1912,14 @@
         slotSchedules.push({ arriveStr: arriveStr, departStr: departStr, legDrive: legDrive });
         stayMins += slot.duration;
         driveMins += legDrive;
+        prevSpotId = a.id;
+        lastDriveMins = a.driveMins;
         ticketPerPax += (state.ticketType === 'thai' ? a.feeThai : a.feeForeign);
         if (a.farZone) hasFarZone = true;
       });
 
-      var returnDrive = dayItems.length > 0 ? calcBufferedReturnDrive() : 0;
-      if (dayItems.length > 0) {
+      var returnDrive = prevSpotId ? calcBufferedReturnDrive(lastDriveMins) : 0;
+      if (prevSpotId) {
         driveMins += returnDrive;
         cursorMins += returnDrive;
       }
@@ -2324,6 +2404,15 @@
         var wiseRef = refEl ? refEl.value.trim() : '';
         if (wiseRef) lines.push('🧾 Wise Transfer Ref / Sender: ' + wiseRef);
       }
+      var lang = state.lang || 'th';
+      lines.push('--------------------------------');
+      lines.push(
+        lang === 'en'
+          ? '📌 Note: Vehicle rates & gate ticket prices are initial estimates. Please confirm route suitability, timing, and pricing with the driver before travel, as plans may adjust by festival or season.'
+          : lang === 'zh'
+          ? '📌 提示：包车费与景点门票均为初步预估价格，出行前请与司机再次确认路线可行性与最终报价（部分行程可能因节假日或季节调整）。'
+          : '📌 หมายเหตุ: ราคาค่ารถและค่าบัตรเข้าชมเป็นราคาประมาณการเบื้องต้น โปรดตรวจสอบความเหมาะสมของแผน เส้นทาง และราคากับคนขับอีกครั้งก่อนเดินทาง (อาจมีการปรับเปลี่ยนตามช่วงเทศกาลหรือฤดูกาล)'
+      );
       return lines.join('\n');
     }
 

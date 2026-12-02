@@ -1,3 +1,4 @@
+import { estimateHopBaseMins, estimateReturnBaseMins } from "./geo";
 import type { AttractionRecord, ItinerarySlotInput, PricingConfig, PromoCodeRecord } from "./types";
 
 export const DRIVE_TIME_BUFFER_MULT = 1.4; // +40% buffer for real-world traffic & en-route stops
@@ -32,7 +33,9 @@ export function calculateDayEstimate(params: {
   const carBaseAfterDiscount = Math.max(0, baseCar - carDiscount);
 
   let totalMins = 0;
-  let validStopCount = 0;
+  let prevSpotId = "";
+  let lastSpotId = "";
+  let lastDriveMins = 0;
   let ticketPerPax = 0;
   let hasFarZone = false;
   const zones = new Set<string>();
@@ -42,15 +45,19 @@ export function calculateDayEstimate(params: {
     if (!spot) continue;
     zones.add(spot.zone);
     if (spot.farZone) hasFarZone = true;
-    const baseLegDrive = validStopCount === 0 ? spot.driveMins : Math.round(spot.driveMins * 0.75);
+    const baseLegDrive = prevSpotId
+      ? estimateHopBaseMins(prevSpotId, spot.id, spot.driveMins)
+      : spot.driveMins;
     const legDrive = Math.round(baseLegDrive * DRIVE_TIME_BUFFER_MULT);
     const visitDur = Number(slot.duration) > 0 ? Number(slot.duration) : spot.duration;
     totalMins += legDrive + visitDur;
-    validStopCount++;
+    prevSpotId = spot.id;
+    lastSpotId = spot.id;
+    lastDriveMins = spot.driveMins;
     ticketPerPax += ticketType === "foreign" ? spot.feeForeign : spot.feeThai;
   }
-  if (validStopCount > 0) {
-    totalMins += Math.round(35 * DRIVE_TIME_BUFFER_MULT);
+  if (lastSpotId) {
+    totalMins += Math.round(estimateReturnBaseMins(lastSpotId, lastDriveMins) * DRIVE_TIME_BUFFER_MULT);
   }
 
   let zoneFee = 0;
