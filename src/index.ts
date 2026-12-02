@@ -78,6 +78,9 @@ app.get("/api/bootstrap", async (c) => {
     driverSlug ? getActiveDriverBySlug(c.env.DB, driverSlug) : Promise.resolve(null),
   ]);
 
+  c.header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+  c.header("Pragma", "no-cache");
+
   return c.json({
     brand: settings.brand,
     pricing: settings.pricing,
@@ -396,6 +399,7 @@ app.get("/api/admin/me", async (c) => {
 
 // Admin Auth middleware for all protected routes
 app.use("/api/admin/*", async (c, next) => {
+  c.header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
   if (c.req.path === "/api/admin/login" || c.req.path === "/api/admin/logout" || c.req.path === "/api/admin/me") {
     return next();
   }

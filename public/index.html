@@ -711,13 +711,13 @@
               </div>
             </div>
 
-            <div class="promo-box">
+            <div class="promo-box" id="promoBox">
               <div class="promo-hint">
                 <span id="promoBannerLabel">🎁 โปรโมชันพิเศษ: ส่วนลดเฉพาะค่าเช่ารถ</span>
-                <button type="button" id="promoQuickBtn" class="promo-quick-btn" data-i18n="promoQuickBtn" onclick="quickApplyPromo('DEC25')">กดใช้โค้ด DEC25</button>
+                <button type="button" id="promoQuickBtn" class="promo-quick-btn" data-i18n="promoQuickBtn" style="display:none;" onclick="quickApplyPromo('')">ใช้โค้ดแนะนำ</button>
               </div>
               <div class="promo-input-row">
-                <input type="text" id="promoInput" data-i18n-placeholder="promoPlaceholder" placeholder="กรอกโค้ดส่วนลด เช่น DEC25" />
+                <input type="text" id="promoInput" data-i18n-placeholder="promoPlaceholder" placeholder="กรอกโค้ดส่วนลด" />
                 <button type="button" class="promo-apply-btn" data-i18n="promoApplyBtn" onclick="applyPromoInput()">ใช้โค้ด</button>
               </div>
               <div id="promoAppliedStatus" style="font-size:0.75rem; color:#6EE7B7; margin-top:5px; font-weight:600; display:none;"></div>
@@ -942,8 +942,7 @@
     var CMS = JSON.parse(JSON.stringify(window.DEFAULT_CMS_CONFIG));
     try {
       localStorage.removeItem('jigsaw_cms_override_v60');
-      var savedCms = localStorage.getItem('jigsaw_cms_override_v61');
-      if (savedCms) CMS = Object.assign(CMS, JSON.parse(savedCms));
+      localStorage.removeItem('jigsaw_cms_override_v61');
     } catch (e) {}
 
     var urlParams = new URLSearchParams(window.location.search);
@@ -977,37 +976,73 @@
       sessionStorage.setItem('bwb_utm_v1', JSON.stringify(utmData));
     } catch (e) {}
 
-    if (!localStorage.getItem('jigsaw_cms_override_v61') && typeof fetch === 'function') {
-      fetch('/api/bootstrap' + (driverSlug ? ('?d=' + encodeURIComponent(driverSlug)) : ''))
+    var activeDriver = (driverSlug && CMS.drivers && CMS.drivers[driverSlug] && CMS.drivers[driverSlug].active)
+      ? CMS.drivers[driverSlug]
+      : null;
+
+    function applyActiveDriverUi(drv) {
+      activeDriver = drv || null;
+      var banner = document.getElementById('driverBanner');
+      var bannerText = document.getElementById('driverBannerText');
+      var plateText = document.getElementById('driverPlateText');
+      var fbRef = document.getElementById('fbDriverRef');
+      if (activeDriver) {
+        if (banner) banner.classList.add('active');
+        if (bannerText) bannerText.textContent = 'Driver: ' + activeDriver.name + ' (' + activeDriver.languages + ')';
+        if (plateText) plateText.textContent = '🚘 ' + activeDriver.carModel + ' • ' + activeDriver.plate;
+        if (fbRef) fbRef.value = activeDriver.id + ' (' + activeDriver.plate + ')';
+      } else {
+        if (banner) banner.classList.remove('active');
+        if (bannerText) bannerText.textContent = '';
+        if (plateText) plateText.textContent = '';
+        if (fbRef) fbRef.value = '';
+        var waEl = document.getElementById('btnWaLabel');
+        var lineEl = document.getElementById('btnLineLabel');
+        var wcEl = document.getElementById('btnWechatLabel');
+        if (waEl) waEl.textContent = 'WhatsApp';
+        if (lineEl) lineEl.textContent = 'LINE';
+        if (wcEl) wcEl.textContent = 'WeChat';
+      }
+    }
+
+    function syncLiveBootstrap() {
+      if (typeof fetch !== 'function') return;
+      var qs = (driverSlug ? ('?d=' + encodeURIComponent(driverSlug) + '&') : '?') + '_ts=' + Date.now();
+      fetch('/api/bootstrap' + qs, { cache: 'no-store' })
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
           if (!data || !data.brand) return;
           CMS.brand = Object.assign({}, CMS.brand, data.brand);
           if (data.pricing) CMS.pricing = Object.assign({}, CMS.pricing, data.pricing);
-          if (Array.isArray(data.promoCodes) && data.promoCodes.length > 0) CMS.promoCodes = data.promoCodes;
+          if (data.zoneAdjacency) CMS.zoneAdjacency = data.zoneAdjacency;
+          if (Array.isArray(data.promoCodes)) CMS.promoCodes = data.promoCodes;
           if (Array.isArray(data.attractions) && data.attractions.length > 0) CMS.attractions = data.attractions;
-          if (Array.isArray(data.reviews) && data.reviews.length > 0) CMS.reviews = data.reviews;
-          if (data.driver) {
-            activeDriver = data.driver;
-            document.getElementById('driverBanner').classList.add('active');
-            document.getElementById('driverBannerText').textContent = 'Driver: ' + activeDriver.name + ' (' + activeDriver.languages + ')';
-            document.getElementById('driverPlateText').textContent = '🚘 ' + activeDriver.carModel + ' • ' + activeDriver.plate;
-            document.getElementById('fbDriverRef').value = activeDriver.id + ' (' + activeDriver.plate + ')';
+          if (Array.isArray(data.reviews)) CMS.reviews = data.reviews;
+
+          if (state && state.appliedPromoCode) {
+            var codeUp = state.appliedPromoCode.trim().toUpperCase();
+            var stillActive = (CMS.promoCodes || []).some(function (p) {
+              return p.active && p.code.toUpperCase() === codeUp;
+            });
+            if (!stillActive) {
+              state.appliedPromoCode = '';
+              var promoInputEl = document.getElementById('promoInput');
+              if (promoInputEl) promoInputEl.value = '';
+              if (typeof saveState === 'function') saveState();
+            }
           }
+
+          applyActiveDriverUi(data.driver || null);
           if (typeof renderAll === 'function') renderAll();
         })
         .catch(function () {});
     }
-    var activeDriver = (driverSlug && CMS.drivers && CMS.drivers[driverSlug] && CMS.drivers[driverSlug].active)
-      ? CMS.drivers[driverSlug]
-      : null;
 
-    if (activeDriver) {
-      document.getElementById('driverBanner').classList.add('active');
-      document.getElementById('driverBannerText').textContent = 'Driver: ' + activeDriver.name + ' (' + activeDriver.languages + ')';
-      document.getElementById('driverPlateText').textContent = '🚘 ' + activeDriver.carModel + ' • ' + activeDriver.plate;
-      document.getElementById('fbDriverRef').value = activeDriver.id + ' (' + activeDriver.plate + ')';
-    }
+    applyActiveDriverUi(activeDriver);
+    syncLiveBootstrap();
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) syncLiveBootstrap();
+    });
 
     var state = {
       lang: 'th',
@@ -1983,9 +2018,11 @@
       renderDaySlotsInto('daySlots', currentItems, m, false);
       renderDaySlotsInto('bookDaySlots', currentItems, m, true);
 
+      var promoBoxEl = document.getElementById('promoBox');
       var activePromos = (CMS.promoCodes || []).filter(function (p) { return p.active; });
       var promoBannerEl = document.getElementById('promoBannerLabel');
       var promoQuickEl = document.getElementById('promoQuickBtn');
+      if (promoBoxEl) promoBoxEl.style.display = activePromos.length > 0 ? 'block' : 'none';
       if (activePromos.length > 0 && promoBannerEl && promoQuickEl) {
         var fp = activePromos[0];
         promoBannerEl.textContent = '🎁 ' + ((fp.label && (fp.label[lang] || fp.label.th)) || (fp.code + ' (-' + fp.discountPercent + '%)'));
@@ -1993,7 +2030,7 @@
         promoQuickEl.textContent = lang === 'en' ? ('Apply ' + fp.code) : lang === 'zh' ? ('使用 ' + fp.code) : ('ใช้โค้ด ' + fp.code);
         promoQuickEl.setAttribute('onclick', "quickApplyPromo('" + fp.code + "')");
       } else if (promoBannerEl && promoQuickEl) {
-        promoBannerEl.textContent = lang === 'en' ? '🎁 Have a promo code? Enter below' : lang === 'zh' ? '🎁 有优惠码？请在下方输入' : '🎁 มีโค้ดส่วนลด? กรอกใช้งานด้านล่างได้เลย';
+        promoBannerEl.textContent = '';
         promoQuickEl.style.display = 'none';
       }
 

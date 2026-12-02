@@ -282,4 +282,28 @@ describe("BookWithBook Worker API", () => {
     expect(fiveStops.otFee).toBeGreaterThan(0);
     expect(fiveStops.grandTotal).toBeGreaterThan(threeStops.grandTotal);
   });
+
+  it("GET /api/bootstrap sets no-store Cache-Control and reflects deleted promo codes as empty array", async () => {
+    const loginRes = await SELF.fetch("https://example.com/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: (env as unknown as { ADMIN_PASSWORD: string }).ADMIN_PASSWORD }),
+    });
+    const cookiePair = loginRes.headers.get("Set-Cookie")!.split(";")[0];
+
+    await SELF.fetch("https://example.com/api/admin/promos/DEC25", {
+      method: "DELETE",
+      headers: { Cookie: cookiePair },
+    });
+    await SELF.fetch("https://example.com/api/admin/promos/DEC2026", {
+      method: "DELETE",
+      headers: { Cookie: cookiePair },
+    });
+
+    const boot = await SELF.fetch("https://example.com/api/bootstrap");
+    expect(boot.status).toBe(200);
+    expect(boot.headers.get("Cache-Control")).toContain("no-store");
+    const data = (await boot.json()) as { promoCodes: unknown[] };
+    expect(data.promoCodes).toEqual([]);
+  });
 });
