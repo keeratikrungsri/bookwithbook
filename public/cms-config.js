@@ -91,30 +91,7 @@ window.DEFAULT_CMS_CONFIG = {
       "Chiang Rai Day Trip"
     ]
   },
-  "drivers": {
-    "somchai": {
-      "id": "somchai",
-      "name": "พี่สมชาย (Somchai)",
-      "carModel": "Toyota Fortuner (SUV 5-6 ที่นั่ง)",
-      "plate": "ขก 8899 เชียงใหม่",
-      "languages": "ไทย / English",
-      "whatsapp": "66812345678",
-      "lineId": "@007ehjdu",
-      "wechat": "somchai_cnx",
-      "active": true
-    },
-    "wichai": {
-      "id": "wichai",
-      "name": "พี่วิชัย (Wichai)",
-      "carModel": "Toyota Commuter VIP Van (7-10 ที่นั่ง)",
-      "plate": "นข 4521 เชียงใหม่",
-      "languages": "ไทย / English / 中文",
-      "whatsapp": "66891112233",
-      "lineId": "@007ehjdu",
-      "wechat": "wichai_vip_cnx",
-      "active": true
-    }
-  },
+  "drivers": {},
   "attractions": [
     {
       "id": "doi-suthep",

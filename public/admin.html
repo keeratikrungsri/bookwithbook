@@ -82,6 +82,8 @@
       <button class="tab-btn" onclick="openTab('tabSpots', this)">🧩 4. คลังสถานที่ &amp; รูปภาพ</button>
       <button class="tab-btn" onclick="openTab('tabReviews', this)">⭐ 5. รีวิวลูกค้า</button>
       <button class="tab-btn" onclick="openTab('tabWise', this)">💙 6. มัดจำผ่าน Wise</button>
+      <button class="tab-btn" onclick="openTab('tabBookings', this)">📋 7. รายการจอง (<span id="bookingCountBadge">0</span>)</button>
+      <button class="tab-btn" onclick="openTab('tabFeedbacks', this)">📝 8. ข้อเสนอแนะ (<span id="feedbackCountBadge">0</span>)</button>
     </div>
 
     <!-- TAB 1: DRIVERS -->
@@ -256,6 +258,38 @@
         </div>
       </div>
     </div>
+
+    <!-- TAB 7: BOOKINGS -->
+    <div id="tabBookings" class="tab-pane">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin-bottom:0;">📋 รายการจองทริปจากหน้าเว็บ (บันทึกลง D1)</h2>
+          <button class="btn btn-gray" style="padding:6px 12px; font-size:0.8rem;" onclick="loadServerState()">🔄 รีเฟรช</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>รหัสจอง / วันที่สร้าง</th><th>ลูกค้า &amp; ช่องทางติดต่อ</th><th>วันเดินทาง / รถ / คนขับ</th><th>ยอดประเมิน &amp; มัดจำ Wise</th><th>สถานะ</th></tr>
+          </thead>
+          <tbody id="bookingTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 8: FEEDBACKS -->
+    <div id="tabFeedbacks" class="tab-pane">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin-bottom:0;">📝 ข้อเสนอแนะ &amp; รายงานปัญหาจากผู้ใช้</h2>
+          <button class="btn btn-gray" style="padding:6px 12px; font-size:0.8rem;" onclick="loadServerState()">🔄 รีเฟรช</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>วันที่</th><th>หัวข้อ &amp; คนขับอ้างอิง</th><th>รายละเอียด</th><th>สถานะ</th></tr>
+          </thead>
+          <tbody id="feedbackTableBody"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -263,6 +297,9 @@
     const MAX_SPOT_PHOTOS = 5;
     let editingSpotId = null;
     let currentSpotPhotos = [];
+    let serverBookings = [];
+    let serverFeedbacks = [];
+    let serverR2Enabled = false;
 
     function esc(val) {
       return String(val === undefined || val === null ? '' : val)
@@ -291,6 +328,9 @@
       if (data && data.config) {
         CMS = Object.assign({}, CMS, data.config);
       }
+      serverR2Enabled = Boolean(data && data.r2Enabled);
+      serverBookings = Array.isArray(data && data.bookings) ? data.bookings : [];
+      serverFeedbacks = Array.isArray(data && data.feedbacks) ? data.feedbacks : [];
       try {
         localStorage.removeItem('jigsaw_cms_override_v60');
         localStorage.removeItem('jigsaw_cms_override_v61');
@@ -530,14 +570,32 @@
           img.onload = () => {
             if (currentSpotPhotos.length >= MAX_SPOT_PHOTOS) return;
             const canvas = document.createElement('canvas');
-            const maxW = 800;
+            const maxW = 1000;
             const scale = Math.min(1, maxW / img.width);
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-            currentSpotPhotos.push(dataUrl);
-            renderPhotoPreviews();
+
+            if (serverR2Enabled) {
+              canvas.toBlob(async blob => {
+                if (!blob || currentSpotPhotos.length >= MAX_SPOT_PHOTOS) return;
+                try {
+                  const fd = new FormData();
+                  fd.append('file', blob, (file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg');
+                  const uploaded = await apiRequest('/api/admin/upload', { method: 'POST', body: fd });
+                  if (uploaded && uploaded.url) {
+                    currentSpotPhotos.push(uploaded.url);
+                    renderPhotoPreviews();
+                  }
+                } catch (err) {
+                  alert('อัปโหลดขึ้น R2 ไม่สำเร็จ: ' + err.message);
+                }
+              }, 'image/jpeg', 0.82);
+            } else {
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+              currentSpotPhotos.push(dataUrl);
+              renderPhotoPreviews();
+            }
           };
           img.src = ev.target.result;
         };
@@ -775,6 +833,83 @@
       window.open(url, '_blank');
     }
 
+    async function updateBookingStatus(id, status) {
+      try {
+        await apiRequest('/api/admin/bookings/' + encodeURIComponent(id) + '/status', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status })
+        });
+        await loadServerState();
+      } catch (err) {
+        alert('อัปเดตสถานะไม่สำเร็จ: ' + err.message);
+      }
+    }
+
+    function renderBookingsAdmin() {
+      const badge = document.getElementById('bookingCountBadge');
+      if (badge) badge.textContent = serverBookings.length;
+      const body = document.getElementById('bookingTableBody');
+      if (!body) return;
+      if (serverBookings.length === 0) {
+        body.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#6B7280;">ยังไม่มีรายการจองจากหน้าเว็บ</td></tr>';
+        return;
+      }
+      const statuses = ['new', 'confirmed', 'assigned', 'completed', 'cancelled'];
+      body.innerHTML = serverBookings.map(b => {
+        const opts = statuses.map(st => '<option value="' + st + '"' + (b.status === st ? ' selected' : '') + '>' + st + '</option>').join('');
+        return `
+          <tr>
+            <td><strong>${esc(b.id)}</strong><br><small style="color:#6B7280;">${esc((b.created_at || '').slice(0, 16).replace('T', ' '))}</small></td>
+            <td><strong>${esc(b.customer_name)}</strong><br><small>${esc(b.customer_contact)}</small>${b.hotel_or_note ? ('<br><small style="color:#4B5563;">📝 ' + esc(b.hotel_or_note) + '</small>') : ''}</td>
+            <td>📅 ${esc(b.travel_date)} @ ${esc(b.pickup_time)}<br><small>${esc(b.pickup_location)} • ${esc(b.pax)} ท่าน • ${esc(b.vehicle_type)} (${esc(b.trip_type)})</small><br><small>คนขับ: ${esc(b.driver_id || 'Direct')}</small></td>
+            <td><strong>฿${Number(b.estimated_total || 0).toLocaleString()}</strong>${b.promo_code ? (' <small>(' + esc(b.promo_code) + ')</small>') : ''}<br><small>มัดจำ Wise: ฿${Number(b.deposit_amount || 0).toLocaleString()} (${esc(b.payment_status || 'unpaid')})</small>${b.wise_ref ? ('<br><small>Ref: ' + esc(b.wise_ref) + '</small>') : ''}</td>
+            <td>
+              <select style="min-width:118px; padding:5px 8px; font-size:0.8rem;" onchange="updateBookingStatus('${esc(b.id)}', this.value)">${opts}</select>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function updateFeedbackStatus(id, status) {
+      try {
+        await apiRequest('/api/admin/feedbacks/' + encodeURIComponent(id) + '/status', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status })
+        });
+        await loadServerState();
+      } catch (err) {
+        alert('อัปเดตสถานะไม่สำเร็จ: ' + err.message);
+      }
+    }
+
+    function renderFeedbacksAdmin() {
+      const badge = document.getElementById('feedbackCountBadge');
+      if (badge) badge.textContent = serverFeedbacks.length;
+      const body = document.getElementById('feedbackTableBody');
+      if (!body) return;
+      if (serverFeedbacks.length === 0) {
+        body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#6B7280;">ยังไม่มีข้อเสนอแนะในระบบ</td></tr>';
+        return;
+      }
+      const statuses = ['open', 'reviewed', 'resolved'];
+      body.innerHTML = serverFeedbacks.map(f => {
+        const opts = statuses.map(st => '<option value="' + st + '"' + (f.status === st ? ' selected' : '') + '>' + st + '</option>').join('');
+        return `
+          <tr>
+            <td><small>${esc((f.created_at || '').slice(0, 16).replace('T', ' '))}</small></td>
+            <td><strong>${esc(f.category)}</strong><br><small>${esc(f.driver_ref || '-')}</small></td>
+            <td>${esc(f.details)}</td>
+            <td>
+              <select style="min-width:105px; padding:5px 8px; font-size:0.8rem;" onchange="updateFeedbackStatus(${Number(f.id)}, this.value)">${opts}</select>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function renderAllAdmin() {
       renderDrivers();
       loadPricingForm();
@@ -782,6 +917,8 @@
       renderSpots();
       renderReviewsAdmin();
       loadWiseForm();
+      renderBookingsAdmin();
+      renderFeedbacksAdmin();
     }
 
     function exportConfig() {
