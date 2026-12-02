@@ -2,6 +2,8 @@
 import type { D1Migration } from "@cloudflare/vitest-plugin";
 import { applyD1Migrations, env, SELF } from "cloudflare:test";
 import { beforeAll, describe, expect, it } from "vitest";
+import { calculateDayEstimate, DRIVE_TIME_BUFFER_MULT } from "../src/pricing";
+import type { AttractionRecord, PricingConfig } from "../src/types";
 
 interface TestEnv extends Env {
   TEST_MIGRATIONS: D1Migration[];
@@ -207,5 +209,77 @@ describe("BookWithBook Worker API", () => {
       const html = await r.text();
       expect(html).toContain('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />');
     }
+  });
+
+  it("Applies +40% travel time buffer so extra stops realistically trigger OT fees", () => {
+    expect(DRIVE_TIME_BUFFER_MULT).toBe(1.4);
+    const makeSpot = (id: string, driveMins: number, duration: number): AttractionRecord => ({
+      id,
+      zone: "Mae Rim & Samoeng",
+      zoneTh: "แม่ริม & สะเมิง",
+      name: { th: id, en: id, zh: id },
+      duration,
+      driveMins,
+      feeThai: 0,
+      feeForeign: 0,
+      ethical: false,
+      farZone: false,
+      fact: { th: "", en: "", zh: "" },
+      photos: ["https://example.com/p.jpg"],
+    });
+    const map = new Map<string, AttractionRecord>([
+      ["s1", makeSpot("s1", 55, 75)],
+      ["s2", makeSpot("s2", 50, 60)],
+      ["s3", makeSpot("s3", 50, 60)],
+      ["s4", makeSpot("s4", 50, 75)],
+      ["s5", makeSpot("s5", 45, 75)],
+    ]);
+    const pricing: PricingConfig = {
+      sedanBase: 2200,
+      suvBase: 2700,
+      vanBase: 3200,
+      anchorMarkupPercent: 20,
+      halfDayMultiplier: 0.65,
+      overtimePerHour: 350,
+      includedHoursFullDay: 10,
+      includedHoursHalfDay: 5,
+      crossZoneNear: 800,
+      crossZoneFar: 1000,
+      depositMode: "percent",
+      depositValue: 30,
+    };
+
+    const threeStops = calculateDayEstimate({
+      daySlots: [{ id: "s1", duration: 75 }, { id: "s2", duration: 60 }, { id: "s3", duration: 60 }],
+      attractionsMap: map,
+      pricing,
+      zoneAdjacency: {},
+      pax: 2,
+      tripType: "full",
+      vehicleType: "sedan",
+      ticketType: "thai",
+      promo: null,
+    });
+    expect(threeStops.otFee).toBe(0);
+
+    const fiveStops = calculateDayEstimate({
+      daySlots: [
+        { id: "s1", duration: 75 },
+        { id: "s2", duration: 60 },
+        { id: "s3", duration: 60 },
+        { id: "s4", duration: 75 },
+        { id: "s5", duration: 75 },
+      ],
+      attractionsMap: map,
+      pricing,
+      zoneAdjacency: {},
+      pax: 2,
+      tripType: "full",
+      vehicleType: "sedan",
+      ticketType: "thai",
+      promo: null,
+    });
+    expect(fiveStops.otFee).toBeGreaterThan(0);
+    expect(fiveStops.grandTotal).toBeGreaterThan(threeStops.grandTotal);
   });
 });

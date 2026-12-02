@@ -703,7 +703,7 @@
               </div>
               <div class="stat-cell">
                 <div class="stat-val" id="statDriveMins">0 นาที</div>
-                <div class="stat-lbl" data-i18n="statDrive">เวลาเดินทางบนรถ</div>
+                <div class="stat-lbl" data-i18n="statDrive">เวลาเดินทาง (+40% เผื่อรถติด)</div>
               </div>
               <div class="stat-cell">
                 <div class="stat-val" id="statStops">0 จุด</div>
@@ -1108,7 +1108,7 @@
         sumTitle: 'สรุปค่าบริการรถ & ประมาณการค่าเข้าชมแยกชัดเจน',
         priceSubCaption: 'ค่าบริการรถพร้อมคนขับสุทธิ (ไม่รวมค่าบัตรเข้าชมสถานที่)',
         statHours: 'เวลารวมทั้งวัน',
-        statDrive: 'เวลาเดินทางบนรถ',
+        statDrive: 'เวลาเดินทาง (+40% เผื่อรถติด)',
         statStops: 'จำนวนจุดเช็คอิน',
         promoQuickBtn: 'ใช้โค้ดแนะนำ',
         promoPlaceholder: 'กรอกโค้ดส่วนลด',
@@ -1196,7 +1196,7 @@
         sumTitle: 'Vehicle Rate & Gate Tickets Breakdown',
         priceSubCaption: 'Net Private Vehicle + Driver (Excludes attraction gate tickets)',
         statHours: 'Total Day Time',
-        statDrive: 'Drive Time',
+        statDrive: 'Drive Time (+40% traffic buffer)',
         statStops: 'Selected Stops',
         promoQuickBtn: 'Apply Promo',
         promoPlaceholder: 'Enter promo code',
@@ -1284,7 +1284,7 @@
         sumTitle: '包车费用与景区门票明细（分开展示）',
         priceSubCaption: '净包车含司机费用（不含景点门票）',
         statHours: '全天总时长',
-        statDrive: '车程时间',
+        statDrive: '预计车程（含40%拥堵缓冲）',
         statStops: '打卡景点数',
         promoQuickBtn: '使用优惠码',
         promoPlaceholder: '输入优惠码',
@@ -1432,13 +1432,13 @@
 
       var zonePool = CMS.attractions.filter(function (a) { return a.zone === chosenZone; }).sort(function () { return Math.random() - 0.5; });
       var limitMins = state.tripType === 'half' ? 270 : 540;
-      var accMins = 35;
+      var accMins = calcBufferedReturnDrive();
       var picked = [];
 
       for (var i = 0; i < zonePool.length; i++) {
         var spot = zonePool[i];
         if (picked.length >= 3) break;
-        var legDrive = picked.length === 0 ? spot.driveMins : Math.round(spot.driveMins * 0.65);
+        var legDrive = calcBufferedLegDrive(spot.driveMins, picked.length === 0);
         if (accMins + spot.duration + legDrive <= limitMins || picked.length === 0) {
           picked.push({ id: spot.id, duration: spot.duration });
           accMins += spot.duration + legDrive;
@@ -1770,6 +1770,17 @@
       return { isCrossNear: nonAdjacent, uniqueZones: uniqueZones };
     }
 
+    var DRIVE_BUFFER_MULT = 1.4; // +40% buffer for real-world traffic & en-route stops
+
+    function calcBufferedLegDrive(rawDriveMins, isFirstLeg) {
+      var baseLegDrive = isFirstLeg ? rawDriveMins : Math.round(rawDriveMins * 0.75);
+      return Math.round(baseLegDrive * DRIVE_BUFFER_MULT);
+    }
+
+    function calcBufferedReturnDrive() {
+      return Math.round(35 * DRIVE_BUFFER_MULT);
+    }
+
     function calculateDayMetrics(dayItems) {
       var stayMins = 0, driveMins = 0, ticketPerPax = 0, hasFarZone = false;
       var startClockMins = parsePickupMins();
@@ -1779,7 +1790,7 @@
       dayItems.forEach(function (slot, idx) {
         var a = CMS.attractions.find(function (x) { return x.id === slot.id; });
         if (!a) return;
-        var legDrive = idx === 0 ? a.driveMins : Math.round(a.driveMins * 0.75);
+        var legDrive = calcBufferedLegDrive(a.driveMins, idx === 0);
         cursorMins += legDrive;
         var arriveStr = formatMinsToClock(cursorMins);
         cursorMins += slot.duration;
@@ -1792,7 +1803,7 @@
         if (a.farZone) hasFarZone = true;
       });
 
-      var returnDrive = dayItems.length > 0 ? 35 : 0;
+      var returnDrive = dayItems.length > 0 ? calcBufferedReturnDrive() : 0;
       if (dayItems.length > 0) {
         driveMins += returnDrive;
         cursorMins += returnDrive;
