@@ -129,4 +129,83 @@ describe("BookWithBook Worker API", () => {
     expect(mediaRes.status).toBe(200);
     expect(mediaRes.headers.get("Content-Type")).toBe("image/jpeg");
   });
+
+  it("POST /api/bookings saves marketing lead fields with save_lead channel", async () => {
+    const res = await SELF.fetch("https://example.com/api/bookings", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "CF-IPCountry": "SG",
+      },
+      body: JSON.stringify({
+        driverSlug: "somchai",
+        customerName: "Lead Prospect",
+        customerContact: "",
+        customerEmail: "lead@example.com",
+        travelDate: "2026-12-25",
+        pickupTime: "09:00",
+        pickupLocation: "Chiang Mai Airport (CNX)",
+        pax: 4,
+        tripType: "full",
+        vehicleType: "sedan",
+        ticketType: "foreign",
+        travelerGroup: "family",
+        airportTransfer: true,
+        marketingConsent: true,
+        lang: "en",
+        bookingMode: "preset",
+        utmSource: "tiktok",
+        utmMedium: "bio",
+        utmCampaign: "cnx-winter",
+        referrer: "https://www.tiktok.com/",
+        channel: "save_lead",
+        days: [[{ id: "doi-suthep", duration: 90 }]],
+      }),
+    });
+    expect(res.status).toBe(201);
+    const created = (await res.json()) as { ok: boolean; bookingId: string; status: string };
+    expect(created.ok).toBe(true);
+    expect(created.status).toBe("lead");
+
+    const testEnv = env as TestEnv;
+    const row = await testEnv.DB.prepare("SELECT * FROM bookings WHERE id = ?1")
+      .bind(created.bookingId)
+      .first<Record<string, unknown>>();
+    expect(row).toBeTruthy();
+    expect(row?.status).toBe("lead");
+    expect(row?.channel).toBe("save_lead");
+    expect(row?.customer_email).toBe("lead@example.com");
+    expect(row?.traveler_group).toBe("family");
+    expect(row?.airport_transfer).toBe(1);
+    expect(row?.marketing_consent).toBe(1);
+    expect(row?.lang).toBe("en");
+    expect(row?.country).toBe("SG");
+    expect(row?.booking_mode).toBe("preset");
+    expect(row?.utm_source).toBe("tiktok");
+    expect(row?.utm_medium).toBe("bio");
+    expect(row?.utm_campaign).toBe("cnx-winter");
+  });
+
+  it("Enforces SEO index on Admin root vs strict noindex on driver links and internal pages", async () => {
+    const adminRoot = await SELF.fetch("https://example.com/");
+    expect(adminRoot.status).toBe(200);
+    expect(adminRoot.headers.get("X-Robots-Tag")).toBe("index, follow");
+    const rootHtml = await adminRoot.text();
+    expect(rootHtml).toContain('<meta name="robots" content="index, follow" />');
+    expect(rootHtml).toContain('<link rel="canonical" href="https://bookwithbook.com/" />');
+
+    const driverLink = await SELF.fetch("https://example.com/?d=somchai");
+    expect(driverLink.status).toBe(200);
+    expect(driverLink.headers.get("X-Robots-Tag")).toBe("noindex, nofollow, noarchive, nosnippet");
+    const driverHtml = await driverLink.text();
+    expect(driverHtml).toContain('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />');
+
+    for (const internalPath of ["/admin.html", "/qr-poster.html", "/partner.html", "/admin", "/qr-poster", "/partner"]) {
+      const r = await SELF.fetch(`https://example.com${internalPath}`);
+      expect(r.status).toBe(200);
+      expect(r.headers.get("X-Robots-Tag")).toBe("noindex, nofollow, noarchive, nosnippet");
+      const html = await r.text();
+      expect(html).toContain('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />');
+    }
+  });
 });

@@ -1,5 +1,13 @@
 User-agent: *
 Allow: /
+Disallow: /*?d=
+Disallow: /*?*d=
+Disallow: /admin
 Disallow: /admin.html
+Disallow: /qr-poster
 Disallow: /qr-poster.html
+Disallow: /partner
+Disallow: /partner.html
 Disallow: /api/
+
+Sitemap: https://bookwithbook.com/sitemap.xml

@@ -263,12 +263,24 @@
     <div id="tabBookings" class="tab-pane">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <h2 style="margin-bottom:0;">📋 รายการจองทริปจากหน้าเว็บ (บันทึกลง D1)</h2>
-          <button class="btn btn-gray" style="padding:6px 12px; font-size:0.8rem;" onclick="loadServerState()">🔄 รีเฟรช</button>
+          <h2 style="margin-bottom:0;">📋 รายการจอง &amp; Lead จากหน้าเว็บ (บันทึกลง D1)</h2>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="bookingStatusFilter" onchange="renderBookingsAdmin()" style="padding:6px 10px; font-size:0.8rem; min-width:130px;">
+              <option value="ALL">ทุกสถานะ (All)</option>
+              <option value="lead">📩 lead (Saved Lead)</option>
+              <option value="new">🆕 new</option>
+              <option value="confirmed">✅ confirmed</option>
+              <option value="assigned">🚘 assigned</option>
+              <option value="completed">🏁 completed</option>
+              <option value="cancelled">❌ cancelled</option>
+            </select>
+            <button class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem;" onclick="exportBookingsCsv()">📥 Export Leads (CSV)</button>
+            <button class="btn btn-gray" style="padding:6px 12px; font-size:0.8rem;" onclick="loadServerState()">🔄 รีเฟรช</button>
+          </div>
         </div>
         <table>
           <thead>
-            <tr><th>รหัสจอง / วันที่สร้าง</th><th>ลูกค้า &amp; ช่องทางติดต่อ</th><th>วันเดินทาง / รถ / คนขับ</th><th>ยอดประเมิน &amp; มัดจำ Wise</th><th>สถานะ</th></tr>
+            <tr><th>รหัสจอง / แหล่งที่มา (UTM)</th><th>ลูกค้า &amp; ข้อมูลการตลาด (Lead)</th><th>วันเดินทาง / รถ / คนขับ</th><th>ยอดประเมิน &amp; มัดจำ Wise</th><th>สถานะ</th></tr>
           </thead>
           <tbody id="bookingTableBody"></tbody>
         </table>
@@ -846,22 +858,97 @@
       }
     }
 
+    function csvCell(val) {
+      const s = String(val === null || val === undefined ? '' : val).replace(/\r?\n/g, ' ');
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    function exportBookingsCsv() {
+      const filterEl = document.getElementById('bookingStatusFilter');
+      const filterVal = filterEl ? filterEl.value : 'ALL';
+      const rows = filterVal === 'ALL'
+        ? serverBookings
+        : serverBookings.filter(b => b.status === filterVal);
+      if (!rows.length) return alert('ไม่มีข้อมูลสำหรับ Export ในตัวกรองนี้');
+      const headers = [
+        'booking_id', 'created_at', 'status', 'channel', 'driver_id',
+        'customer_name', 'customer_contact', 'customer_email', 'traveler_group',
+        'airport_transfer', 'marketing_consent', 'lang', 'country',
+        'travel_date', 'pickup_time', 'pickup_location', 'pax',
+        'trip_type', 'vehicle_type', 'ticket_type', 'promo_code',
+        'estimated_total', 'deposit_amount', 'payment_status', 'wise_ref',
+        'booking_mode', 'utm_source', 'utm_medium', 'utm_campaign', 'referrer',
+        'hotel_or_note'
+      ];
+      const csvLines = [headers.join(',')];
+      rows.forEach(b => {
+        csvLines.push([
+          b.id, b.created_at, b.status, b.channel, b.driver_id || 'Direct',
+          b.customer_name, b.customer_contact, b.customer_email || '', b.traveler_group || '',
+          Number(b.airport_transfer) ? 'Yes' : 'No',
+          Number(b.marketing_consent) ? 'Yes' : 'No',
+          b.lang || '', b.country || '',
+          b.travel_date, b.pickup_time, b.pickup_location, b.pax,
+          b.trip_type, b.vehicle_type, b.ticket_type, b.promo_code || '',
+          b.estimated_total || 0, b.deposit_amount || 0, b.payment_status || 'unpaid', b.wise_ref || '',
+          b.booking_mode || '', b.utm_source || '', b.utm_medium || '', b.utm_campaign || '', b.referrer || '',
+          b.hotel_or_note || ''
+        ].map(csvCell).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bookwithbook-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
+      a.click();
+    }
+
     function renderBookingsAdmin() {
       const badge = document.getElementById('bookingCountBadge');
       if (badge) badge.textContent = serverBookings.length;
       const body = document.getElementById('bookingTableBody');
       if (!body) return;
-      if (serverBookings.length === 0) {
-        body.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#6B7280;">ยังไม่มีรายการจองจากหน้าเว็บ</td></tr>';
+      const filterEl = document.getElementById('bookingStatusFilter');
+      const filterVal = filterEl ? filterEl.value : 'ALL';
+      const filtered = filterVal === 'ALL'
+        ? serverBookings
+        : serverBookings.filter(b => b.status === filterVal);
+      if (filtered.length === 0) {
+        body.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#6B7280;">ยังไม่มีรายการในหมวดนี้</td></tr>';
         return;
       }
-      const statuses = ['new', 'confirmed', 'assigned', 'completed', 'cancelled'];
-      body.innerHTML = serverBookings.map(b => {
+      const statuses = ['lead', 'new', 'confirmed', 'assigned', 'completed', 'cancelled'];
+      body.innerHTML = filtered.map(b => {
         const opts = statuses.map(st => '<option value="' + st + '"' + (b.status === st ? ' selected' : '') + '>' + st + '</option>').join('');
+        const leadBadge = b.status === 'lead'
+          ? '<span style="display:inline-block; background:#FEF3C7; color:#92400E; padding:1px 6px; border-radius:999px; font-size:0.7rem; font-weight:700; margin-left:4px;">LEAD</span>'
+          : '';
+        const marketBits = [
+          b.country ? ('🌍 ' + esc(b.country)) : '',
+          b.lang ? ('🗣️ ' + esc(String(b.lang).toUpperCase())) : '',
+          b.booking_mode ? ('🧩 ' + esc(b.booking_mode)) : '',
+          b.channel ? ('📲 ' + esc(b.channel)) : ''
+        ].filter(Boolean).join(' • ');
+        const utmBits = [b.utm_source, b.utm_medium, b.utm_campaign].filter(Boolean).map(esc).join(' / ');
+        const leadTags = [
+          b.traveler_group ? ('👥 ' + esc(b.traveler_group)) : '',
+          Number(b.airport_transfer) ? '✈️ Airport CNX' : '',
+          Number(b.marketing_consent) ? '✅ PDPA OK' : ''
+        ].filter(Boolean).join(' • ');
         return `
           <tr>
-            <td><strong>${esc(b.id)}</strong><br><small style="color:#6B7280;">${esc((b.created_at || '').slice(0, 16).replace('T', ' '))}</small></td>
-            <td><strong>${esc(b.customer_name)}</strong><br><small>${esc(b.customer_contact)}</small>${b.hotel_or_note ? ('<br><small style="color:#4B5563;">📝 ' + esc(b.hotel_or_note) + '</small>') : ''}</td>
+            <td>
+              <strong>${esc(b.id)}</strong>${leadBadge}
+              <br><small style="color:#6B7280;">${esc((b.created_at || '').slice(0, 16).replace('T', ' '))}</small>
+              ${marketBits ? ('<br><small style="color:#065F46;">' + marketBits + '</small>') : ''}
+              ${utmBits ? ('<br><small style="color:#6B7280;">UTM: ' + utmBits + '</small>') : ''}
+            </td>
+            <td>
+              <strong>${esc(b.customer_name)}</strong>
+              <br><small>${esc(b.customer_contact)}</small>
+              ${b.customer_email ? ('<br><small style="color:#1D4ED8;">✉️ ' + esc(b.customer_email) + '</small>') : ''}
+              ${leadTags ? ('<br><small style="color:#047857;">' + leadTags + '</small>') : ''}
+              ${b.hotel_or_note ? ('<br><small style="color:#4B5563;">📝 ' + esc(b.hotel_or_note) + '</small>') : ''}
+            </td>
             <td>📅 ${esc(b.travel_date)} @ ${esc(b.pickup_time)}<br><small>${esc(b.pickup_location)} • ${esc(b.pax)} ท่าน • ${esc(b.vehicle_type)} (${esc(b.trip_type)})</small><br><small>คนขับ: ${esc(b.driver_id || 'Direct')}</small></td>
             <td><strong>฿${Number(b.estimated_total || 0).toLocaleString()}</strong>${b.promo_code ? (' <small>(' + esc(b.promo_code) + ')</small>') : ''}<br><small>มัดจำ Wise: ฿${Number(b.deposit_amount || 0).toLocaleString()} (${esc(b.payment_status || 'unpaid')})</small>${b.wise_ref ? ('<br><small>Ref: ' + esc(b.wise_ref) + '</small>') : ''}</td>
             <td>

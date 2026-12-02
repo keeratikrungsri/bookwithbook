@@ -90,33 +90,53 @@ app.get("/api/bootstrap", async (c) => {
 });
 
 // Public booking submission -> stores in D1 + optional LINE push
-const bookingSchema = z.object({
-  driverSlug: z.string().trim().max(64).optional().default(""),
-  customerName: z.string().trim().min(1).max(120),
-  customerContact: z.string().trim().min(3).max(160),
-  travelDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  pickupTime: z.string().trim().min(3).max(16),
-  pickupLocation: z.string().trim().min(1).max(160),
-  hotelOrNote: z.string().trim().max(500).optional().default(""),
-  pax: z.number().int().min(1).max(15),
-  tripType: z.enum(["half", "full"]),
-  vehicleType: z.enum(["sedan", "suv", "van"]),
-  ticketType: z.enum(["thai", "foreign"]),
-  promoCode: z.string().trim().max(32).optional().default(""),
-  wiseRef: z.string().trim().max(120).optional().default(""),
-  channel: z.enum(["whatsapp", "line", "wechat", "copy"]),
-  days: z
-    .array(
-      z.array(
-        z.object({
-          id: z.string().trim().min(1).max(80),
-          duration: z.number().int().min(10).max(720).optional(),
-        }),
-      ),
-    )
-    .min(1)
-    .max(14),
-});
+const bookingSchema = z
+  .object({
+    driverSlug: z.string().trim().max(64).optional().default(""),
+    customerName: z.string().trim().min(1).max(120),
+    customerContact: z.string().trim().max(160).optional().default(""),
+    customerEmail: z.string().trim().email().max(160).optional().or(z.literal("")).default(""),
+    travelDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    pickupTime: z.string().trim().min(3).max(16),
+    pickupLocation: z.string().trim().min(1).max(160),
+    hotelOrNote: z.string().trim().max(500).optional().default(""),
+    pax: z.number().int().min(1).max(15),
+    tripType: z.enum(["half", "full"]),
+    vehicleType: z.enum(["sedan", "suv", "van"]),
+    ticketType: z.enum(["thai", "foreign"]),
+    promoCode: z.string().trim().max(32).optional().default(""),
+    wiseRef: z.string().trim().max(120).optional().default(""),
+    travelerGroup: z.enum(["", "solo", "couple", "family", "friends", "senior", "business"]).optional().default(""),
+    airportTransfer: z.boolean().optional().default(false),
+    marketingConsent: z.boolean().optional().default(false),
+    lang: z.enum(["th", "en", "zh"]).optional().default("th"),
+    bookingMode: z.enum(["preset", "surprise", "custom", ""]).optional().default(""),
+    utmSource: z.string().trim().max(100).optional().default(""),
+    utmMedium: z.string().trim().max(100).optional().default(""),
+    utmCampaign: z.string().trim().max(120).optional().default(""),
+    referrer: z.string().trim().max(250).optional().default(""),
+    channel: z.enum(["whatsapp", "line", "wechat", "copy", "save_lead"]),
+    days: z
+      .array(
+        z.array(
+          z.object({
+            id: z.string().trim().min(1).max(80),
+            duration: z.number().int().min(10).max(720).optional(),
+          }),
+        ),
+      )
+      .min(1)
+      .max(14),
+  })
+  .superRefine((val, ctx) => {
+    if (val.customerContact.length < 3 && val.customerEmail.length < 5) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["customerContact"],
+        message: "Provide customerContact or customerEmail",
+      });
+    }
+  });
 
 async function sendLineBookingNotification(env: WorkerEnv, text: string): Promise<void> {
   if (!env.LINE_CHANNEL_ACCESS_TOKEN || !env.LINE_ADMIN_USER_ID) return;
@@ -191,20 +211,33 @@ app.post("/api/bookings", async (c) => {
     : 0;
   const wiseRef = input.wiseRef.trim();
   const paymentStatus = wiseRef ? "deposit_reported" : "unpaid";
+  const bookingStatus = input.channel === "save_lead" ? "lead" : "new";
+  const effectiveContact = input.customerContact || input.customerEmail;
+  const cfCountryRaw =
+    (c.req.raw as Request & { cf?: { country?: string } }).cf?.country ||
+    c.req.header("CF-IPCountry") ||
+    "";
+  const country = cfCountryRaw.trim().toUpperCase().slice(0, 8);
 
   await c.env.DB.prepare(
     `INSERT INTO bookings (
       id, driver_id, customer_name, customer_contact, travel_date,
       pickup_time, pickup_location, hotel_or_note, pax, trip_type,
       vehicle_type, ticket_type, promo_code, estimated_total, deposit_amount, wise_ref, payment_status,
-      itinerary_json, channel, status
-    ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, 'new')`,
+      itinerary_json, channel, status,
+      customer_email, traveler_group, airport_transfer, marketing_consent,
+      lang, country, booking_mode, utm_source, utm_medium, utm_campaign, referrer
+    ) VALUES (
+      ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10,
+      ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20,
+      ?21, ?22, ?23, ?24, ?25, ?26, ?27, ?28, ?29, ?30, ?31
+    )`,
   )
     .bind(
       bookingId,
       driver ? driver.id : null,
       input.customerName,
-      input.customerContact,
+      effectiveContact,
       input.travelDate,
       input.pickupTime,
       input.pickupLocation,
@@ -220,6 +253,18 @@ app.post("/api/bookings", async (c) => {
       paymentStatus,
       JSON.stringify(input.days),
       input.channel,
+      bookingStatus,
+      input.customerEmail,
+      input.travelerGroup,
+      input.airportTransfer ? 1 : 0,
+      input.marketingConsent ? 1 : 0,
+      input.lang,
+      country,
+      input.bookingMode,
+      input.utmSource,
+      input.utmMedium,
+      input.utmCampaign,
+      input.referrer,
     )
     .run();
 
@@ -230,11 +275,18 @@ app.post("/api/bookings", async (c) => {
   }
 
   const notifyText = [
-    `🆕 NEW BOOKING: ${bookingId}`,
-    `👤 ${input.customerName} (${input.customerContact})`,
+    bookingStatus === "lead" ? `📩 NEW SAVED LEAD: ${bookingId}` : `🆕 NEW BOOKING: ${bookingId}`,
+    `👤 ${input.customerName} (${effectiveContact})`,
+    input.customerEmail && input.customerEmail !== effectiveContact ? `✉️ Email: ${input.customerEmail}` : "",
     `📅 Date: ${input.travelDate} @ ${input.pickupTime} (${input.pickupLocation})`,
-    `👥 Pax: ${input.pax} | Car: ${input.vehicleType.toUpperCase()} (${input.tripType})`,
+    `👥 Pax: ${input.pax}${input.travelerGroup ? ` [${input.travelerGroup}]` : ""} | Car: ${input.vehicleType.toUpperCase()} (${input.tripType})`,
     driver ? `🚘 Driver: ${driver.name} (${driver.plate})` : "🌐 Direct Booking",
+    country || input.lang ? `🌍 Market: ${country || "-"} | Lang: ${input.lang.toUpperCase()}` : "",
+    input.airportTransfer ? "✈️ Airport Transfer: Yes" : "",
+    input.marketingConsent ? "✅ Marketing Consent: Yes (PDPA)" : "",
+    input.bookingMode || input.utmSource
+      ? `📊 Mode: ${input.bookingMode || "-"}${input.utmSource ? ` | UTM: ${input.utmSource}/${input.utmMedium || "-"}` : ""}`
+      : "",
     `🚗 Vehicle Total: ฿${carTotal.toLocaleString()}`,
     `🎟️ Est. Tickets (Guest pays at gate): ฿${ticketTotal.toLocaleString()}`,
     depositAmount > 0 ? `💙 Wise Deposit (Vehicle): ฿${depositAmount.toLocaleString()}${wiseRef ? ` (Ref: ${wiseRef})` : ""}` : "",
@@ -249,6 +301,7 @@ app.post("/api/bookings", async (c) => {
     {
       ok: true,
       bookingId,
+      status: bookingStatus,
       carTotal,
       ticketTotal,
       estimatedTotal,
@@ -361,7 +414,7 @@ app.get("/api/admin/state", async (c) => {
     getPromoCodes(c.env.DB, false),
     getAttractions(c.env.DB, false),
     getReviews(c.env.DB, false),
-    c.env.DB.prepare("SELECT * FROM bookings ORDER BY created_at DESC LIMIT 100").all(),
+    c.env.DB.prepare("SELECT * FROM bookings ORDER BY created_at DESC LIMIT 500").all(),
     c.env.DB.prepare("SELECT * FROM feedbacks ORDER BY created_at DESC LIMIT 100").all(),
   ]);
 
@@ -641,7 +694,7 @@ app.delete("/api/admin/reviews/:id", async (c) => {
 app.patch("/api/admin/bookings/:id/status", async (c) => {
   const id = c.req.param("id").trim();
   const body = (await c.req.json().catch(() => null)) as { status?: string } | null;
-  const allowed = new Set(["new", "confirmed", "assigned", "completed", "cancelled"]);
+  const allowed = new Set(["lead", "new", "confirmed", "assigned", "completed", "cancelled"]);
   if (!body?.status || !allowed.has(body.status)) {
     return c.json({ ok: false, error: "Invalid booking status" }, 400);
   }
@@ -701,7 +754,77 @@ app.post("/api/admin/upload", async (c) => {
   return c.json({ ok: true, key, url: `/media/${key}` }, 201);
 });
 
-// Fall back to static assets
-app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
+// Fall back to static assets with strict per-route SEO enforcement:
+// - Admin main site ("/" or "/index.html" WITHOUT "?d=") -> index, follow + canonical
+// - Driver personal links ("?d=...") and internal pages ("/admin*", "/qr-poster*", "/partner*") -> strict noindex
+const NOINDEX_PATH_PREFIXES = ["/admin", "/qr-poster", "/partner"];
+
+class SeoHeadRewriter {
+  constructor(private readonly noIndex: boolean) {}
+
+  element(el: Element): void {
+    if (this.noIndex) {
+      el.append(
+        '\n  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />\n  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />',
+        { html: true },
+      );
+    } else {
+      el.append(
+        '\n  <meta name="robots" content="index, follow" />\n  <link rel="canonical" href="https://bookwithbook.com/" />',
+        { html: true },
+      );
+    }
+  }
+}
+
+app.all("*", async (c) => {
+  const url = new URL(c.req.url);
+  const path = url.pathname.toLowerCase();
+  const hasDriverParam = url.searchParams.has("d");
+  const isPrivatePage = NOINDEX_PATH_PREFIXES.some(
+    (prefix) => path === prefix || path === `${prefix}.html` || path.startsWith(`${prefix}/`),
+  );
+  const isPublicRoot = path === "/" || path === "/index.html";
+  const shouldControlSeo = isPublicRoot || isPrivatePage || hasDriverParam;
+
+  let assetReq = c.req.raw;
+  if (shouldControlSeo) {
+    const reqHeaders = new Headers(c.req.raw.headers);
+    reqHeaders.delete("if-none-match");
+    reqHeaders.delete("if-modified-since");
+    assetReq = new Request(c.req.raw.url, {
+      method: c.req.method,
+      headers: reqHeaders,
+    });
+  }
+
+  const assetRes = await c.env.ASSETS.fetch(assetReq);
+  if (!shouldControlSeo) {
+    return assetRes;
+  }
+
+  const noIndex = isPrivatePage || hasDriverParam;
+  const headers = new Headers(assetRes.headers);
+  if (noIndex) {
+    headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+    headers.set("Cache-Control", "private, no-cache, no-store, must-revalidate");
+  } else {
+    headers.set("X-Robots-Tag", "index, follow");
+  }
+
+  const contentType = headers.get("content-type") || "";
+  if (assetRes.status >= 200 && assetRes.status < 300 && contentType.includes("text/html")) {
+    const rewritten = new HTMLRewriter()
+      .on("head", new SeoHeadRewriter(noIndex))
+      .transform(new Response(assetRes.body, { status: assetRes.status, statusText: assetRes.statusText, headers }));
+    return rewritten;
+  }
+
+  return new Response(assetRes.body, {
+    status: assetRes.status,
+    statusText: assetRes.statusText,
+    headers,
+  });
+});
 
 export default app;

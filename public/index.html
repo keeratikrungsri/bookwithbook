@@ -759,8 +759,26 @@
             <div class="booking-form-box" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); border-radius:12px; padding:10px 12px; margin-bottom:10px; display:grid; gap:7px;">
               <div style="font-size:0.78rem; font-weight:800; color:#FDE68A;" data-i18n="custBoxTitle">📋 ข้อมูลผู้จองสำหรับออกรหัสการจอง (บันทึกในระบบทันที)</div>
               <input type="text" id="custName" data-i18n-placeholder="custNamePh" placeholder="ชื่อ-นามสกุล หรือชื่อเล่น *" style="padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.95); color:#1C2522; font-family:inherit; font-size:0.82rem;" />
-              <input type="text" id="custContact" data-i18n-placeholder="custContactPh" placeholder="เบอร์โทร / LINE ID / WhatsApp / Email *" style="padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.95); color:#1C2522; font-family:inherit; font-size:0.82rem;" />
+              <input type="text" id="custContact" data-i18n-placeholder="custContactPh" placeholder="เบอร์โทร / LINE ID / WhatsApp *" style="padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.95); color:#1C2522; font-family:inherit; font-size:0.82rem;" />
+              <input type="email" id="custEmail" data-i18n-placeholder="custEmailPh" placeholder="อีเมลสำหรับรับแผนทริปและโปรโมชัน (ไม่บังคับ)" style="padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.95); color:#1C2522; font-family:inherit; font-size:0.82rem;" />
+              <select id="custTravelerGroup" style="padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.95); color:#1C2522; font-family:inherit; font-size:0.82rem;">
+                <option value="" data-i18n="groupDefault">👥 กลุ่มผู้เดินทาง (ไม่ระบุ)</option>
+                <option value="couple" data-i18n="groupCouple">💑 คู่รัก / ฮันนีมูน (Couple)</option>
+                <option value="family" data-i18n="groupFamily">👨‍👩‍👧‍👦 ครอบครัวมีเด็ก (Family)</option>
+                <option value="friends" data-i18n="groupFriends">👯 แก๊งเพื่อน (Friends)</option>
+                <option value="senior" data-i18n="groupSenior">🧓 ผู้สูงอายุ / ญาติผู้ใหญ่ (Senior)</option>
+                <option value="solo" data-i18n="groupSolo">🎒 เที่ยวคนเดียว (Solo)</option>
+                <option value="business" data-i18n="groupBusiness">💼 ติดต่องาน / วีไอพี (Business)</option>
+              </select>
               <input type="text" id="custHotelNote" data-i18n-placeholder="custNotePh" placeholder="ชื่อโรงแรมจุดรับ / จำนวนกระเป๋า / หมายเหตุ (ถ้ามี)" style="padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.95); color:#1C2522; font-family:inherit; font-size:0.82rem;" />
+              <label style="display:flex; align-items:flex-start; gap:7px; font-size:0.76rem; color:#ECFDF5; cursor:pointer; line-height:1.35;">
+                <input type="checkbox" id="custAirportTransfer" style="margin-top:2px; accent-color:#F59E0B;" />
+                <span data-i18n="airportLbl">✈️ ต้องการบริการรับ-ส่งสนามบินเชียงใหม่ (CNX) ด้วย</span>
+              </label>
+              <label style="display:flex; align-items:flex-start; gap:7px; font-size:0.75rem; color:#D1FAE5; cursor:pointer; line-height:1.35;">
+                <input type="checkbox" id="custMarketingConsent" style="margin-top:2px; accent-color:#10B981;" />
+                <span data-i18n="pdpaConsentLbl">📩 ยินยอมรับแผนทริป ส่วนลดพิเศษ และข่าวสารท่องเที่ยวเชียงใหม่ (PDPA)</span>
+              </label>
               <div id="bookingRefBox" style="display:none; background:#065F46; border:1px solid #6EE7B7; color:#ECFDF5; border-radius:8px; padding:7px 10px; font-size:0.78rem; font-weight:700;"></div>
             </div>
 
@@ -776,6 +794,9 @@
               </button>
               <button type="button" class="btn btn-copy" onclick="sendBooking('copy')">
                 <span>📋</span> <span id="btnCopyLabel">คัดลอกแผนทริปทั้งหมด</span>
+              </button>
+              <button type="button" class="btn" id="btnSaveLead" onclick="sendBooking('save_lead')" style="grid-column:span 2; background:rgba(255,255,255,0.14); color:#FDE68A; border:1px dashed rgba(253,230,138,0.55); font-size:0.84rem;">
+                <span>📩</span> <span data-i18n="btnSaveLead">ยังไม่จองตอนนี้ — บันทึกแผนทริปไว้ดูภายหลัง</span>
               </button>
             </div>
           </section>
@@ -928,6 +949,34 @@
     var urlParams = new URLSearchParams(window.location.search);
     var driverSlug = (urlParams.get('d') || '').trim().toLowerCase();
 
+    if (driverSlug) {
+      var existingRobots = document.querySelector('meta[name="robots"]');
+      if (existingRobots) {
+        existingRobots.setAttribute('content', 'noindex, nofollow, noarchive, nosnippet');
+      } else {
+        var metaRobots = document.createElement('meta');
+        metaRobots.name = 'robots';
+        metaRobots.content = 'noindex, nofollow, noarchive, nosnippet';
+        document.head.appendChild(metaRobots);
+      }
+    }
+
+    var utmData = { utmSource: '', utmMedium: '', utmCampaign: '', referrer: '' };
+    try {
+      var savedUtm = sessionStorage.getItem('bwb_utm_v1');
+      if (savedUtm) utmData = Object.assign(utmData, JSON.parse(savedUtm));
+      var uSrc = (urlParams.get('utm_source') || '').trim().slice(0, 100);
+      var uMed = (urlParams.get('utm_medium') || '').trim().slice(0, 100);
+      var uCmp = (urlParams.get('utm_campaign') || '').trim().slice(0, 120);
+      if (uSrc) utmData.utmSource = uSrc;
+      if (uMed) utmData.utmMedium = uMed;
+      if (uCmp) utmData.utmCampaign = uCmp;
+      if (!utmData.referrer && document.referrer) {
+        utmData.referrer = String(document.referrer).slice(0, 250);
+      }
+      sessionStorage.setItem('bwb_utm_v1', JSON.stringify(utmData));
+    } catch (e) {}
+
     if (!localStorage.getItem('jigsaw_cms_override_v61') && typeof fetch === 'function') {
       fetch('/api/bootstrap' + (driverSlug ? ('?d=' + encodeURIComponent(driverSlug)) : ''))
         .then(function (res) { return res.ok ? res.json() : null; })
@@ -971,6 +1020,7 @@
       activeZone: 'ALL',
       activeDay: 0,
       appliedPromoCode: '',
+      bookingMode: '',
       days: [[]]
     };
 
@@ -1069,7 +1119,18 @@
         wiseNote: '💡 เมื่อโอนมัดจำผ่าน Wise แล้ว กรอกรหัสอ้างอิงแล้วกดส่งจองทาง WhatsApp / LINE / WeChat ด้านล่างได้เลย',
         custBoxTitle: '📋 ข้อมูลผู้จองสำหรับออกรหัสการจอง (บันทึกในระบบทันที)',
         custNamePh: 'ชื่อ-นามสกุล หรือชื่อเล่น *',
-        custContactPh: 'เบอร์โทร / LINE ID / WhatsApp / Email *',
+        custContactPh: 'เบอร์โทร / LINE ID / WhatsApp *',
+        custEmailPh: 'อีเมลสำหรับรับแผนทริปและโปรโมชัน (ไม่บังคับ)',
+        groupDefault: '👥 กลุ่มผู้เดินทาง (ไม่ระบุ)',
+        groupCouple: '💑 คู่รัก / ฮันนีมูน (Couple)',
+        groupFamily: '👨‍👩‍👧‍👦 ครอบครัวมีเด็ก (Family)',
+        groupFriends: '👯 แก๊งเพื่อน (Friends)',
+        groupSenior: '🧓 ผู้สูงอายุ / ญาติผู้ใหญ่ (Senior)',
+        groupSolo: '🎒 เที่ยวคนเดียว (Solo)',
+        groupBusiness: '💼 ติดต่องาน / วีไอพี (Business)',
+        airportLbl: '✈️ ต้องการบริการรับ-ส่งสนามบินเชียงใหม่ (CNX) ด้วย',
+        pdpaConsentLbl: '📩 ยินยอมรับแผนทริป ส่วนลดพิเศษ และข่าวสารท่องเที่ยวเชียงใหม่ (PDPA)',
+        btnSaveLead: 'ยังไม่จองตอนนี้ — บันทึกแผนทริปไว้ดูภายหลัง',
         custNotePh: 'ชื่อโรงแรมจุดรับ / จำนวนกระเป๋า / หมายเหตุ (ถ้ามี)',
         discHeading: '⚠️ ข้อตกลงและขอบเขตการให้บริการ (โปรดอ่านก่อนจอง)',
         discBody: 'เว็บไซต์นี้เป็นเพียงเครื่องมือช่วยจัดแผนการเดินทางและคำนวณราคากลางเบื้องต้นเท่านั้น การให้บริการจริง การปรับเปลี่ยนเส้นทาง เงื่อนไขเพิ่มเติม และการชำระเงิน ขึ้นอยู่กับการตกลงกันโดยตรงระหว่างผู้โดยสารและคนขับ',
@@ -1146,7 +1207,18 @@
         wiseNote: '💡 After sending your vehicle deposit via Wise, enter the transfer ref above and send your plan via WhatsApp / LINE / WeChat below.',
         custBoxTitle: '📋 Guest Info for Booking Reference (Saved Instantly)',
         custNamePh: 'Your Name / Nickname *',
-        custContactPh: 'Phone / WhatsApp / LINE ID / Email *',
+        custContactPh: 'Phone / WhatsApp / LINE ID *',
+        custEmailPh: 'Email for trip plan & promo offers (optional)',
+        groupDefault: '👥 Traveler Group (Optional)',
+        groupCouple: '💑 Couple / Honeymoon',
+        groupFamily: '👨‍👩‍👧‍👦 Family with Kids',
+        groupFriends: '👯 Friends Group',
+        groupSenior: '🧓 Seniors / Elders',
+        groupSolo: '🎒 Solo Traveler',
+        groupBusiness: '💼 Business / VIP',
+        airportLbl: '✈️ Also need Chiang Mai Airport (CNX) pickup/drop-off',
+        pdpaConsentLbl: '📩 Agree to receive trip plan updates & special promo offers (PDPA)',
+        btnSaveLead: 'Save Trip Plan for Later (No Obligation)',
         custNotePh: 'Hotel name / luggage / special notes (optional)',
         discHeading: '⚠️ Service Scope & Disclaimer (Please Read)',
         discBody: 'This website is solely an itinerary planning and standard price estimation tool. Actual service delivery, route adjustments, extra terms, and payments are subject to direct mutual agreement between the passenger and the driver.',
@@ -1223,7 +1295,18 @@
         wiseNote: '💡 通过 Wise 支付定金后，可填写参考号并点击下方 WhatsApp / LINE / 微信发送行程单确认预订。',
         custBoxTitle: '📋 联系人信息（立即生成预订编号并存档）',
         custNamePh: '您的姓名 / 称呼 *',
-        custContactPh: '联系电话 / 微信 / LINE / WhatsApp / 邮箱 *',
+        custContactPh: '联系电话 / 微信 / LINE / WhatsApp *',
+        custEmailPh: '接收行程单与优惠券的邮箱（选填）',
+        groupDefault: '👥 出行人群类型（选填）',
+        groupCouple: '💑 情侣 / 蜜月',
+        groupFamily: '👨‍👩‍👧‍👦 亲子家庭',
+        groupFriends: '👯 朋友结伴',
+        groupSenior: '🧓 长辈同行',
+        groupSolo: '🎒 独自旅行',
+        groupBusiness: '💼 商务 / VIP',
+        airportLbl: '✈️ 需要清迈国际机场 (CNX) 接送机服务',
+        pdpaConsentLbl: '📩 同意接收行程更新及清迈包车专属优惠活动通知 (PDPA)',
+        btnSaveLead: '暂不立即下单 — 保存行程单稍后查看',
         custNotePh: '接送酒店名称 / 行李件数 / 备注（选填）',
         discHeading: '⚠️ 服务范围与免责声明（预订前请阅读）',
         discBody: '本网站仅为行程规划与标准参考报价工具。实际用车服务、路线调整、附加条款及费用支付均由乘客与司机直接协商确定。',
@@ -1319,6 +1402,7 @@
         state.activeZone = 'ALL';
         state.activeDay = 0;
         state.appliedPromoCode = '';
+        state.bookingMode = '';
         state.days = [[]];
         var tmr = new Date();
         tmr.setDate(tmr.getDate() + 1);
@@ -1361,6 +1445,7 @@
         }
       }
 
+      state.bookingMode = 'surprise';
       state.days[state.activeDay] = picked;
       saveState();
       renderAll();
@@ -1400,6 +1485,7 @@
     }
 
     function applyPreset(ids) {
+      state.bookingMode = 'preset';
       state.days[state.activeDay] = ids.map(function (id) {
         var found = CMS.attractions.find(function (a) { return a.id === id; });
         return found ? { id: found.id, duration: found.duration } : null;
@@ -1492,6 +1578,7 @@
     function addSpot(id) {
       var spot = CMS.attractions.find(function (a) { return a.id === id; });
       if (!spot) return;
+      state.bookingMode = 'custom';
       state.days[state.activeDay].push({ id: spot.id, duration: spot.duration });
       saveState();
       renderAll();
@@ -2199,13 +2286,21 @@
       var lang = state.lang || 'th';
       var custNameEl = document.getElementById('custName');
       var custContactEl = document.getElementById('custContact');
+      var custEmailEl = document.getElementById('custEmail');
+      var custGroupEl = document.getElementById('custTravelerGroup');
       var custNoteEl = document.getElementById('custHotelNote');
+      var custAirportEl = document.getElementById('custAirportTransfer');
+      var custConsentEl = document.getElementById('custMarketingConsent');
       var travelDateEl = document.getElementById('travelDate');
       var refEl = document.getElementById('wiseTransferRef');
 
       var customerName = custNameEl ? custNameEl.value.trim() : '';
       var customerContact = custContactEl ? custContactEl.value.trim() : '';
+      var customerEmail = custEmailEl ? custEmailEl.value.trim() : '';
+      var travelerGroup = custGroupEl ? custGroupEl.value : '';
       var hotelOrNote = custNoteEl ? custNoteEl.value.trim() : '';
+      var airportTransfer = Boolean(custAirportEl && custAirportEl.checked);
+      var marketingConsent = Boolean(custConsentEl && custConsentEl.checked);
       var travelDate = travelDateEl && travelDateEl.value ? travelDateEl.value.trim() : '';
       var wiseRef = refEl ? refEl.value.trim() : '';
 
@@ -2219,8 +2314,14 @@
         if (custNameEl) custNameEl.focus();
         return;
       }
-      if (!customerContact || customerContact.length < 3) {
-        showToast(lang === 'en' ? 'Please enter your phone / LINE / WhatsApp / email' : lang === 'zh' ? '请填写联系方式（电话/微信/LINE/邮箱）' : 'กรุณากรอกเบอร์โทร / LINE / WhatsApp หรืออีเมลครับ');
+      if (customerEmail && customerEmail.indexOf('@') < 1) {
+        showToast(lang === 'en' ? 'Please enter a valid email address' : lang === 'zh' ? '请填写有效的电子邮箱地址' : 'กรุณากรอกรูปแบบอีเมลให้ถูกต้องครับ');
+        if (custEmailEl) custEmailEl.focus();
+        return;
+      }
+      var hasContact = customerContact.length >= 3 || (customerEmail.length >= 5 && customerEmail.indexOf('@') > 0);
+      if (!hasContact) {
+        showToast(lang === 'en' ? 'Please enter your phone / LINE / WhatsApp or email' : lang === 'zh' ? '请填写联系方式（电话/微信/LINE 或邮箱）' : 'กรุณากรอกเบอร์โทร / LINE / WhatsApp หรืออีเมลครับ');
         if (custContactEl) custContactEl.focus();
         return;
       }
@@ -2243,7 +2344,8 @@
           body: JSON.stringify({
             driverSlug: activeDriver ? activeDriver.id : (driverSlug || ''),
             customerName: customerName,
-            customerContact: customerContact,
+            customerContact: customerContact || customerEmail,
+            customerEmail: customerEmail,
             travelDate: travelDate,
             pickupTime: document.getElementById('pickupTime').value,
             pickupLocation: document.getElementById('pickupLoc').value,
@@ -2254,6 +2356,15 @@
             ticketType: state.ticketType,
             promoCode: state.appliedPromoCode || '',
             wiseRef: wiseRef,
+            travelerGroup: travelerGroup,
+            airportTransfer: airportTransfer,
+            marketingConsent: marketingConsent,
+            lang: lang,
+            bookingMode: state.bookingMode || 'custom',
+            utmSource: utmData.utmSource || '',
+            utmMedium: utmData.utmMedium || '',
+            utmCampaign: utmData.utmCampaign || '',
+            referrer: utmData.referrer || '',
             channel: channel,
             days: state.days
           })
@@ -2265,7 +2376,11 @@
             var refBox = document.getElementById('bookingRefBox');
             if (refBox) {
               refBox.style.display = 'block';
-              refBox.textContent = (lang === 'en' ? '✅ Booking saved! Ref: ' : lang === 'zh' ? '✅ 预订已存档！编号: ' : '✅ บันทึกข้อมูลการจองแล้ว! รหัส: ') + bookingId;
+              if (channel === 'save_lead') {
+                refBox.textContent = (lang === 'en' ? '📩 Trip plan saved for later! Ref: ' : lang === 'zh' ? '📩 行程单已保存！参考编号: ' : '📩 บันทึกแผนทริปไว้ดูภายหลังแล้ว! รหัส: ') + bookingId;
+              } else {
+                refBox.textContent = (lang === 'en' ? '✅ Booking saved! Ref: ' : lang === 'zh' ? '✅ 预订已存档！编号: ' : '✅ บันทึกข้อมูลการจองแล้ว! รหัส: ') + bookingId;
+              }
             }
           }
         }
@@ -2280,7 +2395,10 @@
       var targetLine = (activeDriver && activeDriver.lineId) ? activeDriver.lineId : CMS.brand.lineOA;
       var targetWechat = (activeDriver && activeDriver.wechat) ? activeDriver.wechat : CMS.brand.wechat;
 
-      if (channel === 'copy') {
+      if (channel === 'save_lead') {
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+        showToast((bookingId ? ('📩 ' + bookingId + ' • ') : '') + (lang === 'en' ? 'Trip plan saved & copied!' : lang === 'zh' ? '行程单已保存并复制！' : 'บันทึกแผนทริปและคัดลอกเรียบร้อยแล้ว!'));
+      } else if (channel === 'copy') {
         if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
         showToast((bookingId ? ('✅ ' + bookingId + ' • ') : '') + (lang === 'en' ? '📋 Itinerary copied!' : lang === 'zh' ? '📋 行程已复制！' : '📋 คัดลอกแผนทริปเรียบร้อยแล้ว!'));
       } else if (channel === 'whatsapp') {
