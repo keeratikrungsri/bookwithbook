@@ -27,12 +27,11 @@
       "database_id": "1f9454c5-9314-42a1-9291-dfd7aad34a44",
       "migrations_dir": "migrations"
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "bookwithbook-media"
+    }
   ]
-  // Uncomment after enabling R2 in the Cloudflare Dashboard (`wrangler r2 bucket create bookwithbook-media`):
-  // "r2_buckets": [
-  //   {
-  //     "binding": "MEDIA_BUCKET",
-  //     "bucket_name": "bookwithbook-media"
-  //   }
-  // ]
 }

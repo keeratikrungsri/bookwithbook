@@ -13,12 +13,12 @@ describe("BookWithBook Worker API", () => {
     await applyD1Migrations(testEnv.DB, testEnv.TEST_MIGRATIONS);
   });
 
-  it("GET /api/health returns ok and r2Enabled flag", async () => {
+  it("GET /api/health returns ok and r2Enabled true", async () => {
     const res = await SELF.fetch("https://example.com/api/health");
     expect(res.status).toBe(200);
     const data = (await res.json()) as { ok: boolean; r2Enabled: boolean };
     expect(data.ok).toBe(true);
-    expect(typeof data.r2Enabled).toBe("boolean");
+    expect(data.r2Enabled).toBe(true);
   });
 
   it("GET /api/bootstrap returns seeded attractions without leaking all drivers", async () => {
@@ -107,9 +107,26 @@ describe("BookWithBook Worker API", () => {
       headers: { Cookie: cookiePair },
     });
     expect(stateRes.status).toBe(200);
-    const state = (await stateRes.json()) as { ok: boolean; bookings: unknown[]; feedbacks: unknown[] };
+    const state = (await stateRes.json()) as { ok: boolean; r2Enabled: boolean; bookings: unknown[]; feedbacks: unknown[] };
     expect(state.ok).toBe(true);
+    expect(state.r2Enabled).toBe(true);
     expect(Array.isArray(state.bookings)).toBe(true);
     expect(Array.isArray(state.feedbacks)).toBe(true);
+
+    const formData = new FormData();
+    formData.append("file", new File([new Uint8Array([0xff, 0xd8, 0xff, 0xe0])], "sample.jpg", { type: "image/jpeg" }));
+    const uploadRes = await SELF.fetch("https://example.com/api/admin/upload", {
+      method: "POST",
+      headers: { Cookie: cookiePair },
+      body: formData,
+    });
+    expect(uploadRes.status).toBe(201);
+    const uploaded = (await uploadRes.json()) as { ok: boolean; url: string };
+    expect(uploaded.ok).toBe(true);
+    expect(uploaded.url).toMatch(/^\/media\/attractions\/.+\.jpg$/);
+
+    const mediaRes = await SELF.fetch(`https://example.com${uploaded.url}`);
+    expect(mediaRes.status).toBe(200);
+    expect(mediaRes.headers.get("Content-Type")).toBe("image/jpeg");
   });
 });
